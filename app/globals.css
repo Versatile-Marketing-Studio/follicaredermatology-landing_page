@@ -49,6 +49,7 @@ img { display: block; max-width: 100%; }
 :where(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 .container { width: min(calc(100% - 3rem), var(--container-width)); margin-inline: auto; }
 section[id] { scroll-margin-top: 6.75rem; }
+.hero[id] { scroll-margin-top: 92px; }
 .section-space { padding-block: var(--space-4xl); }
 h1, h2, h3, p { margin-top: 0; }
 h1, h2, h3 { overflow-wrap: break-word; min-width: 0; }
@@ -66,8 +67,8 @@ h3 { font-family: var(--font-display); font-size: clamp(1.75rem, 2.2vw, 2.5rem);
 
 .site-header { position: sticky; z-index: 30; top: 0; min-height: 92px; background: var(--color-paper); border-bottom: 1px solid var(--color-line); }
 .header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); min-height: 92px; align-items: center; gap: var(--space-xl); }
-.brand { display: flex; width: 140px; flex: none; align-items: center; }
-.brand img { width: 140px; height: auto; }
+.brand { display: flex; width: 113.4px; flex: none; align-items: center; }
+.brand img { width: 113.4px; height: auto; }
 .header-nav { display: flex; gap: var(--space-lg); align-items: center; justify-self: center; }
 .header-nav a { font-size: 0.82rem; font-weight: 500; text-decoration: none; }
 .header-nav a:hover { color: var(--color-gold-deep); }
@@ -299,12 +300,12 @@ h3 { font-family: var(--font-display); font-size: clamp(1.75rem, 2.2vw, 2.5rem);
 .footer-to-top { margin-left: var(--space-xl); white-space: nowrap; }
 .footer-to-top span { display: inline-block; margin-left: var(--space-2xs); }
 
-.edge-cta { position: fixed; z-index: 20; right: 0; top: 30%; min-width: 48px; min-height: 48px; padding: var(--space-md) var(--space-sm); border: 0; border-radius: var(--radius-control) 0 0 var(--radius-control); color: var(--color-ink); background: var(--color-gold); font-size: 0.75rem; font-weight: 400; writing-mode: vertical-rl; transition: background-color var(--duration-short) var(--ease-out); }
+.edge-cta { position: fixed; z-index: 20; right: 0; top: 50%; transform: translateY(-50%); min-width: 48px; min-height: 48px; padding: var(--space-md) var(--space-sm); border: 0; border-radius: var(--radius-control) 0 0 var(--radius-control); color: var(--color-ink); background: var(--color-gold); font-size: 0.75rem; font-weight: 400; writing-mode: vertical-rl; transition: background-color var(--duration-short) var(--ease-out); }
 .edge-cta:hover { background: var(--color-paper-3); }
 .mobile-actions { display: none; }
 .appointment-dialog { width: min(calc(100% - 2rem), 38rem); max-height: min(88dvh, 54rem); padding: 0; border: 0; border-radius: var(--radius-photo); color: var(--color-ink); background: var(--color-paper); box-shadow: 0 30px 70px color-mix(in srgb, var(--color-ink) 24%, transparent); }
 .appointment-dialog::backdrop { background: color-mix(in srgb, var(--color-ink) 62%, transparent); }
-.dialog-inner { max-height: min(88dvh, 54rem); overflow-y: auto; padding: var(--space-xl); scrollbar-width: thin; scrollbar-color: var(--color-gold-deep) var(--color-paper-2); }
+.dialog-inner { max-height: min(88dvh, 54rem); overflow-y: auto; overscroll-behavior: contain; padding: var(--space-xl); scrollbar-width: thin; scrollbar-color: var(--color-gold-deep) var(--color-paper-2); }
 .dialog-top { display: flex; justify-content: space-between; gap: var(--space-md); align-items: start; margin-bottom: var(--space-lg); }
 .dialog-top h2 { margin: 0; font-size: clamp(2.7rem, 4vw, 4rem); }
 .dialog-close { width: 48px; height: 48px; flex: none; border: 1px solid var(--color-line); border-radius: 50%; color: var(--color-ink); background: var(--color-paper); font-size: 1.75rem; line-height: 1; }
@@ -339,9 +340,10 @@ h3 { font-family: var(--font-display); font-size: clamp(1.75rem, 2.2vw, 2.5rem);
 
 @media (max-width: 700px) {
   section[id] { scroll-margin-top: 5.5rem; }
+  .hero[id] { scroll-margin-top: 74px; }
   .container { width: min(calc(100% - 2rem), var(--container-width)); }
   .site-header, .header-inner { min-height: 74px; }
-  .brand, .brand img { width: 104px; }
+  .brand, .brand img { width: 93.6px; }
   .header-cta { min-height: 48px; padding-inline: var(--space-sm); font-size: 0.7rem; }
   .hero { min-height: auto; }
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); padding-block: var(--space-3xl) var(--space-2xl); }

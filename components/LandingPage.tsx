@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import AppointmentForm from "./AppointmentForm";
 
-const popupKey = "follicare-appointment-popup-shown";
 const mobileBarKey = "follicare-mobile-booking-bar-dismissed";
 const mobileBarChangeEvent = "follicare-mobile-booking-bar-change";
 const serviceMarqueePixelsPerMs = 0.08;
@@ -24,10 +23,18 @@ function getMobileBarServerVisible() {
 }
 
 const treatments = [
-  { title: "Hair fall & scalp care", image: "/images/concern-hair-fall.webp", alt: "Person looking at their hair in a mirror" },
-  { title: "Hair transplant", image: "/images/concern-hair-transplant.webp", alt: "Clinician preparing hairline consultation notes" },
-  { title: "PRP, GFC & exosome", image: "/images/concern-regenerative.webp", alt: "Clinician preparing a consultation tray" },
-  { title: "Skin concerns", image: "/images/concern-skin.webp", alt: "Portrait showing natural skin texture" },
+  { title: "Hair Transplant", image: "/images/services/hair-transplant.avif", width: 1254, height: 1254, alt: "Dermatologist performing a hair transplant procedure" },
+  { title: "Acne & Scar Treatment", image: "/images/services/acne-scar.avif", width: 1440, height: 1440, alt: "Close-up of skin with freckles" },
+  { title: "PRP Therapy", image: "/images/services/prp.avif", width: 1440, height: 960, alt: "Patient receiving a scalp treatment" },
+  { title: "Melasma Treatment", image: "/images/services/melasma.avif", width: 1440, height: 660, alt: "Before and after images showing melasma treatment" },
+  { title: "GFC Therapy", image: "/images/services/gfc.avif", width: 1200, height: 800, alt: "Blood sample prepared for growth factor treatment" },
+  { title: "Laser Treatment", image: "/images/services/laser.avif", width: 650, height: 460, alt: "Laser treatment being applied to facial skin" },
+  { title: "Mesotherapy", image: "/images/services/mesotherapy.avif", width: 1025, height: 680, alt: "Scalp mesotherapy procedure" },
+  { title: "Chemical Peel", image: "/images/services/chemical-peel.avif", width: 600, height: 400, alt: "Patient receiving a facial peel treatment" },
+  { title: "LLL Therapy", image: "/images/services/lllt.avif", width: 800, height: 800, alt: "Patient receiving low-level laser light therapy" },
+  { title: "Hydrafacial", image: "/images/services/hydrafacial.avif", width: 1440, height: 960, alt: "Patient receiving a hydrafacial treatment" },
+  { title: "Alopecia Areata Treatment", image: "/images/services/alopecia-areata.avif", width: 517, height: 674, alt: "Dermatologist examining a patch of hair loss" },
+  { title: "Botox", image: "/images/services/botox.avif", width: 1440, height: 960, alt: "Botox injection treatment" },
 ];
 
 const faqs = [
@@ -42,18 +49,27 @@ export default function LandingPage() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const treatmentTrackRef = useRef<HTMLDivElement>(null);
   const marqueeResumeAtRef = useRef(0);
+  const resumeMarqueeAfterDialogRef = useRef<(() => void) | null>(null);
+  const pointerOpenedCardDialogRef = useRef(false);
   const mapRef = useRef<HTMLIFrameElement>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
+  const popupOpenedThisLoadRef = useRef(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const mobileBarVisible = useSyncExternalStore(subscribeMobileBar, getMobileBarVisible, getMobileBarServerVisible);
 
   const openDialog = useCallback(() => {
-    window.sessionStorage.setItem(popupKey, "true");
+    popupOpenedThisLoadRef.current = true;
     setDialogOpen(true);
   }, []);
 
   const closeDialog = useCallback(() => {
     setDialogOpen(false);
+  }, []);
+
+  const handleDialogClose = useCallback(() => {
+    setDialogOpen(false);
+    if (pointerOpenedCardDialogRef.current) resumeMarqueeAfterDialogRef.current?.();
+    pointerOpenedCardDialogRef.current = false;
   }, []);
 
   const scrollTreatments = (direction: -1 | 1) => {
@@ -74,11 +90,12 @@ export default function LandingPage() {
     let visible = false;
     let hovering = false;
     let touching = false;
+    let resumingAfterDialog = false;
     let resumeTimer = 0;
 
     const groupWidth = () => {
       const first = track.querySelector<HTMLElement>(".treatment-card");
-      const next = track.querySelector<HTMLElement>(".treatment-card:nth-child(5)");
+      const next = track.querySelector<HTMLElement>(`.treatment-card:nth-child(${treatments.length + 1})`);
       return first && next ? next.offsetLeft - first.offsetLeft : 0;
     };
     const keepInMiddle = () => {
@@ -87,12 +104,19 @@ export default function LandingPage() {
       if (track.scrollLeft < width) track.scrollLeft += width;
       if (track.scrollLeft >= width * 2) track.scrollLeft -= width;
     };
+    resumeMarqueeAfterDialogRef.current = () => {
+      window.clearTimeout(resumeTimer);
+      touching = false;
+      hovering = false;
+      resumingAfterDialog = true;
+      marqueeResumeAtRef.current = performance.now() + 250;
+    };
     track.scrollLeft = groupWidth();
 
     const tick = (time: number) => {
       const elapsed = lastTime ? Math.min(time - lastTime, 50) : 0;
       lastTime = time;
-      if (visible && !motionPreference.matches && !hovering && !touching && !document.hidden && time >= marqueeResumeAtRef.current) {
+      if (visible && !motionPreference.matches && (!hovering || resumingAfterDialog) && !touching && !document.hidden && time >= marqueeResumeAtRef.current) {
         track.scrollLeft += elapsed * serviceMarqueePixelsPerMs;
         keepInMiddle();
       }
@@ -103,11 +127,19 @@ export default function LandingPage() {
       : null;
     if (observer) observer.observe(track);
     else visible = true;
-    const onEnter = () => { hovering = true; };
-    const onLeave = () => { hovering = track.contains(document.activeElement); };
-    const onFocusIn = () => { hovering = true; };
+    const onEnter = () => { resumingAfterDialog = false; hovering = true; };
+    const onLeave = () => { resumingAfterDialog = false; hovering = track.contains(document.activeElement); };
+    const onFocusIn = () => { resumingAfterDialog = false; hovering = true; };
+    const onPointerMove = () => {
+      if (!resumingAfterDialog) return;
+      resumingAfterDialog = false;
+      hovering = true;
+    };
     const onFocusOut = (event: FocusEvent) => {
-      if (!(event.relatedTarget instanceof Node) || !track.contains(event.relatedTarget)) hovering = track.matches(":hover");
+      if (!(event.relatedTarget instanceof Node) || !track.contains(event.relatedTarget)) {
+        resumingAfterDialog = false;
+        hovering = track.matches(":hover");
+      }
     };
     const onPointerDown = () => { touching = true; window.clearTimeout(resumeTimer); };
     const onPointerUp = () => {
@@ -117,6 +149,7 @@ export default function LandingPage() {
     const onResize = () => { keepInMiddle(); };
     track.addEventListener("pointerenter", onEnter);
     track.addEventListener("pointerleave", onLeave);
+    track.addEventListener("pointermove", onPointerMove);
     track.addEventListener("focusin", onFocusIn);
     track.addEventListener("focusout", onFocusOut);
     track.addEventListener("pointerdown", onPointerDown);
@@ -127,8 +160,10 @@ export default function LandingPage() {
       observer?.disconnect();
       window.cancelAnimationFrame(frame);
       window.clearTimeout(resumeTimer);
+      resumeMarqueeAfterDialogRef.current = null;
       track.removeEventListener("pointerenter", onEnter);
       track.removeEventListener("pointerleave", onLeave);
+      track.removeEventListener("pointermove", onPointerMove);
       track.removeEventListener("focusin", onFocusIn);
       track.removeEventListener("focusout", onFocusOut);
       track.removeEventListener("pointerdown", onPointerDown);
@@ -140,8 +175,21 @@ export default function LandingPage() {
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-    if (dialogOpen && !dialog.open) dialog.showModal();
-    if (!dialogOpen && dialog.open) dialog.close();
+    const root = document.documentElement;
+    const body = document.body;
+    const previousRootOverflow = root.style.overflow;
+    const previousBodyOverflow = body.style.overflow;
+    if (dialogOpen) {
+      root.style.overflow = "hidden";
+      body.style.overflow = "hidden";
+      if (!dialog.open) dialog.showModal();
+    } else if (dialog.open) {
+      dialog.close();
+    }
+    return () => {
+      root.style.overflow = previousRootOverflow;
+      body.style.overflow = previousBodyOverflow;
+    };
   }, [dialogOpen]);
 
   useEffect(() => {
@@ -202,33 +250,17 @@ export default function LandingPage() {
   }, []);
 
   useEffect(() => {
-    if (window.sessionStorage.getItem(popupKey)) return;
-    let fired = false;
-    const trigger = () => {
-      if (fired || window.sessionStorage.getItem(popupKey)) return;
-      fired = true;
-      openDialog();
-      window.removeEventListener("scroll", onScroll);
-      window.clearTimeout(timer);
-    };
-    const onScroll = () => {
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      if (scrollable > 0 && window.scrollY / scrollable >= 0.3) trigger();
-    };
-    const timer = window.setTimeout(trigger, 4000);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener("scroll", onScroll);
-    };
+    const timer = window.setTimeout(() => {
+      if (!popupOpenedThisLoadRef.current) openDialog();
+    }, 3000);
+    return () => window.clearTimeout(timer);
   }, [openDialog]);
 
   return (
     <>
       <header className="site-header">
         <div className="header-inner container">
-          <a className="brand" href="#top" aria-label="Follicare Dermatology, back to top">
+          <a className="brand" href="#hero" aria-label="Follicare Dermatology, back to top">
             <Image src="/images/logo.png" alt="Follicare Dermatology" width={168} height={105} priority />
           </a>
           <nav className="header-nav" aria-label="Main navigation">
@@ -236,12 +268,12 @@ export default function LandingPage() {
             <a href="#doctor">About Us</a>
             <a href="#faq">FAQs</a>
           </nav>
-          <button className="button button-primary header-cta" type="button" onClick={openDialog}>Book Appointment</button>
+          <button className="button button-primary header-cta" type="button" onClick={openDialog}>Get Consultation</button>
         </div>
       </header>
 
       <main id="top">
-        <section className="hero" aria-labelledby="hero-heading">
+        <section className="hero" id="hero" aria-labelledby="hero-heading">
           <div className="container hero-grid">
             <div className="hero-copy">
               <p className="hero-eyebrow"><Image src="/images/star.svg" alt="" width={14} height={14} aria-hidden="true" />50+ Happy Patients</p>
@@ -274,13 +306,13 @@ export default function LandingPage() {
               <button className="treatment-arrow" type="button" aria-label="Scroll concerns left" aria-controls="treatment-track" onClick={() => scrollTreatments(-1)}>
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
               </button>
-              <div className="treatment-track" id="treatment-track" ref={treatmentTrackRef} role="region" aria-roledescription="carousel" aria-label="Hair and skin concerns" tabIndex={0}>
+              <div className="treatment-track" id="treatment-track" ref={treatmentTrackRef} role="region" aria-roledescription="carousel" aria-label="Hair and skin services" tabIndex={0}>
                 {[...treatments, ...treatments, ...treatments].map((item, index) => (
-                  <button className="treatment-card" type="button" key={`${item.title}-${index}`} onClick={openDialog} aria-label={`Discuss ${item.title}; open appointment form`} aria-hidden={index < treatments.length || index >= treatments.length * 2 ? true : undefined} tabIndex={index < treatments.length || index >= treatments.length * 2 ? -1 : undefined}>
-                    <Image src={item.image} alt={item.alt} width={760} height={1140} sizes="(max-width: 700px) 75vw, (max-width: 1100px) 40vw, 25vw" />
+                  <button className="treatment-card" type="button" key={`${item.title}-${index}`} onPointerDown={() => { pointerOpenedCardDialogRef.current = true; }} onKeyDown={() => { pointerOpenedCardDialogRef.current = false; }} onClick={openDialog} aria-label={`Discuss ${item.title}; open appointment form`} aria-hidden={index < treatments.length || index >= treatments.length * 2 ? true : undefined} tabIndex={index < treatments.length || index >= treatments.length * 2 ? -1 : undefined}>
+                    <Image src={item.image} alt={item.alt} width={item.width} height={item.height} sizes="(max-width: 700px) 75vw, (max-width: 1100px) 40vw, 25vw" />
                     <span className="treatment-card-content">
                       <span className="treatment-card-title">{item.title}</span>
-                      <span className="treatment-card-action">Discuss this concern <span aria-hidden="true">↗</span></span>
+                      <span className="treatment-card-action">Discuss this service <span aria-hidden="true">↗</span></span>
                     </span>
                   </button>
                 ))}
@@ -316,7 +348,7 @@ export default function LandingPage() {
               <h2 id="clinic-heading">Visit Follicare in Kolkata</h2>
               <p>The clinic is listed at 28/1 S.N. Roy Road, Chitrakamal Apartments, Ground Floor, Kolkata 700038.</p>
               <p>Choose morning, afternoon, or evening in the form. The clinic confirms the exact appointment time.</p>
-              <a className="button button-primary" href="https://www.follicaredermatology.com/contact-us" target="_blank" rel="noopener noreferrer">Clinic contact page</a>
+              <button className="button button-primary" type="button" onClick={openDialog}>Enquire Now</button>
             </div>
           </div>
         </section>
@@ -400,14 +432,14 @@ export default function LandingPage() {
         </div>
       </footer>
 
-      <button className="edge-cta" type="button" onClick={openDialog}>Book Appointment</button>
+      <button className="edge-cta" type="button" onClick={openDialog}>Enquire Now</button>
       {mobileBarVisible && <div className="mobile-actions" aria-label="Quick appointment action">
         <button className="button button-primary" type="button" onClick={openDialog}>Book Appointment</button>
         <button className="mobile-actions-close" type="button" aria-label="Dismiss booking bar" onClick={() => { window.sessionStorage.setItem(mobileBarKey, "true"); window.dispatchEvent(new Event(mobileBarChangeEvent)); }}>×</button>
       </div>}
 
-      <dialog className="appointment-dialog" ref={dialogRef} onClose={closeDialog} onClick={(event) => { if (event.target === dialogRef.current) closeDialog(); }} aria-labelledby="dialog-heading">
-        <div className="dialog-inner">
+      <dialog className="appointment-dialog" ref={dialogRef} onClose={handleDialogClose} onClick={(event) => { if (event.target === dialogRef.current) closeDialog(); }} aria-labelledby="dialog-heading">
+        <div className="dialog-inner" data-lenis-prevent>
           <div className="dialog-top">
             <div><h2 id="dialog-heading">Book Appointment</h2></div>
             <button className="dialog-close" type="button" onClick={closeDialog} aria-label="Close appointment form">×</button>

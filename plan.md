@@ -35,7 +35,7 @@ Instagram content was not accessible during the initial automated review. It rem
 All placements must use the same component, fields, validation, endpoint, success behavior, Google Sheet, and Meta Lead event.
 
 1. **Header CTA (A):** sticky header with a persistent **Book Appointment** button that opens the form.
-2. **Triggered pop-up (B):** opens four seconds after page load or at 30% scroll, whichever happens first; appears once per visit; has a clear close control; never reopens after dismissal or successful submission. Desktop uses a centered dialog. Mobile uses a bottom sheet.
+2. **Triggered pop-up (B):** opens just after three seconds on each page load; appears at most once per load, with a manual form opening counting as that load’s display; has a clear close control. Desktop uses a centered dialog. Mobile uses a bottom sheet.
 3. **Persistent edge CTA (C):** desktop uses a right-edge vertical **Book Appointment** tab. The PDF specifies **Book Appointment** and **WhatsApp** in the mobile bottom bar; the user's newer instruction for the preview removes WhatsApp and makes the single-action bar dismissible for the visit (DEC-026). The post-submission WhatsApp handoff remains a later-phase requirement.
 4. **Embedded form (D):** full form near the bottom under **Book Your Appointment**.
 
@@ -65,7 +65,7 @@ All placements must use the same component, fields, validation, endpoint, succes
 
 1. Sticky header and appointment CTA.
 2. Hero: hair and skin care by Dr. Sushil Singh, short clinic/treatment line, appointment CTA, and approved doctor image.
-3. Treatment overview: hair transplant, PRP, GFC, exosome, and skin concerns.
+3. Services marquee: all six Hair Services and six Skin Services listed on the official clinic pages, alternating hair and skin service cards and using optimized local copies of those page images.
 4. About Dr. Singh.
 5. Clinic address and timings.
 6. Frequently asked questions.

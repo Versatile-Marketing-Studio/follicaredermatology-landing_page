@@ -924,3 +924,144 @@ This is the chronological handoff and work log. Append new entries at the top of
 - Checks: npm run lint, npm run typecheck, and npm run build passed. Chrome computed styles at 390px and 1440px confirmed title, action text, and outline all resolve to rgb(255, 253, 251).
 - Decision: DEC-073. Next: real-device review and remaining launch criteria in plan.md.
 
+
+### 2026-12-08 00:20 IST — STARTED — Codex — Reduce navbar logo size
+
+- Task: make the navbar logo 10% smaller.
+- Intended files: app/globals.css, updates.md.
+- Assumption: apply the reduction to the existing responsive navbar logo width only; preserve its aspect ratio and navbar layout.
+
+### 2026-12-08 00:22 IST — COMPLETED — Codex — Reduce navbar logo size
+
+- Changed: navbar brand and image width caps are now 126px, down from 140px (10% smaller); automatic height preserves aspect ratio.
+- Files changed: app/globals.css, decisions.md, updates.md.
+- Checks: reviewed the updated CSS values and refreshed Trail with 	rail build; no automated checks run for this CSS-only adjustment.
+- Decision: DEC-074. Next: continue remaining frontend preview work and launch blockers in plan.md.
+
+
+### 2026-12-08 00:25 IST — STARTED — Codex — Reduce navbar logo another 10%
+
+- Task: reduce the current navbar logo another 10%.
+- Intended files: app/globals.css, decisions.md, updates.md.
+- Assumption: apply the additional reduction to desktop and mobile logo width caps, preserving aspect ratio.
+
+
+### 2026-12-08 00:26 IST — COMPLETED — Codex — Reduce navbar logo another 10%
+
+- Changed: desktop navbar width cap is 113.4px (from 126px); mobile width cap is 93.6px (from 104px).
+- Files changed: app/globals.css, decisions.md, updates.md.
+- Checks: confirmed the responsive width values and refreshed Trail; no automated checks run for this CSS-only adjustment.
+- Decision: DEC-075. Next: continue remaining frontend preview work and launch blockers in plan.md.
+
+
+### 2026-12-08 00:30 IST — STARTED — Codex — Rename navbar and sticky CTA labels
+
+- Task: set the navbar button to “Get Consultation” and the right sticky button to “Enquire Now.”
+- Intended files: components/LandingPage.tsx, decisions.md, updates.md.
+- Assumption: change only those two visible button labels; preserve their existing actions and leave other appointment copy unchanged.
+
+### 2026-12-08 00:32 IST — COMPLETED — Codex — Rename navbar and sticky CTA labels
+
+- Changed: navbar CTA now says “Get Consultation”; right-edge sticky CTA now says “Enquire Now.” Both continue to open the existing appointment dialog.
+- Files changed: components/LandingPage.tsx, decisions.md, updates.md.
+- Checks: confirmed both labels in the component and refreshed Trail; no automated checks run for this copy-only adjustment.
+- Decision: DEC-076. Next: continue remaining frontend preview work and launch blockers in plan.md.
+
+### 2026-12-08 00:35 IST — STARTED — Codex — Vertically center sticky CTA
+
+- Task: center the right sticky Enquire Now button vertically in the viewport.
+- Intended files: app/globals.css, decisions.md, updates.md.
+- Assumption: use a 50% viewport anchor and translate by half the button height; retain its right-edge placement and mobile behavior.
+
+### 2026-12-08 00:36 IST — COMPLETED — Codex — Vertically center sticky CTA
+
+- Changed: the right-edge Enquire Now CTA now uses `top: 50%` and `transform: translateY(-50%)`.
+- Files changed: app/globals.css, decisions.md, updates.md.
+- Checks: confirmed the CSS position and refreshed Trail; no automated checks run.
+- Decision: DEC-077. Next: continue remaining frontend preview work and launch blockers in plan.md.
+
+### 2026-12-08 00:40 IST — STARTED — Codex — Add clinic section enquiry CTA
+
+- Task: add an Enquire Now action to the Visit Follicare in Kolkata section that opens the form.
+- Intended files: components/LandingPage.tsx, decisions.md, updates.md.
+- Assumption: replace the section’s existing contact-page CTA with Enquire Now and reuse the shared appointment dialog handler.
+
+### 2026-12-08 00:42 IST — COMPLETED — Codex — Add clinic section enquiry CTA
+
+- Changed: the Visit Follicare in Kolkata section now has an Enquire Now button that opens the shared appointment form dialog.
+- Files changed: components/LandingPage.tsx, decisions.md, updates.md.
+- Checks: confirmed the CTA uses the shared `openDialog` handler and refreshed Trail; no automated checks run.
+- Decision: DEC-078. Next: continue remaining frontend preview work and launch blockers in plan.md.
+
+### 2026-12-08 00:52 IST — COMPLETED — Codex — Lock background scroll and show popup on each load
+
+- Changed: opening the modal locks document and body scrolling; dialog overscroll is contained. The popup now opens after four seconds on every page load, once per load, unless a form was already opened manually. Removed the 30% scroll trigger and per-session suppression.
+- Files changed: components/LandingPage.tsx, app/globals.css, plan.md, decisions.md, updates.md.
+- Checks: reviewed the dialog lock, contained scroll, and per-load timer; refreshed Trail. Automated checks and browser QA were not run.
+- Decision: DEC-079. Next: verify modal scroll containment and repeated page-load behavior on mobile and desktop during QA.
+
+### 2026-12-08 00:55 IST — STARTED — Codex — Keep Lenis from hijacking dialog scroll
+
+- Task: correct the modal scroll leak caused by the site’s Lenis smooth-scroll handler.
+- Intended files: components/LandingPage.tsx, decisions.md, updates.md.
+- Assumption: let the dialog’s own scroll container use native wheel and touch scrolling, while the existing document lock prevents background movement.
+
+### 2026-12-08 00:57 IST — COMPLETED — Codex — Keep Lenis from hijacking dialog scroll
+
+- Changed: the dialog inner scroll container now has `data-lenis-prevent`, so Lenis leaves form wheel/touch scroll native; the existing background lock and overscroll containment remain active.
+- Files changed: components/LandingPage.tsx, decisions.md, updates.md.
+- Checks: confirmed the dialog scroll container uses Lenis’s native-scroll opt-out and refreshed Trail; browser QA not run.
+- Decision: DEC-080. Next: confirm on desktop and mobile that the form scrolls while the background stays still.
+
+### 2026-12-08 01:02 IST — STARTED — Codex — Make navbar logo land on the hero
+
+- Task: correct the navbar logo destination so it aligns the hero below the sticky header.
+- Intended files: components/LandingPage.tsx, decisions.md, updates.md.
+- Assumption: target the hero section directly and use the existing section anchor offset for the sticky header.
+
+### 2026-12-08 01:06 IST — COMPLETED — Codex — Make navbar logo land on the hero
+
+- Changed: navbar logo links to `#hero`; the hero now owns that ID. Its anchor offset matches the sticky header height at 92px desktop/tablet and 74px mobile.
+- Files changed: components/LandingPage.tsx, app/globals.css, decisions.md, updates.md.
+- Checks: confirmed the link target, hero ID, responsive offsets, and refreshed Trail; browser QA not run.
+- Decision: DEC-081. Next: verify logo navigation at desktop and mobile widths during QA.
+
+### 2026-12-08 01:10 IST — STARTED — Codex — Set popup delay to three seconds
+
+- Task: show the automatic appointment form popup just after three seconds on each page load.
+- Intended files: components/LandingPage.tsx, plan.md, decisions.md, updates.md.
+- Assumption: use a 3000ms timer; keep the once-per-load behavior and manual-open suppression.
+
+### 2026-12-08 01:12 IST — COMPLETED — Codex — Set popup delay to three seconds
+
+- Changed: automatic form timer reduced from 4000ms to 3000ms; the per-load behavior remains unchanged.
+- Files changed: components/LandingPage.tsx, plan.md, decisions.md, updates.md.
+- Checks: confirmed the timer and plan wording; refreshed Trail. No automated checks run.
+- Decision: DEC-082. Next: confirm popup timing during mobile and desktop QA.
+
+### 2026-12-08 01:18 IST — STARTED — Codex — Replace carousel with alternating clinic services
+
+- Task: replace the four concern cards with all services listed on Follicare’s Hair Services and Skin Services pages, alternating hair and skin services, and use optimized local copies of the official page images.
+- Intended files: components/LandingPage.tsx, public/images/services/*, decisions.md, plan.md, updates.md.
+- Assumptions: preserve each page’s service order within its category, interleave hair then skin, retain the existing card interaction and marquee behavior, and convert the source images to AVIF at high visual quality.
+
+### 2026-12-08 01:34 IST — COMPLETED — Codex — Replace carousel with alternating clinic services
+
+- Changed: replaced four concern cards with twelve services alternating hair and skin; each uses its corresponding locally downloaded official service-page image converted to AVIF. Updated the loop group size, carousel labels, action copy, and existing QA script expectations for 36 rendered cards and 12 accessible unique cards.
+- Images: 12 AVIF assets in public/images/services total 617,514 bytes.
+- Files changed: components/LandingPage.tsx, public/images/services/*.avif, scripts/qa.mjs, plan.md, decisions.md, updates.md.
+- Checks: `npm run typecheck`, `npx eslint components scripts`, and `npm run build` passed. `npm run lint` reported errors in Trail-generated `.trail/hook.cjs` and `.trail/statusline.cjs`; project source-folder lint passed. Browser QA was not run.
+- Decision: DEC-083. Next: verify crop/focus, marquee looping, and mobile/desktop layout in browser QA.
+
+### 2026-12-08 01:40 IST — STARTED — Codex — Resume carousel after a card enquiry
+
+- Task: fix the services marquee staying paused after a pointer-activated card opens and closes the enquiry form.
+- Intended files: components/LandingPage.tsx, decisions.md, updates.md.
+- Assumption: resume after pointer/touch activation once the dialog fully closes; preserve pause behavior for keyboard focus and active hover/movement.
+
+### 2026-12-08 01:46 IST — COMPLETED — Codex — Resume carousel after a card enquiry
+
+- Changed: pointer/touch-activated service cards now resume marquee movement after the appointment dialog closes. The restored card focus no longer leaves the marquee paused; keyboard-activated focus still pauses it, and fresh pointer movement over the track pauses it normally.
+- Files changed: components/LandingPage.tsx, decisions.md, updates.md.
+- Checks: `npx eslint components`, `npm run typecheck`, and `npm run build` passed. Browser interaction QA was not run.
+- Decision: DEC-084. Next: confirm click/open/close/resume behavior on desktop and touch devices during browser QA.

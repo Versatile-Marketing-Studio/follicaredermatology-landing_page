@@ -293,11 +293,11 @@ try {
   assert.ok(marqueeDistance > 25, `service cards should visibly marquee from right to left (moved ${marqueeDistance}px in 500ms)`);
   const carouselLoop = await motionPage.$eval(".treatment-track", (track) => {
     const cards = track.querySelectorAll(".treatment-card");
-    const groupWidth = cards[4].offsetLeft - cards[0].offsetLeft;
+    const groupWidth = cards[12].offsetLeft - cards[0].offsetLeft;
     return { count: cards.length, groupWidth, scrollLeft: track.scrollLeft, accessible: [...cards].filter((card) => !card.hasAttribute("aria-hidden")).length };
   });
-  assert.equal(carouselLoop.count, 12, "carousel should have enough cards to loop seamlessly");
-  assert.equal(carouselLoop.accessible, 4, "repeated cards should not duplicate keyboard and screen-reader stops");
+  assert.equal(carouselLoop.count, 36, "the twelve service cards should repeat three times for a seamless loop");
+  assert.equal(carouselLoop.accessible, 12, "repeated cards should not duplicate keyboard and screen-reader stops");
   assert.ok(carouselLoop.scrollLeft >= carouselLoop.groupWidth && carouselLoop.scrollLeft < carouselLoop.groupWidth * 2, "carousel should stay in its seamless middle range");
   const arrowPresentation = await motionPage.$$eval(".treatment-arrow", (arrows) => arrows.map((arrow) => {
     const style = getComputedStyle(arrow);
@@ -320,12 +320,12 @@ try {
   }
   await motionPage.$eval(".treatment-track", (track) => {
     const cards = track.querySelectorAll(".treatment-card");
-    track.scrollLeft = (cards[4].offsetLeft - cards[0].offsetLeft) * 2 - 2;
+    track.scrollLeft = (cards[12].offsetLeft - cards[0].offsetLeft) * 2 - 2;
   });
   await motionPage.waitForFunction(() => {
     const track = document.querySelector(".treatment-track");
     const cards = track.querySelectorAll(".treatment-card");
-    const groupWidth = cards[4].offsetLeft - cards[0].offsetLeft;
+    const groupWidth = cards[12].offsetLeft - cards[0].offsetLeft;
     return track.scrollLeft < groupWidth * 1.1;
   });
   await motionPage.setViewport({ width: 792, height: 900 });

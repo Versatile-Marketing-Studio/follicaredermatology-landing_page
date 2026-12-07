@@ -597,3 +597,97 @@ Record durable choices here so future sessions do not repeat settled discussions
 - Decision: let the action text inherit the card heading color and draw its border using currentColor; use the same inherited color for its hover fill.
 - Consequence: the title, action label, and outline resolve to #FFFDFB on phone and desktop.
 
+
+
+### DEC-074 — Reduce the navbar logo size
+
+- Date: 2026-12-08
+- Status: **Accepted** for the frontend preview
+- Context: the user asked to make the navbar logo 10% smaller.
+- Decision: reduce the navbar brand container and logo width from 140px to 126px; retain automatic image height so the logo keeps its aspect ratio.
+- Consequence: the navbar logo renders at 90% of its previous width.
+
+
+
+### DEC-075 — Reduce the navbar logo another 10%
+
+- Date: 2026-12-08
+- Status: **Accepted** for the frontend preview
+- Context: following DEC-074, the user asked for the logo to be 10% smaller again.
+- Decision: reduce the desktop width cap from 126px to 113.4px and the mobile width cap from 104px to 93.6px. Keep image height automatic to preserve the aspect ratio.
+- Consequence: both responsive logo sizes render at 90% of their previous dimensions.
+
+
+### DEC-076 — Rename the navbar and sticky CTA labels
+
+- Date: 2026-12-08
+- Status: **Accepted** for the frontend preview
+- Context: the user requested “Get Consultation” on the navbar top-right button and “Enquire Now” on the right sticky button.
+- Decision: update only those two labels; preserve their existing dialog actions and leave other appointment buttons unchanged.
+- Consequence: the two requested entry points use the new copy while continuing to open the same appointment form.
+
+### DEC-077 — Center the right-edge sticky CTA vertically
+
+- Date: 2026-12-08
+- Status: **Accepted** for the frontend preview
+- Context: the user clarified that the Enquire Now button should sit in the middle of the viewport.
+- Decision: position the sticky CTA at 50% viewport height and translate it upward by 50% of its own height.
+- Consequence: the button is vertically centered while remaining fixed to the right edge.
+
+### DEC-078 — Open the appointment form from the clinic section
+
+- Date: 2026-12-08
+- Status: **Accepted** for the frontend preview
+- Context: the user requested an Enquire Now button for “Visit Follicare in Kolkata” that opens a form.
+- Decision: replace the clinic section’s external contact-page link with an Enquire Now button connected to the shared appointment dialog.
+- Consequence: visitors can enquire from the clinic section without leaving the landing page.
+
+### DEC-079 — Lock background scrolling and show the popup on each load
+
+- Date: 2026-12-08
+- Status: **Accepted** for the frontend preview
+- Context: the user reported that scrolling the form also scrolled the page and requested the form popup after four seconds on every new page load.
+- Decision: lock document and body overflow while the modal dialog is open; contain overscroll within the dialog form area. Trigger the automatic popup four seconds after each page load, at most once per load; a manual form opening counts as that load’s display.
+- Consequence: form scrolling stays within the dialog, and a fresh page load gets a fresh four-second popup timer.
+
+### DEC-080 — Let the appointment form scroll natively under Lenis
+
+- Date: 2026-12-08
+- Status: **Accepted** for the frontend preview
+- Context: the user reported that Lenis still moved the page behind the form instead of scrolling the form.
+- Decision: mark the dialog scroll container with Lenis’s `data-lenis-prevent` attribute so wheel and touch scroll stay native inside the form; retain the document scroll lock and overscroll containment.
+- Consequence: Lenis leaves dialog scroll gestures to the form’s own scroll container while the background remains locked.
+
+### DEC-081 — Point the navbar logo to the hero with header-matched offset
+
+- Date: 2026-12-08
+- Status: **Accepted** for the frontend preview
+- Context: the navbar logo targeted the whole `main#top` wrapper rather than the hero, and the shared section offset did not match the sticky header height.
+- Decision: give the hero its own `#hero` anchor, point the navbar logo there, and set its scroll margin to the sticky header heights: 92px desktop/tablet and 74px mobile.
+- Consequence: clicking the navbar logo targets the hero directly and places it just below the sticky header.
+
+### DEC-082 — Set the automatic form popup delay to three seconds
+
+- Date: 2026-12-08
+- Status: **Accepted** for the frontend preview
+- Context: the user changed the requested popup delay from four seconds to just after three seconds.
+- Decision: use a 3000ms delay on each page load while retaining DEC-079’s once-per-load and manual-open behavior.
+- Consequence: the automatic appointment form appears just after three seconds on a fresh page load.
+- Supersedes: DEC-079 popup timing only; its scroll-lock behavior remains in effect.
+
+### DEC-083 — Alternate all listed hair and skin services in the marquee
+
+- Date: 2026-12-08
+- Status: **Accepted** for the frontend preview
+- Context: the user requested replacing the current four concern cards with every service on Follicare’s Hair Services and Skin Services pages, alternating categories and using the images shown on those pages.
+- Decision: use this sequence: Hair Transplant, Acne & Scar Treatment, PRP Therapy, Melasma Treatment, GFC Therapy, Laser Treatment, Mesotherapy, Chemical Peel, LLL Therapy, Hydrafacial, Alopecia Areata Treatment, Botox. Download the corresponding official page images into `public/images/services/` and convert them to AVIF at quality 62, with a maximum 1440px dimension and no enlargement. Preserve the existing CTA and carousel behavior, and update loop checks to the new 12-card group.
+- Sources: https://www.follicaredermatology.com/hair-services and https://www.follicaredermatology.com/skin-services
+- Consequence: the carousel represents the full service list in hair/skin order, serves local optimized assets, and loops the twelve unique cards seamlessly.
+
+### DEC-084 — Resume the marquee after pointer-activated service enquiries
+
+- Date: 2026-12-08
+- Status: **Accepted** for the frontend preview
+- Context: clicking a service card opens the appointment dialog, and closing it restores focus to that card; the focus pause could leave the marquee static.
+- Decision: detect pointer/touch activation on a service card and resume marquee motion after the dialog's native close event. Ignore the restored opener focus until the pointer moves again; retain keyboard focus and hover pause behavior for keyboard navigation and active pointer movement.
+- Consequence: pointer-initiated service enquiries return to a moving carousel after close without weakening keyboard interaction behavior.
