@@ -1,0 +1,926 @@
+# Project updates
+
+This is the chronological handoff and work log. Append new entries at the top of **Log** so the latest state is immediately visible. Do not erase prior entries.
+
+## Current handoff
+
+- Current phase: Phase 0 — Discovery and approval baseline.
+- Current state: Next.js frontend preview uses a viewport-sized desktop hero and the requested navbar labels in Inter Medium (500). Phone hero copy is centered with the image, and the phone bottom bar has only Book Appointment plus a dismiss control that persists for the visit. The desktop image remains aligned with the header booking button. Hero copy is a draft and the preview is not launch-ready.
+- Next action: select and approve the final hero copy, substantiate the “50+ Happy Patients” wording, and confirm the open business, image-consent, integration, privacy, and deployment inputs in `plan.md`.
+- Active agent work: none.
+- Key blocker: several launch-critical inputs are unapproved, including the offer, assets, Google Sheet integration, Meta Pixel, stack, and conflicting Sunday hours.
+
+## Log
+
+### 2026-12-05 19:43 IST — COMPLETED — Codex — Centered navbar weight
+
+- Loaded Inter weight 500 alongside 400 and applied it only to the centered navbar links. Body copy and booking controls remain at 400.
+- Files changed: `app/layout.tsx`, `app/globals.css`, `design.md`, `decisions.md`, `plan.md`, `updates.md`.
+- Checks: `npm run lint`, `npm run typecheck`, `npm run build`, and `npm run qa` passed. Reviewed the 1440px desktop screenshot and seven-width QA; navbar links remain centered and unclipped.
+- Decision: DEC-028. Next action: approve final hero copy and substantiate the patient-count claim before publication.
+
+### 2026-12-05 19:41 IST — STARTED — Codex — Centered navbar weight
+
+- Task: increase the weight of the three centered navbar links shown in the screenshot.
+- Intended files: `app/layout.tsx`, `app/globals.css`, `design.md`, `decisions.md`, `plan.md`, `updates.md`.
+- Assumption: Inter Medium (500) is enough to clarify the links without competing with the primary booking button; other text weights remain unchanged.
+
+### 2026-12-05 19:38 IST — COMPLETED — Codex — Phone layout and navbar updates
+
+- Centered phone hero copy and CTA, adjusted the smallest phone headline to avoid an orphaned word, removed WhatsApp from the phone bottom bar, and added a 48px top-right close target with session persistence. Updated navbar labels to “Our Services,” “About Us,” and “FAQs” with working anchors and sticky-header scroll spacing.
+- Files changed: `components/LandingPage.tsx`, `app/globals.css`, `scripts/qa.mjs`, `design.md`, `decisions.md`, `plan.md`, `updates.md`.
+- Checks: `npm run lint`, `npm run typecheck`, `npm run build`, and `npm run qa` passed. Reviewed 320px, 390px, and 1440px screenshots; seven widths and three desktop heights passed. QA confirmed navbar targets, phone centering, WhatsApp absence, bar dismissal across reload, and existing form behavior.
+- Decisions: DEC-026 and DEC-027. Next action: approve final hero copy and substantiate the patient-count claim before publication; later successful-submission WhatsApp handoff remains in scope.
+
+### 2026-12-05 19:36 IST — STARTED — Codex — Navbar labels and destinations
+
+- Task: update the desktop navbar to “Our Services,” “About Us,” and “FAQs” and link each label to its matching section.
+- Intended files: `components/LandingPage.tsx`, `app/globals.css`, `design.md`, `decisions.md`, `plan.md`, `updates.md`.
+- Assumption: “About Us” begins at the doctor introduction, followed by the clinic section; “FAQs” targets the existing FAQ section.
+
+### 2026-12-05 17:09 IST — STARTED — Codex — Phone hero alignment and dismissible booking bar
+
+- Task: remove WhatsApp from the phone bottom bar, add a top-right close control, and center phone hero copy with the image.
+- Intended files: `components/LandingPage.tsx`, `app/globals.css`, `scripts/qa.mjs`, `design.md`, `decisions.md`, `plan.md`, `updates.md`.
+- Assumption: the new user direction supersedes the PDF's WhatsApp requirement for the preview's persistent mobile bar only; future WhatsApp handoff after a valid live submission remains in scope.
+
+### 2026-12-05 17:01 IST — COMPLETED — Codex — Align visible hero image to header action
+
+- Corrected the desktop image's right-side transparent inset and widened the shared desktop gutter to 3.5rem. The visible image edge now aligns with the navbar booking button while the edge tab stays clear. Mobile image placement is unchanged.
+- Files changed: `app/globals.css`, `design.md`, `decisions.md`, `plan.md`, `updates.md`.
+- Checks: `npm run build` and `npm run qa` passed. Reviewed 1397px at 1.25 device scale and 1440px desktop screenshots; the visible photo and navbar button right edges align within about 2px, with no horizontal scroll. Seven-width and three-height QA passed.
+- Decision: DEC-025. Next action: approve final hero copy and substantiate the patient-count claim before publication.
+
+### 2026-12-05 16:59 IST — STARTED — Codex — Align visible hero image to header action
+
+- Task: align the visible right edge of the supplied hero image with the navbar Book Appointment button.
+- Intended files: `app/globals.css`, `scripts/qa.mjs`, `design.md`, `decisions.md`, `plan.md`, `updates.md`.
+- Assumption: preserve the image scale, equal hero columns, and mobile treatment; correct only the desktop optical offset from transparent pixels in the source asset.
+
+### 2026-12-05 16:55 IST — COMPLETED — Codex — Diagnose apparent margin shift
+
+- Reproduced the capture's CSS viewport and 1.25 device scale without the measurement overlay. Found matching 24px left/right gutters on both header and hero, with zero horizontal scroll. The supplied capture shows shifted page content while the fixed edge tab remains anchored; no site offset was applied.
+- Files changed: `scripts/qa.mjs`, `design.md`, `decisions.md`, `plan.md`, `updates.md`.
+- Checks: `npm run qa` passed, including the matching-capture gutter assertions, seven widths, and three desktop heights. Saved a matching-size screenshot in `.tools/qa-shots/1397-dpr125.png`.
+- Decision: DEC-024. Next action: if clipping also occurs without Pixel Measurement, reproduce that browser state before changing the container; continue approval work in `plan.md`.
+
+### 2026-12-05 16:54 IST — STARTED — Codex — Diagnose apparent margin shift
+
+- Task: investigate the screenshot's clipped left content and uneven right space at a matching viewport, and verify the page's actual gutters and horizontal scroll behavior.
+- Intended files: `scripts/qa.mjs`, `decisions.md`, `updates.md`; app layout only if a reproducible site defect is found.
+- Assumption: the Pixel Measurement overlay may have shifted the capture; the app should be checked without that overlay before changing its shared container.
+
+### 2026-12-05 16:46 IST — COMPLETED — Codex — Revert column shift and refine hero rhythm
+
+- Restored equal desktop hero columns and the 2rem grid gap. Tightened the pill-to-heading space and increased heading-to-copy and copy-to-button spacing on desktop; the text now balances more evenly against the original-size image.
+- Files changed: `app/globals.css`, `design.md`, `decisions.md`, `plan.md`, `updates.md`.
+- Checks: `npm run build` and `npm run qa` passed; reviewed 1440px, 1525×732, and 390px screenshots. Seven widths and three desktop heights passed without overflow.
+- Decision: DEC-023 supersedes DEC-022. Next action: approve final hero copy and substantiate the patient-count claim before publication.
+
+### 2026-12-05 16:45 IST — STARTED — Codex — Revert column shift and refine hero rhythm
+
+- Task: undo the 45/55 hero column change and improve spacing among the pill, heading, supporting copy, and booking button.
+- Intended files: `app/globals.css`, `design.md`, `decisions.md`, `plan.md`, `updates.md`.
+- Assumption: preserve the viewport-sized desktop hero, image, typography, copy, and mobile stacking.
+
+### 2026-12-05 16:32 IST — COMPLETED — Codex — Hero copy-to-image spacing
+
+- Changed desktop hero columns to 45/55 and reduced their gap to 1rem, bringing the image closer to the text in line with the supplied reference. Mobile remains stacked.
+- Files changed: `app/globals.css`, `design.md`, `decisions.md`, `plan.md`, `updates.md`.
+- Checks: `npm run build` and `npm run qa` passed; reviewed 1440px, 1525×732, and 390px screenshots. Seven widths and three desktop heights passed without overflow.
+- Decision: DEC-022. Next action: approve final hero copy and substantiate the patient-count claim before publication.
+
+### 2026-12-05 16:30 IST — STARTED — Codex — Hero copy-to-image spacing
+
+- Task: tighten the horizontal relationship between the hero text and consultation image to follow the supplied reference.
+- Intended files: `app/globals.css`, `design.md`, `decisions.md`, `plan.md`, `updates.md`.
+- Assumption: the request concerns desktop column spacing; the mobile stacked layout remains unchanged.
+
+### 2026-12-05 16:29 IST — COMPLETED — Codex — Hero pill capitalization
+
+- Changed the hero pill to the exact user-supplied capitalization, “⭐ 50+ Happy Patients,” and aligned current design and launch notes.
+- Files changed: `components/LandingPage.tsx`, `design.md`, `decisions.md`, `plan.md`, `.hallmark/brand-spec.md`, `updates.md`.
+- Checks: `npm run build` passed; Trail confirmed the rendered copy. No layout or behavior changed.
+- Decision: DEC-021. Next action: substantiate the patient-count claim before publication.
+
+### 2026-12-05 16:29 IST — STARTED — Codex — Hero pill capitalization
+
+- Task: change the hero pill copy to the user's exact wording, “50+ Happy Patients.”
+- Intended files: `components/LandingPage.tsx`, `design.md`, `decisions.md`, `plan.md`, `.hallmark/brand-spec.md`, `updates.md`.
+- Assumption: capitalization changes only; the count and satisfaction claim still need substantiation before publication.
+
+### 2026-12-05 16:27 IST — COMPLETED — Codex — Viewport-sized desktop hero
+
+- Sized the desktop hero to the viewport below the header and capped the image height so its top and bottom remain visible. Mobile keeps its natural stacked layout. Added viewport-height QA at 1440×900, 1525×732, and 1280×650.
+- Files changed: `app/globals.css`, `scripts/qa.mjs`, `design.md`, `decisions.md`, `plan.md`, `updates.md`.
+- Checks: `npm run build` and `npm run qa` passed; reviewed 1525×732, 1440×900, and 390×844 screenshots. Seven widths, three desktop heights, and existing form behavior passed.
+- Decision: DEC-020. Next action: approve final hero copy and substantiate the patient-count claim before publication.
+
+### 2026-12-05 16:25 IST — STARTED — Codex — Viewport-sized desktop hero
+
+- Task: fit the desktop hero and consultation image beneath the header within ordinary viewport heights, matching the supplied reference framing.
+- Intended files: `app/globals.css`, `scripts/qa.mjs`, `design.md`, `decisions.md`, `plan.md`, `updates.md`.
+- Assumption: mobile keeps its stacked, scrollable hero; desktop content may grow taller than very short viewports instead of clipping.
+
+### 2026-12-05 16:24 IST — COMPLETED — Codex — Hero heading weight 300
+
+- Changed the hero H1 to Stack Sans Text weight 300 and replaced the loaded 200 font with 300. Other headings and Inter body text remain at 400.
+- Files changed: `app/layout.tsx`, `app/globals.css`, `design.md`, `decisions.md`, `updates.md`.
+- Checks: `npm run build` and `npm run qa` passed; reviewed 1440px and 390px screenshots and seven-width QA.
+- Decision: DEC-019. Next action: approve final hero copy and substantiate the patient-count claim before publication.
+
+### 2026-12-05 16:23 IST — STARTED — Codex — Hero heading weight 300
+
+- Task: change the hero H1 from Stack Sans Text weight 200 to weight 300.
+- Intended files: `app/layout.tsx`, `app/globals.css`, `design.md`, `decisions.md`, `updates.md`.
+- Assumption: only the hero heading weight changes; other headings remain 400.
+
+### 2026-12-05 15:34 IST — COMPLETED — Codex — Hero heading light weight
+
+- Loaded Stack Sans Text 200 alongside 400 and changed only the hero H1 to weight 200. Inter and other headings remain at weight 400.
+- Files changed: `app/layout.tsx`, `app/globals.css`, `design.md`, `decisions.md`, `updates.md`.
+- Checks: `npm run build` and `npm run qa` passed; reviewed 1440px and 390px screenshots and seven-width QA.
+- Decision: DEC-018. Next action: select and approve final hero copy; substantiate the patient-count claim before publication.
+
+### 2026-12-05 15:33 IST — STARTED — Codex — Hero heading light weight
+
+- Task: render the main hero heading in Stack Sans Text weight 200.
+- Intended files: `app/layout.tsx`, `app/globals.css`, `design.md`, `decisions.md`, `updates.md`.
+- Assumption: the requested weight applies to the main hero heading only; other headings continue using weight 400.
+
+### 2026-12-05 15:27 IST — COMPLETED — Codex — Hero subheading color
+
+- Applied `#FFFDFB` via the existing `--color-paper` token to the quoted hero subheading. Confirmed the main heading uses Stack Sans Text Regular, weight 400.
+- Files changed: `app/globals.css`, `design.md`, `decisions.md`, `updates.md`.
+- Checks: `npm run build` and `npm run qa` passed; QA covered seven mobile and desktop widths.
+- Decision: DEC-017. Next action: select and approve final hero copy; substantiate the patient-count claim before publication.
+
+### 2026-12-05 15:26 IST — STARTED — Codex — Hero subheading color
+
+- Task: apply the user's requested `#FFFDFB` color to the current hero subheading and identify the heading font.
+- Intended files: `app/globals.css`, `design.md`, `decisions.md`, `updates.md`.
+- Assumption: the supplied color applies to the quoted hero subheading only.
+
+### 2026-12-05 15:19 IST — COMPLETED — Codex — Hero pill and copy draft
+
+- Removed the pill border and replaced the Lorem Ipsum heading and subheading with a concise, two-tone draft. Prepared alternate copy pairs for user selection.
+- Files changed: `components/LandingPage.tsx`, `app/globals.css`, `design.md`, `decisions.md`, `plan.md`, `updates.md`.
+- Checks: `npm run lint`, `npm run typecheck`, `npm run build`, and `npm run qa` passed. Reviewed the 1440px and 390px screenshots; seven-width QA passed.
+- Decision: DEC-016. Next action: select and approve final hero copy. The patient-count wording and other launch inputs remain unapproved.
+
+### 2026-12-05 15:18 IST — STARTED — Codex — Hero pill and copy draft
+
+- Task: remove the pill border and replace the reference placeholder with natural headline and subheading copy; provide alternative pairs for review.
+- Intended files: `components/LandingPage.tsx`, `app/globals.css`, `design.md`, `decisions.md`, `plan.md`, and this log.
+- Assumption: the new wording is preview copy pending client approval; no unverified medical result or appointment availability will be stated.
+
+### 2026-12-05 15:13 IST — COMPLETED — Codex — Hero reference corrections
+
+- Replaced the pill glyph with ⭐, matched the supplied hero headline and subheading characters, applied pale peach to the second heading phrase, centered desktop navigation links, and added top and bottom hero padding so the image no longer touches the section edge.
+- Files changed: `components/LandingPage.tsx`, `app/globals.css`, `design.md`, `decisions.md`, `plan.md`, `updates.md`.
+- Checks: `npm run lint`, `npm run typecheck`, `npm run build`, and `npm run qa` passed. Reviewed 1440px and 390px screenshots; the seven-width QA and booking-form behavior passed.
+- Decision: DEC-015. Next action: replace the Lorem Ipsum hero copy with approved campaign copy and substantiate the patient count before publication.
+
+### 2026-12-05 15:11 IST — STARTED — Codex — Hero reference corrections
+
+- Task: use the ⭐ pill icon, reproduce the reference headline and subheading characters with two-tone heading text, center desktop navigation, and add balanced hero top/bottom spacing.
+- Intended files: `components/LandingPage.tsx`, `app/globals.css`, `design.md`, `decisions.md`, `plan.md`, and this log.
+- Assumptions: the Lorem Ipsum is temporary reference copy for the frontend preview and must be replaced with approved clinic copy before publication.
+
+### 2026-12-05 14:49 IST — COMPLETED — Codex — Site typography and hero pill
+
+- Loaded only Stack Sans Text Regular for headings and Inter Regular for body, controls, and navigation, disabled synthetic bold, and removed the previous web fonts. Changed the hero pill to a star and “50+ Happy patients.”
+- Files changed: `app/layout.tsx`, `app/globals.css`, `components/LandingPage.tsx`, `design.md`, `.hallmark/brand-spec.md`, `decisions.md`, `plan.md`, `updates.md`.
+- Checks: `npm run lint`, `npm run typecheck`, `npm run build`, and `npm run qa` passed. Build has no font warning after disabling Stack Sans fallback metric adjustment. Reviewed 1440px and 390px screenshots; QA covered seven widths and the existing form/dialog behavior. Source search found no old font names or weights above 400 in app and component code.
+- Decision: DEC-014 supersedes the typography portions of DEC-009 and the proposal DEC-012. Next action: verify the patient count and satisfaction basis before publication; continue remaining launch approvals.
+
+### 2026-12-05 14:45 IST — STARTED — Codex — Site typography and hero pill
+
+- Task: use Stack Sans Text Regular and Inter Regular throughout the preview and change the hero pill to the user-supplied “50+ Happy patients” copy with a star.
+- Intended files: `app/layout.tsx`, `app/globals.css`, `components/LandingPage.tsx`, `design.md`, `decisions.md`, `plan.md`, and this log.
+- Assumption: the user-supplied count is preview copy; substantiation remains a publication check.
+
+### 2026-12-05 14:42 IST — COMPLETED — Codex — Reference-matched hero
+
+- Reworked the hero into the supplied dark two-column layout, kept the existing draft message and appointment action, added a factual eyebrow, and replaced the right image with the user's supplied doctor-and-patient asset. The layout stacks cleanly on mobile and tablet.
+- Converted `male-doctor-patient-cutout.png` (1,720,863 bytes) to `public/images/hero-consultation.webp` (139,282 bytes, 1341 × 1173, alpha retained), a 91.9% reduction. The source PNG remains in Downloads.
+- Files changed: `components/LandingPage.tsx`, `app/globals.css`, `public/images/hero-consultation.webp`, `design.md`, `decisions.md`, `plan.md`, `updates.md`.
+- Checks: `npm run lint`, `npm run typecheck`, `npm run build`, and `npm run qa` passed. Reviewed 1440px and 390px screenshots; QA covered seven widths, mobile dialog, form validation, attribution preview, and popup triggers.
+- Decision: DEC-013. Next action: review the new hero and confirm the image's campaign-use/depicted-person consent before publishing; site-wide font selection under DEC-012 remains open.
+
+### 2026-12-05 14:37 IST — STARTED — Codex — Reference-matched hero
+
+- Task: reshape the hero to match the supplied two-column dark reference and use the user's second image as its optimized right-side asset.
+- Intended files: `components/LandingPage.tsx`, `app/globals.css`, `public/images/`, `design.md`, `decisions.md`, `plan.md`, and this log.
+- Assumptions: retain the existing approved draft copy and booking behavior; the second chat image needs an accessible source file before exact conversion.
+
+### 2026-12-05 14:23 IST — COMPLETED — Codex — Reference-aligned font shortlist
+
+- Reviewed the user's healthcare landing-page image and researched Sora, DM Sans, and Plus Jakarta Sans from their font sources.
+- Proposed Sora + DM Sans as the closest two-font direction and Plus Jakarta Sans + DM Sans as a softer alternative; recorded DEC-012 as Proposed.
+- Files changed: `decisions.md`, `updates.md`. Checks: source descriptions and current font loading reviewed; no frontend code changed, so visual QA follows selection.
+- Next action: select the pair and implement it in the preview, then compare mobile and desktop typography against the reference.
+
+### 2026-12-05 14:23 IST — STARTED — Codex — Reference-aligned font shortlist
+
+- Task: revise the font recommendation to fit the user's supplied healthcare landing-page image.
+- Intended files: `decisions.md`, `updates.md`; assumption: this is a typography direction request, with implementation after choosing the pair.
+
+### 2026-12-05 14:17 IST — COMPLETED — Codex — Typography research
+
+- Compared published typography guidance from Stanford Medicine, Cleveland Clinic, Revere Medical, and NHS England with Follicare's official-site typography and current preview.
+- Recommended keeping Cormorant Garamond for display text and Montserrat for body and form UI as the brand-continuity option; identified Cormorant Garamond + Source Sans 3 and Source Serif 4 + Source Sans 3 as alternatives for review.
+- Files changed: `updates.md` only. Checks: verified the current `next/font` loading and CSS roles; no code or visual changes to test. DEC-009 remains accepted and unchanged.
+- Next action: user selects a pairing; then update the typography tokens and verify mobile and desktop text, especially the appointment form.
+
+### 2026-12-05 14:17 IST — STARTED — Codex — Typography research
+
+- Task: research healthcare website typography and propose a two-font system for the Follicare landing page.
+- Intended files: `updates.md` only; no page styling changes during research.
+- Assumption: DEC-009 remains the approved preview typography until the user selects a new direction.
+
+### 2026-12-05 — COMPLETED — opencode — Follicare logo as favicon
+
+- Generated `app/icon.png` (512×512) and `app/apple-icon.png` (180×180) from `public/images/logo.png`, centered on the brand paper background (`#fffdfb`) because the source logo is transparent and would vanish on dark tab bars.
+- Next.js App Router emits `<link rel="icon" sizes="512x512">` and `<link rel="apple-touch-icon" sizes="180x180">` automatically.
+- Checks: `npm run build` passes and both icon routes are generated.
+
+### 2026-12-05 — COMPLETED — opencode — Themed vertical scrollbar
+
+- Styled the vertical scrollbar to the brand palette in `app/globals.css`: gold thumb (`--color-gold`) on a paper track (`--color-paper-2`), gold-deep on hover, thin width, rounded thumb.
+- Applied to both the page root (`html`) and the scrollable dialog (`.dialog-inner`) for Firefox via `scrollbar-color`/`scrollbar-width`, with `::-webkit-scrollbar` for WebKit/Blink.
+- Checks: `npm run lint` and `npm run typecheck` pass.
+
+### 2026-12-05 — COMPLETED — opencode — Installed Lenis smooth scroll
+
+- Installed `lenis@1.3.30` and added `components/SmoothScroll.tsx` wrapping the app in `ReactLenis` (`root`, `lerp 0.1`, `smoothWheel`, `anchors`, `respectReducedMotion`).
+- Wrapped page content with `SmoothScroll` in `app/layout.tsx`.
+- Checks: `npm run typecheck`, `npm run lint`, and `npm run build` all pass.
+- Decision: `DEC-011`.
+- Next: none for this task; continue the pending Phase 2 review items.
+
+### 2026-12-05 01:46 IST — STARTED — Codex — Frontend landing page and brand system
+
+- Task: build the Next.js frontend preview from the PDF and the official site, with Hallmark in the local workflow.
+- Intended files: app source and assets, brand/design documentation, `.gitignore`, `plan.md`, `decisions.md`, and this log.
+- Assumptions: frontend only; valid form input must never imply an enquiry was sent; official-site assets remain pending publication approval.
+
+### 2026-12-05 01:23 IST — COMPLETED — Codex — Initialized shared Claude/Codex workflow
+
+- Created `AGENTS.md` as the canonical cross-agent workflow and handoff guide.
+- Created `CLAUDE.md` to import and point Claude Code to `AGENTS.md`.
+- Created `plan.md` with the extracted PDF requirements, source-derived clinic facts, open inputs, phased delivery plan, exit criteria, and global acceptance criteria.
+- Created `decisions.md` with the initial source, workflow, architecture, content-safety, and unresolved-hours decisions.
+- Reviewed `Landing Page Spec.pdf` and extracted both pages locally.
+- Reviewed the supplied official website and attempted to access both supplied Instagram profiles; automated Instagram access was unavailable, so manual visual review remains open.
+- Found a clinic-hours conflict: the official contact page lists Sunday as closed, while a treatment page lists Sunday by appointment only. No assumption was made.
+- Initialized the repository's shared Trail map. The repository currently contains documentation and no parseable code nodes.
+- Checks: confirmed the source inventory, PDF extraction, reference URLs, and consistency of the four form placements and five visible fields plus consent/attribution requirements.
+- Decisions: `DEC-001` through `DEC-007`.
+- Next: owner/client confirmation of the Phase 0 open inputs in `plan.md`, followed by approved copy and responsive wireframes.
+
+### 2026-12-05 20:07 IST — STARTED — Codex — Recreate hero pill star
+
+- Task: replace the hero pill emoji with a transparent, tightly cropped, scalable SVG based on the supplied star reference.
+- Intended files: public/images/star.svg, components/LandingPage.tsx, app/globals.css, design.md, plan.md, decisions.md, and this log.
+- Assumption: the supplied star reference is visual direction for the icon; the existing 50+ Happy Patients copy stays in preview pending claim approval.
+
+
+### 2026-12-05 20:08 IST — COMPLETED — Codex — Recreated hero pill star
+
+- Recreated the supplied rounded yellow star as a 325-byte transparent SVG with a tight 100 × 96 viewBox, and replaced the emoji in the 50+ Happy Patients pill.
+- Files changed: public/images/star.svg, components/LandingPage.tsx, app/globals.css, design.md, plan.md, decisions.md, and updates.md.
+- Checks: npm run lint and npm run typecheck passed; npm run qa passed across seven widths and desktop viewport heights. Visually reviewed the 390px and 1440px screenshots; the star and pill render cleanly.
+- Decision: DEC-029. Next: confirm the 50+ Happy Patients claim before publication; continue the pending Phase 0 launch inputs in plan.md.
+
+
+### 2026-12-05 20:15 IST � STARTED � Codex � Concern card carousel
+
+- Task: replace the four-row concern list with a responsive photo-card carousel based on the supplied reference.
+- Intended files: components/LandingPage.tsx, app/globals.css, public/images concern assets, design.md, plan.md, decisions.md, and this log.
+- Assumption: the reference guides layout and photo treatment; existing draft service topics remain until clinic content approval.
+
+
+### 2026-12-05 20:20 IST � COMPLETED � Codex � Refined concern card carousel
+
+- Replaced the four numbered service rows with four image cards and applied the follow-up direction: arrows at the left and right of the carousel, faded edges, no visible scrollbar, card counts, or helper text. Each card opens the shared appointment dialog.
+- Files changed: components/LandingPage.tsx, app/globals.css, public/images/concern-*.webp, design.md, plan.md, decisions.md, and updates.md.
+- Checks: npm run lint, npm run typecheck, and npm run qa passed; targeted Chrome checks at 390px and 1440px confirmed both arrows, hidden scrollbar, edge mask, removed labels, and card-to-dialog behavior. Visually reviewed section screenshots at both widths.
+- Decision: DEC-030. Next: review generated card imagery and draft card wording with the clinic before publication; continue the remaining Phase 0 and launch inputs in plan.md.
+
+
+### 2026-12-05 20:21 IST � STARTED � Codex � Correct carousel controls
+
+- Task: remove the carousel edge fade and move plain arrowhead controls into dedicated left and right gutters beside the cards.
+- Intended files: components/LandingPage.tsx, app/globals.css, decisions.md, design.md, and this log.
+- Assumption: arrows should have no line shafts or decorative circles; each remains a 48px touch target.
+
+
+### 2026-12-05 20:23 IST � COMPLETED � Codex � Corrected carousel controls
+
+- Removed the carousel edge fade and replaced line-shaft arrows with plain chevrons in dedicated left and right gutters. Kept the scrollbar hidden and adjusted card height at narrow phone widths so copy fits.
+- Files changed: components/LandingPage.tsx, app/globals.css, decisions.md, design.md, and updates.md.
+- Checks: npm run lint, npm run typecheck, and npm run qa passed. Targeted Chrome checks at 320px, 390px, and 1440px confirmed opaque edges, gutter placement, hidden scrollbar, and working right navigation. Visually reviewed screenshots at all three widths.
+- Decision: DEC-031 supersedes DEC-030 for controls and edge treatment. Next: review generated card imagery and draft card wording with the clinic before publication; continue Phase 0 launch inputs.
+
+
+### 2026-12-06 00:43 IST � STARTED � Codex � Move carousel arrows outside card width
+
+- Task: let the card track span the full section container and position plain chevrons in the surrounding page gutters.
+- Intended files: app/globals.css, design.md, decisions.md, and updates.md.
+- Assumption: the existing section container margins define the card edges; the arrows remain separate from the track.
+
+
+### 2026-12-06 00:45 IST � COMPLETED � Codex � Moved carousel arrows outside card width
+
+- Restored the card track to the full section container width and positioned the plain chevrons in the surrounding blank page gutters. Kept the scrollbar hidden and card edges opaque.
+- Files changed: app/globals.css, design.md, decisions.md, and updates.md.
+- Checks: npm run lint, npm run typecheck, npm run build, and npm run qa against the production build passed. Targeted Chrome geometry checks at 320px, 390px, 768px, and 1440px confirmed track edges match the container, chevron icons sit outside the track, and the right control scrolls. Visually reviewed 390px and 1440px screenshots.
+- Decision: DEC-032 supersedes DEC-031 for arrow placement. Next: review generated card imagery and draft card wording with the clinic before publication; continue the pending Phase 0 launch inputs.
+
+
+### 2026-12-06 04:56 IST � STARTED � Codex � Simplify concern cards
+
+- Task: remove the divider above Discuss this concern and the card subheadings across the carousel.
+- Intended files: components/LandingPage.tsx, app/globals.css, plan.md, decisions.md, and updates.md.
+- Assumption: the supplied screenshot shows one card, but the request applies to the shared card design.
+
+
+### 2026-12-06 04:59 IST � COMPLETED � Codex � Simplified concern cards
+
+- Removed all four card subheadings and the divider above Discuss this concern; card actions still open the shared appointment dialog.
+- Files changed: components/LandingPage.tsx, app/globals.css, plan.md, decisions.md, and updates.md.
+- Checks: npm run lint, npm run typecheck, and npm run build passed. Production QA passed at seven widths. Focused Chrome inspection at 390px and 1440px confirmed four cards, no detail elements, no action border, no horizontal overflow, and clear title/action spacing; screenshots reviewed.
+- Decision: DEC-033. Next: continue Phase 0 content and image approval before publication; Phase 2 stakeholder review remains open.
+
+
+### 2026-12-06 05:24 IST � STARTED � Codex � Restyle and populate homepage FAQs
+
+- Task: match the supplied two-column FAQ reference in Follicare's colors and include all five FAQ topics found in the official homepage FAQ structured data.
+- Intended files: components/LandingPage.tsx, app/globals.css, design.md, plan.md, decisions.md, and updates.md.
+- Assumptions: the linked homepage defines the FAQ scope; medical answers are paraphrased as preview copy and remain subject to clinic approval.
+
+
+### 2026-12-06 05:27 IST � COMPLETED � Codex � Restyled and populated homepage FAQs
+
+- Replaced the three preview-only form FAQs with all five topics from the official homepage FAQPage structured data. Paraphrased answers to avoid unapproved result timelines and pain guarantees. Matched the supplied two-column reference in the Follicare palette with numbered, rounded native accordions.
+- Files changed: components/LandingPage.tsx, app/globals.css, design.md, plan.md, decisions.md, and updates.md.
+- Checks: npm run lint, npm run typecheck, npm run build, and production npm run qa passed. Targeted Chrome checks at 320px, 390px, and 1440px confirmed five items, 64px minimum summary height, correct one/two-column layouts, no horizontal overflow, and mouse/keyboard accordion behavior. Reviewed 390px and 1440px section screenshots.
+- Decision: DEC-034. Next: have the clinic approve final FAQ wording and other Phase 0 content before publication.
+
+
+### 2026-12-06 05:28 IST � STARTED � Codex � Restore exact homepage FAQ copy
+
+- Task: replace the paraphrased FAQ questions and answers with the exact official homepage FAQ text, preserving the accordion design.
+- Intended files: components/LandingPage.tsx, design.md, plan.md, decisions.md, and updates.md.
+- Assumption: the five FAQPage entries on the linked homepage are the intended FAQ set; this remains a frontend preview pending clinic content approval.
+
+
+### 2026-12-06 05:30 IST � COMPLETED � Codex � Restored exact homepage FAQ copy
+
+- Replaced all paraphrased FAQ questions and answers with the five verbatim entries in the official homepage FAQPage structured data. Preserved the accordion layout and Follicare colors.
+- Files changed: components/LandingPage.tsx, design.md, plan.md, decisions.md, and updates.md.
+- Checks: parsed a fresh homepage response and compared every local question and answer string exactly; all five matched. npm run lint, npm run typecheck, npm run build, and production npm run qa passed. Focused Chrome checks at 320px, 390px, and 1440px passed for wrapping, no overflow, single-open behavior, and keyboard interaction; mobile and desktop screenshots reviewed.
+- Decision: DEC-035 supersedes DEC-034's copy choice. Next: clinic to approve the homepage's medical and result claims before publication; other Phase 0 launch inputs remain open.
+
+
+### 2026-12-06 05:34 IST � STARTED � Codex � Ease FAQ accordion motion
+
+- Task: replace instant FAQ expansion with smooth, restrained open/close motion and eased arrow rotation.
+- Intended files: components/LandingPage.tsx, app/globals.css, design.md, plan.md, decisions.md, and updates.md.
+- Assumption: keep one FAQ open at a time, the first open initially, and all five official questions and answers unchanged.
+
+
+### 2026-12-06 05:36 IST � COMPLETED � Codex � Eased FAQ accordion motion
+
+- Replaced instant native FAQ disclosure with linked button/panel controls. Added 420 ms eased height and chevron motion plus a subtle answer reveal; kept one item open at a time and preserved the exact five FAQ texts.
+- Files changed: components/LandingPage.tsx, app/globals.css, design.md, plan.md, decisions.md, and updates.md.
+- Checks: npm run lint, npm run typecheck, npm run build, and production npm run qa passed. Targeted Chrome checks at 320px, 390px, and 1440px measured intermediate opening and closing heights, verified keyboard and aria-expanded behavior, and found no horizontal overflow. Reduced-motion emulation shortened transitions to 0.01 ms; mobile and desktop screenshots reviewed.
+- Decision: DEC-036. Next: clinic approval of FAQ medical claims remains required before publication; other Phase 0 launch inputs remain open.
+
+
+### 2026-12-06 05:44 IST � STARTED � Codex � Start FAQs collapsed
+
+- Task: keep every FAQ answer closed on initial load while preserving the eased accordion behavior.
+- Intended files: components/LandingPage.tsx, plan.md, decisions.md, design.md, and updates.md.
+- Assumption: the request applies to all five FAQ items, with none selected initially.
+
+
+### 2026-12-06 05:45 IST � COMPLETED � Codex � Started FAQs collapsed
+
+- Set the FAQ state to no open item on initial load; opening and closing still use the existing eased animation and exact site copy.
+- Files changed: components/LandingPage.tsx, plan.md, decisions.md, design.md, and updates.md.
+- Checks: npm run lint, npm run typecheck, and npm run build passed. Production Chrome checks at 390px and 1440px confirmed all five answers start closed, then the first opens and closes correctly.
+- Decision: DEC-037. Next: clinic approval of FAQ claims and remaining Phase 0 inputs before publication.
+
+
+### 2026-12-06 05:46 IST � STARTED � Codex � Put clinic map beside booking form
+
+- Task: reshape Book Your Appointment into the supplied map-left/form-right composition in Follicare colors.
+- Intended files: components/LandingPage.tsx, app/globals.css, design.md, plan.md, decisions.md, and updates.md.
+- Assumptions: use the official contact page's draft address in one map; preserve the shared appointment form and put it before the map on narrow screens.
+
+
+### 2026-12-06 05:51 IST � COMPLETED � Codex � Paired clinic map with booking form
+
+- Rebuilt the booking section as a Google Maps embed on the left and the shared appointment form in a rounded card on the right. Added a clinic address overlay and directions link, paired the first two form fields on wider screens, and put the form first on narrow screens.
+- Files changed: components/LandingPage.tsx, app/globals.css, design.md, plan.md, decisions.md, and updates.md.
+- Checks: npm run lint, npm run typecheck, npm run build, and production npm run qa passed, including embedded-form validation. Chrome checks at 390px and 1440px confirmed map rendering, address/directions, correct form/map order, equal desktop column heights, and no horizontal overflow; screenshots reviewed.
+- Decision: DEC-038. Next: confirm the clinic address and Google Maps/privacy handling before publication; other Phase 0 launch inputs remain open.
+
+
+### 2026-12-06 06:09 IST � STARTED � Codex � Rebuild the footer from reference
+
+- Task: adapt the supplied three-part dark footer reference to Follicare's palette and existing appointment flow.
+- Intended files: components/LandingPage.tsx, app/globals.css, design.md, plan.md, decisions.md, and updates.md.
+- Assumptions: use the official logo, site-listed contact/social links, section navigation, and a booking action in the right column; no newsletter endpoint is available in this preview.
+
+
+### 2026-12-06 06:12 IST � COMPLETED � Codex � Rebuilt the footer from reference
+
+- Replaced the compact footer with brand, social/contact, and navigation/booking columns plus a separated legal row and back-to-top link. Used the existing Follicare palette and logo; the booking action opens the shared form.
+- Files changed: components/LandingPage.tsx, app/globals.css, design.md, plan.md, decisions.md, and updates.md.
+- Checks: npm run lint, npm run typecheck, npm run build, and production npm run qa passed. Chrome checks at 320px, 390px, 768px, and 1440px verified responsive columns, no horizontal overflow, official-site social URLs, footer navigation, and booking-dialog behavior; mobile and desktop screenshots reviewed.
+- Decision: DEC-039. Next: confirm contact/social details and privacy links before publication; other Phase 0 launch inputs remain open.
+
+
+
+### 2026-12-06 12:14 IST — STARTED — Codex — Mark clinic on booking map
+
+- Task: add a visible clinic location pointer to the existing map in the booking section.
+- Intended files: components/LandingPage.tsx, app/globals.css, plan.md, decisions.md, and updates.md.
+- Assumption: retain the official-site address and existing directions link as preview content; the clinic must confirm the location before publication.
+
+
+### 2026-12-06 12:18 IST — COMPLETED — Codex — Marked clinic on booking map
+
+- Added a brand-colored pointer over the map centered on the clinic address query; retained the address card and directions link. Increased phone map height so the pointer stays visible above the card at narrow widths.
+- Files changed: components/LandingPage.tsx, app/globals.css, plan.md, decisions.md, and updates.md.
+- Checks: npm run lint, npm run typecheck, npm run build, and production npm run qa passed. Chrome checks at 320px, 390px, and 1440px confirmed the pin is inside the map, clear of the address card, the directions link remains, and there is no horizontal overflow. Reviewed the loaded 390px map screenshot.
+- Decision: DEC-040. Next: clinic to confirm precise address/map placement and third-party map/privacy handling before publication; existing Phase 0 launch approvals remain open.
+
+
+### 2026-12-06 12:19 IST — STARTED — Codex — Use Google Maps place marker
+
+- Task: replace the decorative map pin with the clinic’s own Google Maps marker and place information, matching the supplied reference.
+- Intended files: components/LandingPage.tsx, app/globals.css, plan.md, decisions.md, and updates.md.
+- Assumption: preserve the existing booking-section layout and form; use the official-site location data for the preview.
+
+
+### 2026-12-06 12:24 IST — COMPLETED — Codex — Used Google Maps clinic marker
+
+- Replaced the decorative pointer and address overlay with a Google Maps embed of the named clinic listing. The embed shows Google’s red marker and native place panel on desktop; phone widths show the red marker and listing label in Google’s compact map UI. Removed the color filter.
+- Files changed: components/LandingPage.tsx, app/globals.css, plan.md, decisions.md, and updates.md.
+- Checks: npm run lint, npm run typecheck, npm run build, and production npm run qa passed. Chrome screenshots at 320px, 390px, and 1440px confirmed the native marker and no horizontal overflow; the named place panel was verified in the desktop embed.
+- Decision: DEC-041 supersedes DEC-040 and DEC-038’s map presentation. Next: clinic to confirm its Google listing, address, and third-party map/privacy handling before publication; other Phase 0 approvals remain open.
+
+### 2026-12-06 13:02 IST � STARTED � Codex � Redesign doctor section with transparent portrait
+
+- Task: cut out and upscale the first Dr. Sushil Singh photograph, then match the supplied dark About section composition.
+- Intended files: public/images/doctor-cutout.png, components/LandingPage.tsx, app/globals.css, plan.md, decisions.md, design.md, and updates.md.
+- Assumptions: preserve the doctor's face, pose, clothing, and existing approved preview copy/action; use the supplied reference as layout direction.
+
+
+### 2026-12-06 13:08 IST � COMPLETED � Codex � Rebuilt doctor introduction with transparent cutout
+
+- Replaced the text-only doctor section with the supplied dark-panel composition, placing the transparent Dr. Singh cutout at the bottom right on desktop and below the copy on mobile. Kept the existing appointment action and draft copy.
+- Files changed: public/images/doctor-cutout.webp, components/LandingPage.tsx, app/globals.css, plan.md, decisions.md, design.md, and updates.md.
+- Checks: npm run lint, npm run typecheck, npm run build, and production npm run qa passed. Reviewed Chrome captures of the doctor section at 390px and 1440px; no horizontal overflow across the seven QA widths. Asset is 1145 � 1374 with alpha and 131,614 bytes.
+- Decision: DEC-042. Next: obtain Dr. Singh's visual identity and campaign-use approval for the generated cutout before publication; remaining Phase 0 launch approvals still apply.
+
+
+### 2026-12-06 13:19 IST � STARTED � Codex � Make doctor portrait visibly cross the panel edge
+
+- Task: correct the About section overlap so Dr. Singh visibly extends into the white space above the brown panel as in the clarified reference.
+- Intended files: app/globals.css, plan.md, decisions.md, design.md, and updates.md.
+- Assumption: preserve the same cutout, copy, and form action; make the overlap reliable at desktop and phone widths.
+
+
+### 2026-12-06 13:21 IST � COMPLETED � Codex � Made portrait pop above About panel
+
+- Sized the desktop portrait from panel height and gave it an explicit overlap; moved the portrait before the copy on phones so its head also crosses the top edge. The image, doctor copy, and booking action remain the same.
+- Files changed: app/globals.css, plan.md, decisions.md, design.md, and updates.md.
+- Checks: npm run lint, npm run typecheck, npm run build, and production npm run qa passed. Chrome geometry at 390px, 768px, 900px, and 1440px confirmed 40px, 32px, 32px, and 50px overlap respectively, with no horizontal overflow. Reviewed full edge captures at 390px and 1440px.
+- Decision: DEC-043 supersedes DEC-042 for portrait placement. Next: obtain Dr. Singh's visual identity and campaign-use approval for the cutout before publication; other Phase 0 blockers remain.
+
+
+### 2026-12-06 13:27 IST � STARTED � Codex � Add restrained backdrop behind doctor
+
+- Task: add the reference-inspired rounded backdrop and one subtle dot accent behind Dr. Singh in the About section.
+- Intended files: app/globals.css, plan.md, decisions.md, design.md, and updates.md.
+- Assumption: use Follicare's existing warm palette, keep text unchanged, and preserve the portrait's visible pop above the brown panel.
+
+
+### 2026-12-06 13:32 IST � COMPLETED � Codex � Added doctor backdrop and dot accent
+
+- Added a muted tan rounded CSS panel and one dotted accent behind the transparent portrait. Kept his head crossing into the white gap and left the doctor text and booking action unchanged. Adjusted intermediate-width copy spacing and the image sizes hint for a clear side-by-side layout.
+- Files changed: app/globals.css, components/LandingPage.tsx, plan.md, decisions.md, design.md, and updates.md.
+- Checks: npm run lint, npm run typecheck, npm run build, and production npm run qa passed. Chrome captures reviewed at 390px, 768px, and 1440px; geometry checked at 390, 701, 768, 900, 950, 1100, 1101, and 1440px with portrait overlap preserved and no horizontal overflow.
+- Decision: DEC-044. Next: obtain Dr. Singh's visual identity and campaign-use approval for the cutout before publication; remaining Phase 0 launch inputs stay open.
+
+
+### 2026-12-06 13:33 IST � STARTED � Codex � Widen doctor backdrop around the cutout
+
+- Task: give the tan rounded backdrop visible space on both sides of the doctor instead of letting the coat extend beyond it.
+- Intended files: app/globals.css, plan.md, decisions.md, design.md, and updates.md.
+- Assumption: keep the current portrait scale, head overlap, copy, and appointment action while making the backdrop responsive.
+
+
+### 2026-12-06 13:37 IST � COMPLETED � Codex � Gave doctor backdrop side padding
+
+- Widened the tan rounded backdrop beyond the coat on both sides, preserved the head popping above it, and stacked the About section through 740px so the larger backdrop stays clear of the copy.
+- Files changed: app/globals.css, plan.md, decisions.md, design.md, and updates.md.
+- Checks: npm run lint, npm run typecheck, npm run build, and production npm run qa passed. Chrome captures reviewed at 390px, 701px, 741px, 768px, and 1440px. Geometry at 320, 390, 701, 740, 741, 768, 900, 1100, and 1440px confirmed side margins inside the backdrop, preserved head overlap, and no horizontal overflow.
+- Decision: DEC-045 supersedes DEC-044 for backdrop width. Next: obtain Dr. Singh's visual identity and campaign-use approval for the cutout before publication; other Phase 0 inputs remain open.
+
+
+### 2026-12-06 13:48 IST � STARTED � Codex � Animate existing landing-page sections
+
+- Task: implement the approved calm adaptation of the Pinterest motion reference on the current hero and page sections.
+- Intended files: components/LandingPage.tsx, app/globals.css, scripts/qa.mjs, plan.md, decisions.md, design.md, and updates.md.
+- Assumptions: no new sections or claims; keep booking controls and popup timing immediately usable; respect reduced motion and reveal content if JavaScript fails.
+
+
+### 2026-12-06 13:53 IST � COMPLETED � Codex � Animated existing landing-page sections
+
+- Added a staged hero entrance and one-time scroll reveals for the concern, doctor, clinic, FAQ, booking, and footer groups. Preserved the doctor cutout position, carousel and FAQ interactions, fixed booking controls, and automatic popup timing. Reduced-motion and no-JavaScript visitors retain visible content; keyboard focus reveals pending content.
+- Files changed: components/LandingPage.tsx, app/globals.css, scripts/qa.mjs, plan.md, decisions.md, design.md, and updates.md.
+- Checks: npm run lint, npm run typecheck, npm run build, and production npm run qa passed. Chrome QA covered seven widths, hero and scroll animation, reduced motion, no-script visibility, popup timing, form behavior, and no horizontal overflow; 390px and 1440px hero screenshots reviewed.
+- Decision: DEC-046. Next: stakeholder review of motion feel and remaining Phase 0 content/identity approvals before publication.
+
+
+
+### 2026-12-06 13:56 IST — STARTED — Codex — Strengthen landing-page motion
+
+- Task: respond to feedback that the first animation pass feels too simple by adding distinct, more visible choreography to existing sections.
+- Intended files: components/LandingPage.tsx, app/globals.css, scripts/qa.mjs, plan.md, decisions.md, design.md, and updates.md.
+- Assumptions: follow the supplied Pinterest motion reference while preserving existing content, booking behavior, reduced-motion support, and the doctor's final pop-out placement.
+
+
+### 2026-12-06 13:59 IST — COMPLETED — Codex — Strengthened landing-page motion
+
+- Replaced the uniform fade/rise with a line-wipe hero, directional image entrance, staggered concern cards and FAQ items, alternating section slides, and a doctor portrait rise/scale. Preserved the final portrait pop-out, appointment interactions, reduced-motion mode, and no-JavaScript visibility.
+- Files changed: components/LandingPage.tsx, app/globals.css, scripts/qa.mjs, plan.md, decisions.md, design.md, and updates.md.
+- Checks: npm run lint, npm run typecheck, npm run build, and production npm run qa passed. QA covered seven widths, animation variants and card staggering, reduced motion, no-script visibility, popup and form behavior, and no horizontal overflow. Chrome captures at 390px and 1440px confirmed the doctor still overlaps the panel by 40px and 50px respectively.
+- Decision: DEC-047 supersedes DEC-046 for motion choreography. Next: stakeholder review of the stronger motion; Phase 0 identity, content, and campaign-use approvals remain before publication.
+
+
+### 2026-12-06 14:01 IST — STARTED — Codex — Fix disappearing services heading
+
+- Task: reproduce and fix the services heading remaining hidden after the stronger scroll reveal.
+- Intended files: app/globals.css, components/LandingPage.tsx if needed, scripts/qa.mjs, plan.md, decisions.md, design.md, and updates.md.
+- Assumption: preserve the stronger motion in other sections and make service text reliably visible during normal scrolling and anchor navigation.
+
+
+### 2026-12-06 14:05 IST — COMPLETED — Codex — Fixed services reveal visibility
+
+- Reproduced the hidden services heading at 1440px: clipping the observed element kept IntersectionObserver from firing. Moved headline and image-wipe clipping to inner content, leaving the observed elements visible to the observer. Added browser QA for the finished heading and clinic-image reveal.
+- Files changed: app/globals.css, scripts/qa.mjs, plan.md, decisions.md, design.md, and updates.md.
+- Checks: npm run lint, npm run typecheck, npm run build, and production npm run qa passed. Browser captures at 390px and 1440px show visible services text and cards; desktop heading reaches opacity 1 and clip-path inset(0px), with no horizontal overflow. Reduced-motion and no-JavaScript checks remain passing.
+- Decision: DEC-048 amends the clipping implementation of DEC-047. Next: stakeholder review of the restored services reveal; Phase 0 content, identity, and image approvals remain before publication.
+
+### 2026-12-06 14:06 IST — STARTED — Codex — Speed up booking map
+
+- Task: begin loading the Google map before the booking section reaches the viewport and remove its reveal delay.
+- Intended files: components/LandingPage.tsx, app/globals.css, plan.md, decisions.md, updates.md.
+- Assumption: keep the existing Google listing embed and frontend preview scope.
+
+
+### 2026-12-06 14:09 IST — COMPLETED — Codex — Started booking map earlier
+
+- The Google Maps iframe stays lazy at the top of the page, then starts eagerly within 1800px of the viewport. Removed the map's one-second scroll reveal so it appears as soon as Google renders it.
+- Files changed: components/LandingPage.tsx, app/globals.css, scripts/qa.mjs, plan.md, decisions.md, updates.md.
+- Checks: npm run lint, npm run typecheck, npm run build, and production npm run qa passed. Browser QA verified the lazy-to-eager switch on 390px mobile and 1440px desktop and confirmed the map has no reveal attribute. Google's own response time was not benchmarked.
+- Decision: DEC-049. Next: review perceived map speed on a real mobile connection; remaining Phase 0 content and clinic approvals are still needed before publication.
+
+
+### 2026-12-06 14:10 IST — STARTED — Codex — Rework hero entrance from supplied frames
+
+- Task: adapt the reference sequence to the existing Follicare hero: image established first, then pill and booking action, then a progressive headline and supporting copy.
+- Intended files: components/LandingPage.tsx, app/globals.css, scripts/qa.mjs, plan.md, decisions.md, updates.md.
+- Assumptions: preserve current copy, brand, image and appointment action; the reference screenshots are a motion guide, not new content.
+
+
+### 2026-12-06 14:13 IST — COMPLETED — Codex — Adapted reference hero sequence
+
+- Replaced the hero line wipe and image slide with an already-visible image, early pill and booking button, eight staggered headline words, and later supporting copy. Kept existing Follicare copy and image. Reduced-motion mode shows all content immediately.
+- Files changed: components/LandingPage.tsx, app/globals.css, scripts/qa.mjs, plan.md, decisions.md, updates.md.
+- Checks: npm run lint, npm run typecheck, npm run build, and production npm run qa passed. Browser QA verified exact word and button delays, reduced motion, no-JavaScript visibility, and seven widths. Reviewed final captures at 390px and 1440px with full text and image visible and no horizontal overflow.
+- Decision: DEC-050 supersedes DEC-047's hero entrance only. Next: stakeholder review of the entrance pacing; remaining Phase 0 content and image approvals are required before publication.
+
+
+### 2026-12-06 14:20 IST � STARTED � Codex � Separate and animate hero image layers
+
+- Task: create a static pale hero background and a separate doctor-patient foreground; ease the people into place and remove the awkward lower-left cutout edge shown in the comparison.
+- Intended files: public/images/hero-*, components/LandingPage.tsx, app/globals.css, scripts/qa.mjs, plan.md, decisions.md, design.md, updates.md.
+- Assumptions: preserve the current Follicare people and palette for the frontend preview; the reference controls crop and motion, not clinic claims or content.
+
+
+### 2026-12-06 14:27 IST � COMPLETED � Codex � Layered hero entrance and cleaner lower crop
+
+- Generated and optimized a fixed pale panel and a separate transparent doctor-patient foreground from the supplied hero composite. Aligned and clipped the foreground at the panel bottom to remove the awkward hand/clipboard edge; the people now ease 10px horizontally and 28px upward into place over 850ms, while the panel stays still.
+- Files changed: public/images/hero-panel.webp, public/images/hero-people.webp, components/LandingPage.tsx, app/globals.css, scripts/qa.mjs, plan.md, decisions.md, design.md, updates.md.
+- Checks: npm run lint, npm run typecheck, npm run build, and production npm run qa passed using installed Chrome. QA checked seven widths, three desktop heights, static panel/animated foreground, reduced motion, no horizontal overflow, and existing booking behavior. Reviewed 1440px desktop and 390px phone screenshots. Trail refreshed after edits.
+- Decision: DEC-051; DEC-050 remains for headline pacing. Next: stakeholder review of the new hero crop and motion; generated-image fidelity, depicted identities, and campaign-use consent must be confirmed before publication.
+
+
+### 2026-12-06 14:28 IST � STARTED � Codex � Correct hero foreground direction
+
+- Task: change the doctor-patient entrance to a straight bottom-to-top slide with no horizontal movement.
+- Intended files: app/globals.css, scripts/qa.mjs, decisions.md, design.md, updates.md.
+- Assumption: preserve the fixed panel, final crop, 28px travel, and 850ms easing.
+
+
+### 2026-12-06 14:30 IST � COMPLETED � Codex � Corrected hero slide to bottom-to-top
+
+- Removed the foreground's horizontal translation. The doctor-patient layer now rises straight up by 28px into the fixed panel; its final crop and reduced-motion behavior are unchanged.
+- Files changed: app/globals.css, scripts/qa.mjs, plan.md, decisions.md, design.md, updates.md.
+- Checks: npm run lint, npm run typecheck, npm run build, and production npm run qa passed. Browser QA checks the actual animation keyframes for zero horizontal travel and the existing responsive and booking behavior. Trail refreshed.
+- Decision: DEC-052 supersedes DEC-051's motion direction. Next: stakeholder review of the corrected motion; generated-image fidelity, identities, and campaign-use consent remain publication checks.
+
+
+### 2026-12-06 14:31 IST � STARTED � Codex � Close hero panel edge gaps
+
+- Task: remove visible pale gaps at the foreground's right and bottom edges so the people appear seated inside the fixed panel during their upward entrance.
+- Intended files: app/globals.css, scripts/qa.mjs, plan.md, decisions.md, design.md, updates.md.
+- Assumption: retain the current generated assets, vertical-only motion, and clipboard overlap on the left.
+
+
+
+### 2026-12-06 14:40 IST — STARTED — Claude Code — Finish hero panel edge-gap fix
+
+- Task: continue Codex's unfinished 14:31 task; make the doctor-patient foreground read as sitting inside the fixed pale panel (no pale slivers at right/bottom, rounded lower-right corner respected) at all hero sizes.
+- Intended files: public/images/hero-people.webp, app/globals.css, scripts/qa.mjs, plan.md, decisions.md, design.md, updates.md.
+- Assumption: keep vertical-only 28px/850ms rise, clipboard overlap on the left, and existing assets' look.
+
+
+### 2026-12-06 14:58 IST — COMPLETED — Claude Code — Hero people now sit inside the panel
+
+- Finished Codex's 14:31 task. Root causes: (1) the people cutout stopped about 4 artwork px short of the panel's right and bottom edges; (2) the interim CSS stretch (`object-fit: fill`, +12px/+8px) distorted the figures. On height-capped viewports (e.g. 1440×700) the panel was letterboxed while the people filled the frame, so the people spilled past the box.
+- Fix: extended the figures' right and bottom edge pixels past the panel edges in a new asset `hero-people-seated.webp`, smoothing the colour and tapering the shoulder; the original is backed up at .tools/asset-backup/hero-people.pre-extrude.webp. The stretch was removed. The clip was re-measured to sit just outside the panel edges with the matching ~82px corner. The frame is now width-capped so it always keeps the 1341:1173 ratio. The asset was renamed because a running Next server keeps optimised images in memory under the old URL.
+- Files changed: public/images/hero-people-seated.webp (replaces hero-people.webp), components/LandingPage.tsx, app/globals.css, scripts/qa.mjs, plan.md, decisions.md, design.md, updates.md.
+- Checks: npm run lint, npm run typecheck, npm run build, and npm run qa against `next start` on :3100 all passed. QA now also asserts that the frame, panel and people rectangles match and the frame keeps the artwork ratio at 1440×900, 1440×700, 1280×800 and 390×844. Visual review: zoomed corner captures at those sizes show no pale rim; a mid-rise frame (250ms) shows the people clipped at the box bottom.
+- Note: the default CHROME_PATH in scripts/qa.mjs points to a missing Playwright Chromium; QA was run with CHROME_PATH set to the installed Chrome.
+- Decision: DEC-053 (implementation note added). Next: stakeholder review of the hero entrance on a real phone. Generated-image fidelity, depicted identities and campaign-use consent are still publication checks.
+
+
+### 2026-12-06 15:05 IST — STARTED — Claude Code — Deepen hero people slide-in
+
+- Task: start the doctor-patient rise 30% of the image height lower (was 28px), still vertical-only.
+- Intended files: app/globals.css, scripts/qa.mjs, plan.md, decisions.md, design.md, updates.md.
+
+
+### 2026-12-06 15:12 IST — COMPLETED — Claude Code — Hero people rise from 30% lower
+
+- Changed the hero-people-settle start from 28px to 30% of the layer's height (≈170px desktop, ≈94px phone). Still vertical-only, 850ms ease-out, 100ms delay, clipped at the panel bottom.
+- Files changed: app/globals.css, scripts/qa.mjs (the start offset is now sampled from the live animation, because DOMMatrix cannot parse % keyframes), plan.md, decisions.md, design.md, updates.md.
+- Checks: lint, typecheck, build, and QA on next start :3100 passed; the 250ms frame was reviewed visually.
+- Decision: DEC-054 (supersedes DEC-052 travel distance). Next: review the pacing on a real phone; if the larger move feels rushed, lengthen the 850ms duration.
+
+
+### 2026-12-06 15:20 IST — COMPLETED — Claude Code — Hero people emerge slowly from fully hidden
+
+- The user replaced the 30% request: the rise now starts at 110% (fully hidden below the panel's bottom clip) and takes 2200ms with cubic-bezier(0.33, 0, 0.15, 1): soft start, long gentle landing, no overshoot. The 100ms delay is kept, and `will-change: transform` was added. Motion is still vertical-only; reduced motion is unchanged.
+- Files changed: app/globals.css, scripts/qa.mjs (start offset checked with ±1px tolerance; end sampled at 2300ms), plan.md, decisions.md, design.md, updates.md.
+- Checks: lint, typecheck, build, and QA on next start :3100 passed. Frames at 300/700/1200/1800ms were reviewed: the people emerge from inside the box with no jump.
+- Decision: DEC-055 supersedes DEC-054. Next: feel-check on a real phone; tune duration (2.2s) if it reads too slow for ad traffic.
+
+
+### 2026-12-06 15:28 IST — COMPLETED — Claude Code — Hero people: subtle short settle
+
+- Per the user, DEC-055 was too slow and started too low. The people now start ~90% visible (10% offset) and settle straight up over 1200ms with cubic-bezier(0.25, 0.6, 0.3, 1), a soft ease-out with no overshoot, after a 100ms delay.
+- Files changed: app/globals.css, scripts/qa.mjs, plan.md, decisions.md, design.md, updates.md.
+- Checks: lint, typecheck, build, and QA on next start :3100 (see the result above in this session).
+- Decision: DEC-056 supersedes DEC-055. Next: feel-check on a real phone.
+
+### 2026-12-06 17:20 IST — STARTED — Codex — Match intro motion and loop services cards
+
+- Task: apply the hero supporting sentence's fade-and-lift entrance to the services intro, and move service cards continuously from right to left in a seamless loop.
+- Intended files: components/LandingPage.tsx, app/globals.css, plan.md, decisions.md, updates.md; relevant QA only if needed.
+- Assumptions: retain existing card links, arrows, manual touch scrolling, and reduced-motion behavior.
+
+### 2026-12-06 17:24 IST — STARTED — Codex — Optimize clinic reception image
+
+- Task: convert the image beside Visit Follicare in Kolkata to an efficient web format and update its page reference.
+- Intended files: public/images/clinic.*, components/LandingPage.tsx, plan.md, decisions.md, updates.md.
+- Assumption: preserve the 936×806 composition and visible quality; retain the original in the ignored asset backup directory.
+
+
+### 2026-12-06 17:25 IST — COMPLETED — Codex — Services intro motion and continuous carousel
+
+- Changed: the services heading and paragraph now reveal with the hero supporting text's fade-and-lift timing. Service cards move continuously from right to left and wrap across repeated sets. Existing arrows, touch scrolling, card appointment actions, and reduced-motion behavior remain available; movement pauses during pointer/focus interaction and while offscreen.
+- Files changed: components/LandingPage.tsx, app/globals.css, scripts/qa.mjs, plan.md, decisions.md, updates.md.
+- Checks: npm run lint, npm run typecheck, npm run build, and npm run qa against next start on :3100 passed. QA covers carousel movement, wrap boundary, accessible card count, and reduced motion. Captured and reviewed services at 390px and 1440px; no horizontal page overflow.
+- Decision: DEC-057. Next: stakeholder feel-check on a real phone. This task has no additional blocker; the broader launch checks in plan.md remain open.
+
+### 2026-12-06 17:28 IST — STARTED — Codex — Tune services into an unmistakable marquee
+
+- Task: make the existing right-to-left card loop read clearly as a continuous marquee.
+- Intended files: components/LandingPage.tsx, app/globals.css, scripts/qa.mjs, plan.md, decisions.md, updates.md.
+- Assumption: retain appointment actions, manual controls, and reduced-motion support. Another agent has marked LandingPage.tsx active for clinic image optimization; do not edit that file until its handoff is recorded.
+
+### 2026-12-06 17:32 IST — COMPLETED — Codex — Optimize clinic reception image
+
+- Converted public/images/clinic.jpg (117,232 bytes) to public/images/clinic.avif (29,469 bytes, 75% smaller) at the same 936×806 dimensions, and updated the clinic section reference. The original JPEG is backed up at ignored .tools/asset-backup/clinic.original.jpg. Compared both images visually; the clinic photo remains clear.
+- Files changed: public/images/clinic.avif (replaces clinic.jpg), components/LandingPage.tsx, design.md, plan.md, decisions.md, updates.md.
+- Checks: Sharp metadata confirmed dimensions and format; npm run typecheck and npm run build passed; Trail found the single updated code reference. Desktop and mobile use the same responsive image element, with no layout dimension change.
+- Decision: DEC-058. Next: the concurrent marquee task may resume editing LandingPage.tsx. Broader frontend QA and campaign-use image approval remain open in plan.md.
+
+
+### 2026-12-06 17:34 IST — COMPLETED — Codex — Services marquee pace
+
+- Changed: increased the existing continuous right-to-left services loop from 35 to 80 px/s so it reads clearly as a marquee. The seamless wrap, manual arrows/touch controls, card appointment actions, and reduced-motion pause remain in place.
+- Files changed: components/LandingPage.tsx, scripts/qa.mjs, plan.md, decisions.md, updates.md.
+- Checks: npm run lint, npm run typecheck, npm run build, and npm run qa against next start on :3100 passed. QA now measures visible movement over 500 ms and still checks seamless wrap and reduced motion.
+- Decision: DEC-059 refines DEC-057. Next: real-phone feel-check of marquee speed; broader launch checks remain open in plan.md.
+
+### 2026-12-06 17:37 IST — STARTED — Codex — Resume marquee after arrow use
+
+- Task: keep both carousel arrows working and resume the marquee automatically after each smooth arrow scroll completes.
+- Intended files: components/LandingPage.tsx, scripts/qa.mjs, plan.md, decisions.md, updates.md.
+- Assumption: hovering or keyboard focus on a card may pause motion, but resting on an arrow must not hold the marquee stopped.
+
+### 2026-12-06 17:42 IST — COMPLETED — Codex — Marquee resumes after either arrow
+
+- Changed: arrow clicks pause the marquee for the smooth one-card scroll, then the continuous right-to-left motion resumes even while the arrow stays hovered or focused. Card-track hover/focus still pauses movement. Moved the desktop/tablet right arrow clear of the fixed booking tab and gave both arrows matching circular controls.
+- Files changed: components/LandingPage.tsx, app/globals.css, scripts/qa.mjs, plan.md, decisions.md, updates.md.
+- Checks: npm run lint, npm run typecheck, and npm run build passed. Browser QA against next start on :3100 passed after the behavior and right-arrow placement changes; it clicks both arrows with a real pointer, verifies their scroll directions and marquee restart, and checks the existing mobile/desktop flows. A final build passed after matching the left arrow's styling. Desktop screenshot and hit testing confirm the right arrow is unobstructed.
+- Decision: DEC-060. Next: real-phone feel-check; broader launch checks remain open in plan.md.
+
+### 2026-12-06 17:43 IST — STARTED — Codex — Simplify services carousel entrance
+
+- Task: replace the cards' staggered rise, tilt, and scale appearance with one smooth fade-in for the carousel.
+- Intended files: app/globals.css, scripts/qa.mjs, plan.md, decisions.md, updates.md.
+- Assumption: the marquee's steady movement and both arrow interactions stay as implemented.
+
+### 2026-12-06 17:45 IST — COMPLETED — Codex — Services carousel fades in smoothly
+
+- Changed: removed the cards' individual staggered rise, tilt, and scale entrance. The whole carousel now uses one 900 ms opacity fade as it enters view; the marquee movement and arrows are unchanged.
+- Files changed: app/globals.css, scripts/qa.mjs, plan.md, decisions.md, updates.md.
+- Checks: npm run lint, npm run typecheck, npm run build, and npm run qa against next start on :3100 passed. Browser checks at 390px and 1440px confirmed full final opacity, no card transform, and moving cards; reduced-motion and arrow checks remain in QA.
+- Decision: DEC-061. Next: real-phone feel-check; broader launch checks remain open in plan.md.
+
+### 2026-12-06 17:45 IST — STARTED — Codex — Match doctor, clinic, and FAQ text entrances to hero sentence
+
+- Task: apply the hero supporting sentence's fade-and-lift motion to the complete doctor, clinic, and FAQ intro text blocks.
+- Intended files: components/LandingPage.tsx, app/globals.css, scripts/qa.mjs, plan.md, decisions.md, updates.md.
+- Assumption: keep each block's current copy, action, layout, and scroll-triggered timing context; preserve reduced-motion and no-JavaScript visibility.
+
+### 2026-12-06 17:48 IST — COMPLETED — Codex — Match three copy blocks to hero lede motion
+
+- Changed: doctor introduction, clinic visit information, and FAQ intro now reveal as complete blocks with the hero sentence's 34px upward fade, 720 ms duration, and ease-out curve. Removed their sideways slides and the clinic copy's extra delay. Copy, actions, layout, and other section motion remain intact.
+- Files changed: components/LandingPage.tsx, app/globals.css, scripts/qa.mjs, plan.md, decisions.md, updates.md.
+- Checks: npm run lint, npm run typecheck, npm run build, and npm run qa against next start on :3100 passed. QA verifies all three blocks start hidden at the correct offset, use the requested timing, and finish visible; responsive, reduced-motion, and no-script checks passed.
+- Decision: DEC-062. Next: real-phone feel-check; broader launch checks remain open in plan.md.
+
+### 2026-12-06 17:56 IST — STARTED — Codex — Restore plain carousel arrows
+
+- Task: undo the unsolicited circular arrow styling while keeping both arrows clickable and the marquee resuming after use.
+- Intended files: app/globals.css, plan.md, decisions.md, updates.md; relevant QA if placement changes.
+- Assumption: retain the original plain chevron treatment and place the right control in a clear gutter beside the cards.
+
+### 2026-12-06 17:59 IST — COMPLETED — Codex — Restore plain carousel arrows
+
+- Changed: removed the unsolicited circular backgrounds and shadows. Both arrows are again plain transparent chevrons. A 48px right gutter on desktop/tablet keeps the original right-chevron placement clickable beside the fixed booking tab; marquee restart behavior remains unchanged.
+- Files changed: app/globals.css, scripts/qa.mjs, plan.md, decisions.md, updates.md.
+- Checks: npm run lint, npm run typecheck, npm run build, and npm run qa against next start on :3100 passed. QA checks transparent, shadow-free, unobstructed arrows and clicks both directions while verifying marquee restart. Reviewed 390px and 1440px screenshots; no horizontal overflow.
+- Decision: DEC-063 supersedes DEC-060's arrow styling only. Next: real-phone feel-check; broader launch checks remain open in plan.md.
+
+### 2026-12-06 18:00 IST — STARTED — Codex — Restore full-width carousel and outside arrows
+
+- Task: remove the extra right gutter so service cards reach the section's left and right margins, with plain chevrons beyond the card track on both sides.
+- Intended files: app/globals.css, scripts/qa.mjs, plan.md, decisions.md, updates.md.
+- Assumption: keep the marquee and arrow interaction behavior; ensure the right arrow remains clickable beside the fixed booking tab.
+
+### 2026-12-06 18:05 IST — COMPLETED — Codex — Full-width services carousel with outside arrows
+
+- Changed: removed the added 48px right gutter so the service card track fills the section container from left to right. Restored the plain right chevron's original outside position on desktop, with responsive outside placement on tablet and phone. Positioned the fixed booking tab above the carousel control at the supplied viewing size so it no longer covers the arrow.
+- Files changed: app/globals.css, scripts/qa.mjs, plan.md, decisions.md, updates.md.
+- Checks: npm run lint, npm run typecheck, npm run build, and npm run qa against next start on :3100 passed. QA measures track-to-container alignment and chevron placement at seven widths, checks the 792px right arrow against the booking tab, and still verifies arrow clicks and marquee restart. Reviewed 792px and 1440px screenshots; no horizontal overflow.
+- Decision: DEC-064 supersedes DEC-063's right-gutter choice. Next: real-device feel-check; broader launch checks remain open in plan.md.
+
+### 2026-12-06 18:18 IST — STARTED — Codex — Straddle doctor backdrop with dot grid
+
+- Task: move the existing dotted grid right so it crosses the tan rounded backdrop edge, with visible dots on both the tan and dark panel.
+- Intended files: app/globals.css, scripts/qa.mjs, plan.md, decisions.md, updates.md.
+- Assumption: preserve the doctor image, backdrop size/color, and content; keep the dot motif within the viewport at phone and tablet widths.
+
+### 2026-12-06 18:22 IST — COMPLETED — Codex — Doctor dots straddle the tan backdrop
+
+- Changed: moved the existing dotted grid right so it sits partly over the tan rounded backdrop and partly over the dark doctor panel. At tablet widths, moved the portrait 1rem left and narrowed the motif slightly to keep it fully visible without crowding copy. The image, backdrop, and content remain the same.
+- Files changed: app/globals.css, scripts/qa.mjs, plan.md, decisions.md, updates.md.
+- Checks: npm run lint, npm run typecheck, npm run build, and npm run qa against next start on :3100 passed. QA verifies the dots cross the backdrop edge and stay in the viewport at seven widths, with no horizontal overflow. Reviewed 390px, 768px, and 1440px captures.
+- Decision: DEC-065. Next: real-device visual review; broader launch checks remain open in plan.md.
+
+### 2026-12-06 18:23 IST — STARTED — Codex — Bottom-up FAQ and media reveals
+
+- Task: replace the FAQ questions' rightward entrance with a staggered bottom-up reveal; make the clinic image and booking map appear from below instead of using a wipe or no entrance.
+- Intended files: components/LandingPage.tsx, app/globals.css, scripts/qa.mjs, plan.md, decisions.md, updates.md.
+- Assumption: preserve FAQ accordion behavior, map preloading, reduced-motion behavior, and no-JavaScript visibility.
+
+### 2026-12-06 18:27 IST — COMPLETED — Codex — FAQ and media rise from below
+
+- Changed: FAQ question rows now stagger upward from 42px below with no rightward movement. The Visit Follicare photo and booking map rise from 38px below, replacing the photo wipe and the map's static entrance. The map still begins loading before its section enters view.
+- Files changed: components/LandingPage.tsx, app/globals.css, scripts/qa.mjs, plan.md, decisions.md, updates.md.
+- Checks: npm run lint, npm run typecheck, npm run build, and npm run qa against next start on :3100 passed. QA checks stagger offsets/delays, media rise, completed visibility, map preloading, reduced motion, and no-script visibility. A 390px browser check confirmed vertical-only starting transforms for FAQ, clinic photo, and map.
+- Decision: DEC-066 supersedes earlier rightward FAQ and image-wipe motion and the map's no-reveal choice; early map loading remains. Next: real-device feel-check; broader launch checks remain open in plan.md.
+
+### 2026-12-06 18:30 IST — STARTED — Codex — Match booking form and map entrance
+
+- Task: make the embedded booking form card use the same bottom-up reveal as the adjacent map.
+- Intended files: components/LandingPage.tsx, scripts/qa.mjs, plan.md, decisions.md, updates.md.
+- Assumption: keep the form fields, placement, validation, and map preloading unchanged; both use the existing 38px rise timing.
+
+### 2026-12-06 18:32 IST — COMPLETED — Codex — Booking form matches map rise
+
+- Changed: the embedded booking form card now uses the map's existing 38px bottom-up fade instead of a sideways entrance. No form fields, validation, placement, or map loading logic changed.
+- Files changed: components/LandingPage.tsx, scripts/qa.mjs, plan.md, decisions.md, updates.md.
+- Checks: npm run lint, npm run typecheck, npm run build, and npm run qa against next start on :3100 passed. QA confirms form and map start with the same vertical-only reveal and finish visible on desktop; the form's completed reveal was also verified at 390px. Existing form and map-loading checks passed.
+- Decision: DEC-067. Next: real-device feel-check; broader launch checks remain open in plan.md.
+
+### 2026-12-06 18:32 IST — STARTED — Codex — Fade in hero patient-count pill
+
+- Task: give the “50+ Happy Patients” hero pill a clean opacity fade instead of its current fade-and-lift entrance.
+- Intended files: app/globals.css, scripts/qa.mjs, plan.md, decisions.md, updates.md.
+- Assumption: keep the pill copy, appearance, early timing in the hero sequence, and reduced-motion visibility.
+
+### 2026-12-06 18:35 IST — COMPLETED — Codex — Hero pill fades in place
+
+- Changed: the “50+ Happy Patients” pill now animates opacity only, from 0 to 1 over 720 ms after its existing 100 ms delay. It no longer moves upward. The rest of the hero sequence and pill styling are unchanged.
+- Files changed: app/globals.css, scripts/qa.mjs, plan.md, decisions.md, updates.md.
+- Checks: npm run lint, npm run typecheck, npm run build, and npm run qa against next start on :3100 passed. Browser QA samples the pill's start/end opacity and unchanged position, confirms the phone uses the same animation, and checks reduced motion disables it.
+- Decision: DEC-068. Next: real-device feel-check; broader launch checks remain open in plan.md.
+### 2026-12-06 19:13 IST � STARTED � Codex � Responsive coverage across target viewports
+
+- Task: make the existing frontend preview responsive at the requested phone, tablet, desktop, and ultrawide viewport sizes.
+- Intended files: app/globals.css, components/LandingPage.tsx if needed, scripts/qa.mjs, plan.md, decisions.md, updates.md.
+- Assumption: preserve approved visuals and form behavior; this is frontend preview work, with launch requirements still pending.
+
+
+### 2026-12-06 19:20 IST — STARTED — Codex — Match section pills to FAQ
+
+- Task: add FAQ-style labels to the services, doctor, and clinic sections and give the booking label the same pill treatment.
+- Intended files: components/LandingPage.tsx, app/globals.css, plan.md, decisions.md, updates.md.
+- Assumption: the existing hero patient-count pill and FAQ pill stay as designed; section labels describe navigation, not medical claims.
+
+
+### 2026-12-06 19:19 IST � COMPLETED � Codex � Responsive viewport coverage
+
+- Changed: audited twelve requested CSS-pixel viewports, made the phone header booking button 48px tall, fixed the 320px bottom sheet alignment and close-button clipping, and scaled the hero content for ultrawide widths.
+- Files changed: app/globals.css, scripts/qa.mjs, plan.md, decisions.md, updates.md. An ignored browser audit helper and screenshots remain under .tools for local review.
+- Checks: npm run lint, npm run typecheck, npm run build, and npm run qa against the production server on :3102 passed. Browser QA checked 320x568 through 3440x1440, no page-wide horizontal overflow, booking controls, 320px/390px sheets, existing form behavior, reduced motion, and no-script visibility. Visually reviewed 320px, 768px, 1024px, and 3440px hero captures.
+- Decision: DEC-069. Next: real-device iOS/Android and desktop visual QA, then continue the remaining frontend and launch criteria in plan.md. The preview still does not send enquiries.
+
+
+### 2026-12-06 19:23 IST — COMPLETED — Codex — Match section pills to FAQ
+
+- Changed: added matching pills to Services, About Us, and Visit the Clinic; restyled the booking label as a pill; shared the FAQ pill style; added a contrasting dark-panel variant.
+- Files changed: components/LandingPage.tsx, app/globals.css, plan.md, decisions.md, updates.md.
+- Checks: npm run lint, npm run typecheck, npm run build, and npm run qa against :3103 with installed Chrome passed, including twelve phone/tablet/desktop/ultrawide viewports. The first QA attempt failed only because its configured Chromium path was unavailable.
+- Decision: DEC-070. Next: real-device review and outstanding launch criteria in plan.md.
+
+
+### 2026-12-06 19:30 IST — STARTED — Codex — Align action buttons with navigation CTA
+
+- Task: use the top navigation Book Appointment button's dimensions and corner radius for action buttons and service-card action labels.
+- Intended files: app/globals.css, components/LandingPage.tsx, plan.md, decisions.md, updates.md.
+- Assumption: action controls share the shape; FAQ toggles, carousel arrows, close icons, and the fixed vertical booking tab retain their functional layouts.
+
+
+### 2026-12-06 19:35 IST — COMPLETED — Codex — Align action buttons with navigation CTA
+
+- Changed: standardized appointment, doctor, clinic contact, footer, submit, and service-card action geometry to the navigation button; removed the underline action styling and rounded footer bar.
+- Files changed: app/globals.css, components/LandingPage.tsx, plan.md, decisions.md, updates.md.
+- Checks: npm run lint, npm run typecheck, npm run build, and npm run qa against :3104 with installed Chrome passed, including twelve phone/tablet/desktop/ultrawide viewports and zero horizontal page overflow.
+- Decision: DEC-071. Next: real-device visual review and remaining launch criteria in plan.md.
+
+
+### 2026-12-06 19:39 IST — STARTED — Codex — Center service card content
+
+- Task: center treatment card titles and actions and use an outlined action style.
+- Intended files: app/globals.css, plan.md, decisions.md, updates.md.
+- Assumption: cards remain fully clickable with their existing imagery and marquee behavior.
+
+
+### 2026-12-06 19:42 IST — COMPLETED — Codex — Center service card content
+
+- Changed: centered titles and actions within service cards and changed the action to a cream outlined treatment with a subtle hover/focus fill.
+- Files changed: app/globals.css, plan.md, decisions.md, updates.md.
+- Checks: npm run lint, npm run typecheck, npm run build, and npm run qa against :3105 with installed Chrome passed; browser QA covered twelve phone/tablet/desktop/ultrawide viewports and carousel controls.
+- Decision: DEC-072. Next: real-device visual review and outstanding launch criteria in plan.md.
+
+
+### 2026-12-06 19:45 IST — STARTED — Codex — Match service action outlines to headings
+
+- Task: give the outlined action text and border the same color as the service-card heading.
+- Intended files: app/globals.css, decisions.md, updates.md.
+- Assumption: the heading inherits the card's --color-paper color; the existing outline shape and alignment stay in place.
+
+
+### 2026-12-06 19:48 IST — COMPLETED — Codex — Match service action outlines to headings
+
+- Changed: card action text, outline, and hover tint now derive from the same card color as the heading.
+- Files changed: app/globals.css, plan.md, decisions.md, updates.md.
+- Checks: npm run lint, npm run typecheck, and npm run build passed. Chrome computed styles at 390px and 1440px confirmed title, action text, and outline all resolve to rgb(255, 253, 251).
+- Decision: DEC-073. Next: real-device review and remaining launch criteria in plan.md.
+

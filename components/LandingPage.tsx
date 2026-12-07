@@ -1,0 +1,420 @@
+"use client";
+
+import Image from "next/image";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import AppointmentForm from "./AppointmentForm";
+
+const popupKey = "follicare-appointment-popup-shown";
+const mobileBarKey = "follicare-mobile-booking-bar-dismissed";
+const mobileBarChangeEvent = "follicare-mobile-booking-bar-change";
+const serviceMarqueePixelsPerMs = 0.08;
+const clinicMapQuery = encodeURIComponent("Follicare Dermatology - Dr Sushil Singh, SN Roy Road, Kolkata");
+
+function subscribeMobileBar(onChange: () => void) {
+  window.addEventListener(mobileBarChangeEvent, onChange);
+  return () => window.removeEventListener(mobileBarChangeEvent, onChange);
+}
+
+function getMobileBarVisible() {
+  return window.sessionStorage.getItem(mobileBarKey) !== "true";
+}
+
+function getMobileBarServerVisible() {
+  return true;
+}
+
+const treatments = [
+  { title: "Hair fall & scalp care", image: "/images/concern-hair-fall.webp", alt: "Person looking at their hair in a mirror" },
+  { title: "Hair transplant", image: "/images/concern-hair-transplant.webp", alt: "Clinician preparing hairline consultation notes" },
+  { title: "PRP, GFC & exosome", image: "/images/concern-regenerative.webp", alt: "Clinician preparing a consultation tray" },
+  { title: "Skin concerns", image: "/images/concern-skin.webp", alt: "Portrait showing natural skin texture" },
+];
+
+const faqs = [
+  { question: "When should I consult a Hair Specialist in Kolkata?", answer: "Book a visit if you notice any of these signs: More than 100 strands falling each day, A hair part that looks wider, receding temples, or Sudden patchy loss. The sooner you start a proper Hair Fall Treatment in Kolkata, the better." },
+  { question: "Is Hair Fall Treatment in Kolkata painful?", answer: "PRP and GFC treatment cause only a slight prickling sensation. It is easily manageable for most patients. During FUE transplantation, local anesthesia makes your scalp completely numb. You will not feel any discomfort throughout the process." },
+  { question: "How do I know which Hair Loss Treatment in Kolkata will suit me?", answer: "The right treatment option will be decided by your doctor during the consultation session. This is done by a competent Hair Loss Doctor in Kolkata after assessing your hair density, donor sites, and scalp health." },
+  { question: "Can female patients get a Hair Fall Treatment in Kolkata at Follicare Dermatology?", answer: "Yes. Thinning hair and a wider parting are common in women. A dedicated Hair Specialist in Kolkata offers safe, non-surgical options for women. These include PRP, GFC and medical scalp therapies." },
+  { question: "How long does it take to see results from a Hair Loss Treatment in Kolkata?", answer: "PRP and GFC usually cut shedding within 4 to 8 weeks. After a transplant, new permanent hair starts to sprout around months 3 to 4. Full density shows in 8 to 12 months." },
+];
+
+export default function LandingPage() {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const treatmentTrackRef = useRef<HTMLDivElement>(null);
+  const marqueeResumeAtRef = useRef(0);
+  const mapRef = useRef<HTMLIFrameElement>(null);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const mobileBarVisible = useSyncExternalStore(subscribeMobileBar, getMobileBarVisible, getMobileBarServerVisible);
+
+  const openDialog = useCallback(() => {
+    window.sessionStorage.setItem(popupKey, "true");
+    setDialogOpen(true);
+  }, []);
+
+  const closeDialog = useCallback(() => {
+    setDialogOpen(false);
+  }, []);
+
+  const scrollTreatments = (direction: -1 | 1) => {
+    const track = treatmentTrackRef.current;
+    const card = track?.querySelector<HTMLElement>(".treatment-card");
+    if (!track || !card) return;
+    const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
+    marqueeResumeAtRef.current = performance.now() + 800;
+    track.scrollBy({ left: direction * (card.offsetWidth + gap), behavior: "smooth" });
+  };
+
+  useEffect(() => {
+    const track = treatmentTrackRef.current;
+    if (!track) return;
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let lastTime = 0;
+    let visible = false;
+    let hovering = false;
+    let touching = false;
+    let resumeTimer = 0;
+
+    const groupWidth = () => {
+      const first = track.querySelector<HTMLElement>(".treatment-card");
+      const next = track.querySelector<HTMLElement>(".treatment-card:nth-child(5)");
+      return first && next ? next.offsetLeft - first.offsetLeft : 0;
+    };
+    const keepInMiddle = () => {
+      const width = groupWidth();
+      if (!width) return;
+      if (track.scrollLeft < width) track.scrollLeft += width;
+      if (track.scrollLeft >= width * 2) track.scrollLeft -= width;
+    };
+    track.scrollLeft = groupWidth();
+
+    const tick = (time: number) => {
+      const elapsed = lastTime ? Math.min(time - lastTime, 50) : 0;
+      lastTime = time;
+      if (visible && !motionPreference.matches && !hovering && !touching && !document.hidden && time >= marqueeResumeAtRef.current) {
+        track.scrollLeft += elapsed * serviceMarqueePixelsPerMs;
+        keepInMiddle();
+      }
+      frame = window.requestAnimationFrame(tick);
+    };
+    const observer = "IntersectionObserver" in window
+      ? new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; })
+      : null;
+    if (observer) observer.observe(track);
+    else visible = true;
+    const onEnter = () => { hovering = true; };
+    const onLeave = () => { hovering = track.contains(document.activeElement); };
+    const onFocusIn = () => { hovering = true; };
+    const onFocusOut = (event: FocusEvent) => {
+      if (!(event.relatedTarget instanceof Node) || !track.contains(event.relatedTarget)) hovering = track.matches(":hover");
+    };
+    const onPointerDown = () => { touching = true; window.clearTimeout(resumeTimer); };
+    const onPointerUp = () => {
+      window.clearTimeout(resumeTimer);
+      resumeTimer = window.setTimeout(() => { keepInMiddle(); touching = false; }, 2500);
+    };
+    const onResize = () => { keepInMiddle(); };
+    track.addEventListener("pointerenter", onEnter);
+    track.addEventListener("pointerleave", onLeave);
+    track.addEventListener("focusin", onFocusIn);
+    track.addEventListener("focusout", onFocusOut);
+    track.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("pointerup", onPointerUp);
+    window.addEventListener("resize", onResize);
+    frame = window.requestAnimationFrame(tick);
+    return () => {
+      observer?.disconnect();
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(resumeTimer);
+      track.removeEventListener("pointerenter", onEnter);
+      track.removeEventListener("pointerleave", onLeave);
+      track.removeEventListener("focusin", onFocusIn);
+      track.removeEventListener("focusout", onFocusOut);
+      track.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("resize", onResize);
+    };
+  }, []);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (dialogOpen && !dialog.open) dialog.showModal();
+    if (!dialogOpen && dialog.open) dialog.close();
+  }, [dialogOpen]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    if (!("IntersectionObserver" in window)) {
+      map.loading = "eager";
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      map.loading = "eager";
+      observer.disconnect();
+    }, { rootMargin: "1800px 0px" });
+    observer.observe(map);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motionPreference.matches || !("IntersectionObserver" in window)) return;
+
+    const targets = Array.from(document.querySelectorAll<HTMLElement>("[data-scroll-reveal]"));
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("is-revealed");
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0.08, rootMargin: "0px 0px -8% 0px" });
+
+    for (const target of targets) {
+      if (target.getBoundingClientRect().top < window.innerHeight) continue;
+      target.classList.add("reveal-pending");
+      observer.observe(target);
+    }
+
+    const showAll = () => {
+      if (!motionPreference.matches) return;
+      observer.disconnect();
+      for (const target of targets) target.classList.remove("reveal-pending");
+    };
+    const revealOnFocus = (event: FocusEvent) => {
+      const target = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-scroll-reveal].reveal-pending") : null;
+      if (!target) return;
+      target.classList.add("is-revealed");
+      observer.unobserve(target);
+    };
+    motionPreference.addEventListener("change", showAll);
+    document.addEventListener("focusin", revealOnFocus);
+
+    return () => {
+      observer.disconnect();
+      motionPreference.removeEventListener("change", showAll);
+      document.removeEventListener("focusin", revealOnFocus);
+      for (const target of targets) target.classList.remove("reveal-pending");
+    };
+  }, []);
+
+  useEffect(() => {
+    if (window.sessionStorage.getItem(popupKey)) return;
+    let fired = false;
+    const trigger = () => {
+      if (fired || window.sessionStorage.getItem(popupKey)) return;
+      fired = true;
+      openDialog();
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(timer);
+    };
+    const onScroll = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollable > 0 && window.scrollY / scrollable >= 0.3) trigger();
+    };
+    const timer = window.setTimeout(trigger, 4000);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [openDialog]);
+
+  return (
+    <>
+      <header className="site-header">
+        <div className="header-inner container">
+          <a className="brand" href="#top" aria-label="Follicare Dermatology, back to top">
+            <Image src="/images/logo.png" alt="Follicare Dermatology" width={168} height={105} priority />
+          </a>
+          <nav className="header-nav" aria-label="Main navigation">
+            <a href="#care">Our Services</a>
+            <a href="#doctor">About Us</a>
+            <a href="#faq">FAQs</a>
+          </nav>
+          <button className="button button-primary header-cta" type="button" onClick={openDialog}>Book Appointment</button>
+        </div>
+      </header>
+
+      <main id="top">
+        <section className="hero" aria-labelledby="hero-heading">
+          <div className="container hero-grid">
+            <div className="hero-copy">
+              <p className="hero-eyebrow"><Image src="/images/star.svg" alt="" width={14} height={14} aria-hidden="true" />50+ Happy Patients</p>
+              <h1 id="hero-heading">
+                <span className="hero-heading-line"><span className="hero-word">Hair</span>{" "}<span className="hero-word">or</span>{" "}<span className="hero-word">skin</span>{" "}<span className="hero-word">concern?</span></span>{" "}
+                <span className="hero-heading-line hero-heading-accent"><span className="hero-word">Let’s</span>{" "}<span className="hero-word">talk</span>{" "}<span className="hero-word">about</span>{" "}<span className="hero-word">it.</span></span>
+              </h1>
+              <p className="hero-lede">Tell us what’s on your mind. Ask about an appointment with Dr. Sushil Singh at Follicare Dermatology.</p>
+              <button className="button button-primary hero-cta" type="button" onClick={openDialog}>Book Appointment</button>
+            </div>
+            <div className="hero-visual">
+              <div className="hero-photo-frame">
+                <Image className="hero-panel" src="/images/hero-panel.webp" alt="" aria-hidden="true" width={1341} height={1173} priority sizes="(min-width: 900px) 46vw, 100vw" />
+                <div className="hero-people-window">
+                  <Image className="hero-people" src="/images/hero-people-seated.webp" alt="Doctor discussing care with a patient" width={1341} height={1173} priority sizes="(min-width: 900px) 46vw, 100vw" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="care-section section-space" id="care" aria-labelledby="care-heading">
+          <div className="container">
+            <div className="section-heading care-heading" data-scroll-reveal="lede">
+              <span className="section-pill">Our Services</span>
+              <h2 id="care-heading">The right conversation starts with your concern.</h2>
+              <p>Follicare lists hair and skin services across clinical and surgical care. Share what you would like to discuss.</p>
+            </div>
+            <div className="treatment-carousel" data-scroll-reveal="cards">
+              <button className="treatment-arrow" type="button" aria-label="Scroll concerns left" aria-controls="treatment-track" onClick={() => scrollTreatments(-1)}>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
+              </button>
+              <div className="treatment-track" id="treatment-track" ref={treatmentTrackRef} role="region" aria-roledescription="carousel" aria-label="Hair and skin concerns" tabIndex={0}>
+                {[...treatments, ...treatments, ...treatments].map((item, index) => (
+                  <button className="treatment-card" type="button" key={`${item.title}-${index}`} onClick={openDialog} aria-label={`Discuss ${item.title}; open appointment form`} aria-hidden={index < treatments.length || index >= treatments.length * 2 ? true : undefined} tabIndex={index < treatments.length || index >= treatments.length * 2 ? -1 : undefined}>
+                    <Image src={item.image} alt={item.alt} width={760} height={1140} sizes="(max-width: 700px) 75vw, (max-width: 1100px) 40vw, 25vw" />
+                    <span className="treatment-card-content">
+                      <span className="treatment-card-title">{item.title}</span>
+                      <span className="treatment-card-action">Discuss this concern <span aria-hidden="true">↗</span></span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+              <button className="treatment-arrow" type="button" aria-label="Scroll concerns right" aria-controls="treatment-track" onClick={() => scrollTreatments(1)}>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section className="doctor-section" id="doctor" aria-labelledby="doctor-heading">
+          <div className="container doctor-grid">
+            <div className="doctor-copy" data-scroll-reveal="lede">
+              <span className="section-pill section-pill-on-dark">About Us</span>
+              <h2 id="doctor-heading">Meet Dr.<br />Sushil Singh</h2>
+              <p>Follicare presents Dr. Singh as the dermatologist behind its hair and skin services. This page helps you share your concern before speaking with the clinic.</p>
+              <button className="button button-secondary" type="button" onClick={openDialog}>Book Appointment</button>
+            </div>
+            <div className="doctor-portrait" data-scroll-reveal="portrait">
+              <Image src="/images/doctor-cutout.webp" alt="Dr. Sushil Singh wearing a white coat" width={1145} height={1374} sizes="(max-width: 700px) 78vw, (max-width: 1100px) 48vw, 28vw" />
+            </div>
+          </div>
+        </section>
+
+        <section className="clinic-section section-space" id="clinic" aria-labelledby="clinic-heading">
+          <div className="container clinic-grid">
+            <div className="clinic-photo" data-slot="clinic" data-alt="Approved photograph of the Follicare reception area" data-scroll-reveal="rise">
+              <Image src="/images/clinic.avif" alt="Reception area at Follicare Dermatology" width={936} height={806} sizes="(min-width: 900px) 50vw, 100vw" />
+            </div>
+            <div className="clinic-copy" data-scroll-reveal="lede">
+              <span className="section-pill">Visit the Clinic</span>
+              <h2 id="clinic-heading">Visit Follicare in Kolkata</h2>
+              <p>The clinic is listed at 28/1 S.N. Roy Road, Chitrakamal Apartments, Ground Floor, Kolkata 700038.</p>
+              <p>Choose morning, afternoon, or evening in the form. The clinic confirms the exact appointment time.</p>
+              <a className="button button-primary" href="https://www.follicaredermatology.com/contact-us" target="_blank" rel="noopener noreferrer">Clinic contact page</a>
+            </div>
+          </div>
+        </section>
+
+        <section className="faq-section section-space" id="faq" aria-labelledby="faq-heading">
+          <div className="container faq-grid">
+            <div className="faq-intro" data-scroll-reveal="lede">
+              <span className="section-pill">FAQs</span>
+              <h2 id="faq-heading">Need help? We’ve got answers.</h2>
+              <p>Questions about hair care? Start with these common topics, then tell us what you would like to discuss.</p>
+            </div>
+            <div className="faq-list" data-scroll-reveal="list">
+              {faqs.map((faq, index) => {
+                const isOpen = openFaq === index;
+                return (
+                  <div className={`faq-item${isOpen ? " is-open" : ""}`} key={faq.question}>
+                    <button id={`faq-trigger-${index}`} type="button" aria-expanded={isOpen} aria-controls={`faq-panel-${index}`} onClick={() => setOpenFaq((current) => current === index ? null : index)}>
+                      <span className="faq-number" aria-hidden="true">{index + 1}.</span><span className="faq-question">{faq.question}</span>
+                    </button>
+                    <div className="faq-panel" id={`faq-panel-${index}`} role="region" aria-labelledby={`faq-trigger-${index}`} aria-hidden={!isOpen}>
+                      <div className="faq-panel-inner"><p>{faq.answer}</p></div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section className="booking-section section-space" id="book" aria-labelledby="booking-heading">
+          <div className="container booking-grid">
+            <div className="booking-card" data-scroll-reveal="rise">
+              <div className="booking-copy">
+                <span className="section-pill">Appointment enquiry</span>
+                <h2 id="booking-heading">Book Your Appointment</h2>
+                <p>Share a few details so the clinic can understand what you want to discuss.</p>
+              </div>
+              <AppointmentForm placement="embedded" />
+            </div>
+            <div className="booking-map" data-scroll-reveal="rise">
+              <iframe ref={mapRef} title="Map of Follicare Dermatology in Kolkata" src={`https://maps.google.com/maps?q=${clinicMapQuery}&z=15&iwloc=addr&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <div className="container">
+          <div className="footer-main" data-scroll-reveal="rise">
+            <div className="footer-brand">
+              <a href="#top" aria-label="Follicare Dermatology, back to top"><Image src="/images/logo.png" alt="" width={168} height={105} /></a>
+              <p>Hair and skin care in Kolkata. Start with the concern you want to discuss.</p>
+            </div>
+            <div className="footer-connect">
+              <div className="footer-socials" aria-label="Follicare social profiles">
+                <a href="https://www.instagram.com/follicaredermatology/" target="_blank" rel="noopener noreferrer" aria-label="Follicare on Instagram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg></a>
+                <a href="https://www.facebook.com/follicaredermatology" target="_blank" rel="noopener noreferrer" aria-label="Follicare on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.5 8H17V4.5A20 20 0 0 0 14.5 4C11.5 4 10 5.8 10 9v2H7v4h3v7h4v-7h3l.5-4H14V9c0-.7.2-1 1-1Z" /></svg></a>
+                <a href="https://www.youtube.com/@FollicareDermatology" target="_blank" rel="noopener noreferrer" aria-label="Follicare on YouTube"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" /><path d="m10 9 5 3-5 3Z" fill="currentColor" stroke="none" /></svg></a>
+              </div>
+              <a className="footer-contact-link" href="mailto:follicareskinhairclinic@gmail.com"><span>Email</span>follicareskinhairclinic@gmail.com</a>
+              <a className="footer-contact-link" href="tel:+919007074782"><span>Call</span>+91 90070 74782</a>
+            </div>
+            <div className="footer-action">
+              <nav className="footer-nav" aria-label="Footer navigation">
+                <a href="#care">Our Services</a>
+                <a href="#doctor">About Us</a>
+                <a href="#faq">FAQs</a>
+              </nav>
+              <p>Have a hair or skin concern?</p>
+              <button className="button button-secondary footer-booking-button" type="button" onClick={openDialog}>Book Appointment</button>
+            </div>
+          </div>
+          <div className="footer-bottom">
+            <span>© 2026 Follicare Dermatology. All rights reserved.</span>
+            <div className="footer-legal">
+              <a href="https://www.follicaredermatology.com/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy policy</a>
+              <a href="https://www.follicaredermatology.com/contact-us" target="_blank" rel="noopener noreferrer">Contact</a>
+            </div>
+            <a className="footer-to-top" href="#top">Scroll to top <span aria-hidden="true">↑</span></a>
+          </div>
+        </div>
+      </footer>
+
+      <button className="edge-cta" type="button" onClick={openDialog}>Book Appointment</button>
+      {mobileBarVisible && <div className="mobile-actions" aria-label="Quick appointment action">
+        <button className="button button-primary" type="button" onClick={openDialog}>Book Appointment</button>
+        <button className="mobile-actions-close" type="button" aria-label="Dismiss booking bar" onClick={() => { window.sessionStorage.setItem(mobileBarKey, "true"); window.dispatchEvent(new Event(mobileBarChangeEvent)); }}>×</button>
+      </div>}
+
+      <dialog className="appointment-dialog" ref={dialogRef} onClose={closeDialog} onClick={(event) => { if (event.target === dialogRef.current) closeDialog(); }} aria-labelledby="dialog-heading">
+        <div className="dialog-inner">
+          <div className="dialog-top">
+            <div><h2 id="dialog-heading">Book Appointment</h2></div>
+            <button className="dialog-close" type="button" onClick={closeDialog} aria-label="Close appointment form">×</button>
+          </div>
+          <AppointmentForm placement="dialog" />
+        </div>
+      </dialog>
+    </>
+  );
+}

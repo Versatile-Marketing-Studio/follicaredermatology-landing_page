@@ -1,0 +1,252 @@
+﻿# Follicare appointment landing page plan
+
+Last updated: 2026-12-06 (IST)
+
+## Outcome
+
+Build a fast, mobile-first landing page for Follicare Dermatology that converts Instagram and Facebook ad traffic into attributable appointment enquiries for Dr. Sushil Singh and the clinic team.
+
+The page is not a redesign of the main website. It is a focused ad destination with one primary conversion: **Book Appointment**.
+
+## Current commissioned delivery: frontend preview
+
+The user selected Next.js and React and requested frontend work only for now. Build the responsive landing page and the PDF's four form entry points with one shared client-side validation definition. Valid input must explicitly state that no enquiry was sent. Backend capture, Google Sheets, deduplication, confirmed thank-you/WhatsApp handoff, Meta Pixel, hosting, and launch remain later phases. See DEC-008 through DEC-010. The preview is not launch-ready.
+
+## Inputs reviewed
+
+- `Landing Page Spec.pdf`, two pages, supplied by Versatile Marketing Studio.
+- Official website: <https://www.follicaredermatology.com/>
+- Clinic Instagram supplied in `Personal notes/personalnotes.md`: <https://www.instagram.com/follicaredermatology/>
+- Dr. Sushil Singh's Instagram supplied in `Personal notes/personalnotes.md`: <https://www.instagram.com/docsushilsingh/>
+
+Instagram content was not accessible during the initial automated review. It remains a manual visual-reference task.
+
+## Extracted fixed requirements
+
+### Audience and conversion goal
+
+- Visitors arrive primarily from Instagram and Facebook ads, mostly on mobile.
+- The sole primary goal is appointment enquiries.
+- A form must remain one tap or click away throughout the page.
+- The experience must be designed mobile first and load quickly on a mobile connection.
+
+### Four form placements
+
+All placements must use the same component, fields, validation, endpoint, success behavior, Google Sheet, and Meta Lead event.
+
+1. **Header CTA (A):** sticky header with a persistent **Book Appointment** button that opens the form.
+2. **Triggered pop-up (B):** opens four seconds after page load or at 30% scroll, whichever happens first; appears once per visit; has a clear close control; never reopens after dismissal or successful submission. Desktop uses a centered dialog. Mobile uses a bottom sheet.
+3. **Persistent edge CTA (C):** desktop uses a right-edge vertical **Book Appointment** tab. The PDF specifies **Book Appointment** and **WhatsApp** in the mobile bottom bar; the user's newer instruction for the preview removes WhatsApp and makes the single-action bar dismissible for the visit (DEC-026). The post-submission WhatsApp handoff remains a later-phase requirement.
+4. **Embedded form (D):** full form near the bottom under **Book Your Appointment**.
+
+### Form schema
+
+| Field | Required behavior |
+| --- | --- |
+| Full name | Required; letters and spaces only; minimum 2 characters. The final implementation must support the intended real-world name character set. |
+| Phone number | Required; exactly 10 digits; begins with 6, 7, 8, or 9; numbers only; strip spaces and `+91`; open the numeric keypad on mobile. |
+| Concern | Required dropdown; placeholder **Select your concern**; options: Hair fall / hair treatment, Hair transplant, PRP / GFC / Exosome, Skin concern, Other. |
+| Preferred time | Required dropdown; placeholder **Select a time**; options: Morning, Afternoon, Evening. Clinic confirms exact hours. |
+| Message | Optional; maximum 300 characters. |
+| Consent | Required checkbox; **I agree to be contacted by Follicare about my appointment.** |
+| Attribution | Hidden values for `utm_source`, `utm_campaign`, `utm_content`, page URL, and submission time. |
+
+### Submission and success behavior
+
+- Show specific inline errors under invalid fields and retain all entered values on error.
+- Disable the submit button while a request is in flight to prevent duplicate sends.
+- Save exactly one row per successful enquiry to the approved Google Sheet.
+- Fire the Meta Pixel `Lead` event exactly once after a confirmed successful submission.
+- Show: **Thank you. The clinic will call you soon.** and a WhatsApp button.
+- Buttons and primary tap targets must be at least 48 px high.
+- The mobile bottom sheet must expose all required fields without obscuring the entire screen; it may scroll internally when necessary.
+
+### Content structure indicated by the supplied wireframe
+
+1. Sticky header and appointment CTA.
+2. Hero: hair and skin care by Dr. Sushil Singh, short clinic/treatment line, appointment CTA, and approved doctor image.
+3. Treatment overview: hair transplant, PRP, GFC, exosome, and skin concerns.
+4. About Dr. Singh.
+5. Clinic address and timings.
+6. Frequently asked questions.
+7. Embedded **Book Your Appointment** form.
+8. Appropriate footer/legal links.
+
+### Reference facts pending approval
+
+These facts were found on the official website and may guide drafts, but must be confirmed before launch:
+
+- Clinic name: Follicare Dermatology.
+- Doctor: Dr. Sushil Singh; website lists MBBS, MD (DVL), consultant dermatologist, with additional fellowships and an award.
+- Phone/WhatsApp: `+91 90070 74782`.
+- Email: `follicareskinhairclinic@gmail.com`.
+- Address: 28/1 S.N. Roy Road, Chitrakamal Apartments, Ground Floor, Kolkata 700038.
+- Website positioning: ethical, evidence-based, personalized hair restoration and clinical dermatology care.
+- Referenced services include hair transplant, PRP, GFC, exosome treatment, hair/scalp care, acne/scar care, pigmentation/melasma care, laser treatments, chemical peels, Hydrafacial, Botox, and other clinical/aesthetic dermatology services.
+- Monday–Saturday hours are shown as 11:00 AM–8:00 PM on the main clinic website.
+- **Conflict:** the contact page says Sunday is closed; a treatment page says Sunday is by appointment only. Do not publish Sunday hours until confirmed.
+
+## Open inputs and launch blockers
+
+- [ ] Confirm final offer and hero promise; do not infer that consultation is free or discounted.
+- [ ] Substantiate the user-supplied “50+ Happy Patients” count and satisfaction wording before publication.
+- [ ] Approve the final hero heading and subheading; the preview now uses a natural draft in place of Lorem Ipsum.
+- [ ] Approve clinic name, doctor name/credentials, phone, WhatsApp number, email, address, and opening hours.
+- [ ] Resolve the conflicting Sunday-hours information.
+- [ ] Supply/approve logo, doctor photograph, clinic imagery, treatment imagery, testimonials, and consent records.
+- [ ] Confirm which treatments deserve priority for the ad campaign.
+- [ ] Approve final copy, FAQs, privacy notice, and consent language.
+- [ ] Select implementation stack, hosting, domain/path, and deployment owner.
+- [ ] Supply Google Sheet destination and secure integration method.
+- [ ] Supply Meta Pixel ID, event-testing access, and consent/cookie requirements.
+- [ ] Define WhatsApp destination and prefilled message.
+- [ ] Decide spam protection, rate limiting, retention, access control, and lead notification behavior.
+- [ ] Confirm UTM persistence rules and whether additional parameters such as `utm_medium`, `utm_term`, `fbclid`, and landing-page variant are required.
+
+## Phased delivery plan
+
+### Phase 0 — Discovery and approval baseline
+
+Status: **In progress**
+
+- [x] Extract form and placement requirements from the supplied PDF.
+- [x] Review the supplied website and social-profile references.
+- [x] Record source conflicts and unknowns instead of making assumptions.
+- [ ] Obtain answers for the open inputs and launch blockers above.
+- [ ] Freeze an approved content inventory and conversion offer.
+
+Exit criteria: business facts, offer, assets, form destination, analytics access, stack, privacy requirements, and deployment ownership are confirmed.
+
+### Phase 1 — Information architecture, copy, and visual direction
+
+Status: **In progress — reference-matched hero and selected site-wide typography implemented; final hero copy, imagery, and clinic facts await approval**
+
+- [ ] Define the exact section order and mobile conversion path.
+- [ ] Draft concise campaign-aligned copy without unsupported medical or outcome claims.
+- [ ] Draft treatment summaries, doctor bio, trust content, FAQs, and form microcopy.
+- [ ] Establish colors, typography, spacing, imagery treatment, and reusable UI states from approved references.
+- [x] Build the requested dark, two-column hero preview with the supplied optimized right-side image and a mobile layout.
+- [x] Apply Stack Sans Text 300 to the hero heading, Stack Sans Text 400 to other headings, and Inter 400 to body and controls; update the hero pill to the user-supplied copy.
+- [x] Replace sample hero copy with a draft, keep the two-tone heading and star pill, center desktop navigation, and balance hero padding.
+- [x] Replace the star emoji with a transparent, tightly cropped SVG based on the user-supplied reference.
+- [x] Fit the desktop hero below the header within ordinary viewport heights without clipping its image; keep mobile content scrollable.
+- [x] Restore equal desktop hero columns and refine the spacing among pill, heading, supporting text, and booking button.
+- [x] Verify equal header and hero outer gutters at the captured desktop viewport and device scale, with no horizontal page scroll.
+- [x] Align the visible right edge of the desktop hero image with the navbar booking button and keep the fixed edge tab clear.
+- [x] Center phone hero copy and CTA, simplify the phone booking bar to one action, and persist its close state for the visit.
+- [x] Set navbar labels to “Our Services,” “About Us,” and “FAQs” with matching anchors.
+- [x] Use Inter Medium (500) for the centered navbar links while keeping body and booking controls at 400.
+- [x] Replace the numbered concern rows with responsive, swipeable photo cards and shared-form entry actions based on the supplied reference.
+- [x] Remove concern-card subheadings and the divider above each “Discuss this concern” action.
+- [x] Rework the FAQ section into the supplied two-column accordion layout using Follicare colors and include the exact five homepage FAQ questions and answers in the preview.
+- [x] Give Services, About, Visit, FAQ, and booking headings matching section pills, with a contrasting variant on the dark doctor panel.
+- [x] Match appointment, clinic contact, footer, form, and service-card action buttons to the navigation CTA's compact dimensions and corner radius.
+- [x] Center service-card titles and actions and outline the action in the same color as the heading over the photo gradient.
+- [x] Ease FAQ panel height, answer reveal, and arrow rotation while preserving one-open-at-a-time keyboard behavior and reduced-motion support.
+- [x] Start the FAQ section with all answers collapsed.
+- [x] Arrange the embedded appointment form in a rounded card beside a clinic map on desktop, with the form first on narrow screens.
+- [x] Show the clinic's Google Maps marker and place panel in the booking map preview.
+- [x] Start loading the booking map before its section enters view while allowing the requested bottom-up reveal when visible.
+- [x] Rebuild the Dr. Sushil Singh introduction as a dark photo-led panel with a transparent, higher-resolution doctor cutout from the first supplied portrait.
+- [x] Make the doctor cutout visibly extend into the white space above the About panel on desktop and mobile.
+- [x] Add a restrained warm-tan rounded backdrop and one dot accent behind the doctor without crowding the copy at tablet widths.
+- [x] Position the doctor's dot grid across the tan backdrop's right edge, visible on both the tan and dark areas without viewport overflow.
+- [x] Widen the tan doctor backdrop so the coat has visible space on both sides, with a clear responsive layout at narrow tablet widths.
+- [x] Add a staged hero entrance and distinct one-time reveals for existing sections, with reduced-motion and no-JavaScript visibility.
+- [x] Match the supplied hero sequence with an established image, early booking action, and progressive headline reveal.
+- [x] Fade in the “50+ Happy Patients” hero pill without positional movement while retaining its early place in the sequence.
+- [x] Separate the hero into a fixed pale panel and doctor-patient cutout; ease the people straight upward and align the lower crop with the panel on desktop and phone.
+- [x] Seat the hero people inside the panel: no pale gaps at the right or bottom edge, rounded lower-right corner respected, and layers aligned at all hero sizes (DEC-053).
+- [x] Hero people settle subtly from ~90% visible (10% offset), 1.2s soft ease-out, no overshoot (DEC-056).
+- [x] Extend the people behind the panel's right and bottom edges and clip the moving layer to remove visible pale gaps.
+- [x] Keep the services heading and clinic image reveal visible when scrolling or using section links.
+- [x] Give the services intro the hero supporting text's fade-and-lift reveal and run the service cards as a clearly visible right-to-left marquee, retaining manual controls and reduced-motion support.
+- [x] Resume the services marquee after either arrow finishes scrolling, even if the pointer or keyboard focus stays on that arrow; keep both original plain chevrons clickable beside the fixed booking tab.
+- [x] Let the services card track fill the section's left and right margins at phone, tablet, and desktop widths, with both chevron icons outside the track.
+- [x] Fade the services carousel in as one group without per-card rise, tilt, scale, or stagger.
+- [x] Give the doctor, clinic visit, and FAQ intro text blocks the hero supporting sentence's 34px fade-and-lift reveal.
+- [x] Stagger FAQ question rows upward from below; reveal the clinic photo and booking map upward without image wipes.
+- [x] Reveal the embedded booking form card and adjacent map with the same bottom-up motion on desktop and phone.
+- [x] Rebuild the footer from the supplied three-part reference using Follicare branding, contact/social links, section navigation, and an appointment action.
+- [ ] Produce mobile and desktop wireframes covering A/B/C/D form entry points.
+- [ ] Review focus order, labels, contrast, reduced-motion behavior, and keyboard interaction.
+
+Exit criteria: approved copy deck and responsive wireframes/design direction with every form state represented.
+
+### Phase 2 — Project foundation and reusable UI
+
+Status: **In progress — Next.js preview implemented; checks and stakeholder review pending**
+
+- [ ] Initialize the approved application stack and development scripts.
+- [ ] Establish design tokens, layout primitives, typography, and responsive breakpoints.
+- [x] Verify the frontend preview at 320×568, 360×800, 390×844, 430×932, 768×1024, 820×1180, 1024×768, 1280×800, 1440×900, 1920×1080, 2560×1440, and 3440×1440 CSS-pixel viewports; keep the 320px booking sheet close control visible and the header CTA at least 48px high.
+- [ ] Build semantic page sections and optimize approved media.
+- [x] Convert the clinic reception preview image to AVIF, preserve its dimensions, and update the page reference.
+- [ ] Build one shared appointment form component and validation schema.
+- [ ] Build accessible dialog/bottom-sheet behavior, sticky header CTA, desktop edge tab, mobile action bar, and embedded form.
+- [ ] Add environment configuration examples without secrets.
+
+Exit criteria: full responsive page renders locally; all four entry points invoke the shared form and work with keyboard and touch.
+
+### Phase 3 — Lead capture and attribution
+
+Status: **Not started**
+
+- [ ] Implement one secure submission endpoint for every form placement.
+- [ ] Normalize and validate input on both client and server.
+- [ ] Capture required UTM values, page URL, and timestamp; preserve approved attribution across the session.
+- [ ] Add in-flight protection, idempotency/deduplication, spam controls, rate limiting, and safe error handling.
+- [ ] Append one verified row per lead to Google Sheets without exposing credentials in the browser.
+- [ ] Implement consistent thank-you and WhatsApp handoff behavior.
+
+Exit criteria: valid test enquiries create one correctly attributed Sheet row; invalid, repeated, spam, and integration-failure cases behave safely.
+
+### Phase 4 — Analytics and campaign readiness
+
+Status: **Not started**
+
+- [ ] Install the approved Meta Pixel and any consent gating.
+- [ ] Fire one `Lead` event only after the server confirms a successful submission.
+- [ ] Prevent duplicate events across retries, reopened forms, and navigation.
+- [ ] Verify UTMs and any additional approved attribution parameters end to end.
+- [ ] Document test-event evidence and production configuration.
+
+Exit criteria: browser/network checks and Meta Events Manager confirm a single Lead event with the intended attribution for each successful test lead.
+
+### Phase 5 — Quality assurance and stakeholder acceptance
+
+Status: **Not started**
+
+- [ ] Test representative iOS/Android phones and desktop browsers at common viewport sizes.
+- [ ] Test four-second versus 30%-scroll trigger precedence, once-per-visit behavior, dismissal, successful-submit suppression, and session reset.
+- [ ] Test every validation rule, error state, dropdown, consent flow, submission state, thank-you state, and WhatsApp action.
+- [ ] Test keyboard navigation, focus trapping/restoration, screen-reader labels/status messages, zoom, contrast, and reduced motion.
+- [ ] Test poor/mobile network conditions, performance, image loading, layout stability, and endpoint failure/retry behavior.
+- [ ] Verify content, credentials, contact details, schedule, approved images, privacy text, and medical-claim review.
+- [ ] Obtain stakeholder acceptance on mobile and desktop.
+
+Exit criteria: no unresolved critical/high issues; real-phone test passed; stakeholder sign-off recorded in `updates.md`.
+
+### Phase 6 — Launch and post-launch verification
+
+Status: **Not started**
+
+- [ ] Configure production environment variables, domain/path, HTTPS, monitoring, and rollback procedure.
+- [ ] Deploy and run production smoke tests without polluting live lead data.
+- [ ] Verify the live Google Sheets integration, Meta Lead event, UTMs, WhatsApp link, contact details, and all A/B/C/D entry points.
+- [ ] Record release version, deployment owner, test evidence, known limitations, and rollback details.
+- [ ] Monitor lead delivery, duplicate/error rates, page performance, and campaign conversion signals after launch.
+
+Exit criteria: production is verified, monitoring ownership is clear, rollback is available, and the handoff is documented.
+
+## Global acceptance criteria
+
+- The primary appointment action is continuously reachable without obstructing content.
+- A, B, C, and D share one form implementation and one endpoint.
+- The pop-up follows exact trigger, once-per-visit, close, and post-success rules.
+- Every field, validation rule, consent behavior, hidden field, and success message matches the approved specification.
+- A successful enquiry creates one Sheet row and one Meta Lead event; failure creates neither.
+- No secrets or private patient/lead data are exposed in client code, logs, commits, or analytics.
+- The page is usable with touch, keyboard, screen reader, zoom, and reduced-motion preferences.
+- Clinic facts, claims, images, testimonials, consent language, and privacy handling are explicitly approved.
+- Real-device, integration, analytics, and launch checks are recorded in `updates.md`.
