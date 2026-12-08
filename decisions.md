@@ -691,3 +691,11 @@ Record durable choices here so future sessions do not repeat settled discussions
 - Context: clicking a service card opens the appointment dialog, and closing it restores focus to that card; the focus pause could leave the marquee static.
 - Decision: detect pointer/touch activation on a service card and resume marquee motion after the dialog's native close event. Ignore the restored opener focus until the pointer moves again; retain keyboard focus and hover pause behavior for keyboard navigation and active pointer movement.
 - Consequence: pointer-initiated service enquiries return to a moving carousel after close without weakening keyboard interaction behavior.
+
+### DEC-085 — Open the Google place panel in the booking map
+
+- Date: 2026-12-08
+- Status: **Accepted** for the frontend preview
+- Context: Google's map embed omits its business place panel at narrow mobile widths, even while showing the clinic marker. The previous `iwloc=addr` setting also selected the address rather than the business.
+- Decision: keep `iwloc=near` for the clinic marker and add a compact mobile Google Business Profile card over the map. Link the card to the verified Follicare listing at `https://www.google.com/maps?cid=3911074273886274012`. Keep the responsive map and loading behavior.
+- Consequence: mobile visitors can identify the Follicare listing directly in the map area and open its Google Business Profile. The card uses only the listing name and a direct profile link.

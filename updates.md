@@ -1065,3 +1065,16 @@ This is the chronological handoff and work log. Append new entries at the top of
 - Files changed: components/LandingPage.tsx, decisions.md, updates.md.
 - Checks: `npx eslint components`, `npm run typecheck`, and `npm run build` passed. Browser interaction QA was not run.
 - Decision: DEC-084. Next: confirm click/open/close/resume behavior on desktop and touch devices during browser QA.
+
+### 2026-12-08 09:52 IST — STARTED — Codex — Restore the Google Business Profile panel on mobile
+
+- Task: fix the booking map embed so Google's Follicare business listing appears in the mobile map area.
+- Intended files: components/LandingPage.tsx, decisions.md, plan.md, updates.md.
+- Assumption: the current `iwloc=addr` parameter is forcing an address-only map and suppressing the business place panel; retain the existing responsive map layout and shared embed.
+
+### 2026-12-08 09:54 IST — COMPLETED — Codex — Show the Google Business Profile in the mobile map area
+
+- Changed: confirmed Google's embedded map omits the business place panel at 390px width. Added a compact mobile profile card over the map linking directly to Follicare's Google Maps listing; retained the map pin and original map query behavior.
+- Files changed: components/LandingPage.tsx, app/globals.css, decisions.md, plan.md, updates.md.
+- Checks: `npm run typecheck`, `npx eslint components/LandingPage.tsx`, and `npm run build` passed. Verified at 390px that the profile card is visible and links to the exact listing; verified it is hidden at 1440px and the map remains in place. `npm run qa` was attempted twice but did not complete: the dev run hit the Next.js overlay at a click, and the production run timed out waiting for the auto-popup dialog.
+- Decision: DEC-085. Next: none for this map fix; full project QA remains pending under the existing browser QA handoff.

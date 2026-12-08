@@ -146,6 +146,7 @@ Status: **In progress — reference-matched hero and selected site-wide typograp
 - [x] Start the FAQ section with all answers collapsed.
 - [x] Arrange the embedded appointment form in a rounded card beside a clinic map on desktop, with the form first on narrow screens.
 - [x] Show the clinic's Google Maps marker and place panel in the booking map preview.
+- [x] Show the Google Business Profile card in the mobile booking map, linked to Follicare's exact Google Maps listing.
 - [x] Start loading the booking map before its section enters view while allowing the requested bottom-up reveal when visible.
 - [x] Rebuild the Dr. Sushil Singh introduction as a dark photo-led panel with a transparent, higher-resolution doctor cutout from the first supplied portrait.
 - [x] Make the doctor cutout visibly extend into the white space above the About panel on desktop and mobile.

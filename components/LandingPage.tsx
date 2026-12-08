@@ -389,7 +389,12 @@ export default function LandingPage() {
               <AppointmentForm placement="embedded" />
             </div>
             <div className="booking-map" data-scroll-reveal="rise">
-              <iframe ref={mapRef} title="Map of Follicare Dermatology in Kolkata" src={`https://maps.google.com/maps?q=${clinicMapQuery}&z=15&iwloc=addr&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+              <iframe ref={mapRef} title="Map of Follicare Dermatology in Kolkata" src={`https://maps.google.com/maps?q=${clinicMapQuery}&z=15&iwloc=near&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+              <a className="booking-map-profile" href="https://www.google.com/maps?cid=3911074273886274012" target="_blank" rel="noreferrer">
+                <span className="booking-map-profile-label">Google Business Profile</span>
+                <span className="booking-map-profile-name">Follicare Dermatology - Dr Sushil Singh</span>
+                <span className="booking-map-profile-action">View profile <span aria-hidden="true">↗</span></span>
+              </a>
             </div>
           </div>
         </section>
