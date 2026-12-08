@@ -699,3 +699,11 @@ Record durable choices here so future sessions do not repeat settled discussions
 - Context: Google's map embed omits its business place panel at narrow mobile widths, even while showing the clinic marker. The previous `iwloc=addr` setting also selected the address rather than the business.
 - Decision: keep `iwloc=near` for the clinic marker and add a compact mobile Google Business Profile card over the map. Link the card to the verified Follicare listing at `https://www.google.com/maps?cid=3911074273886274012`. Keep the responsive map and loading behavior.
 - Consequence: mobile visitors can identify the Follicare listing directly in the map area and open its Google Business Profile. The card uses only the listing name and a direct profile link.
+
+### DEC-086 — Fit appointment forms in one view
+
+- Date: 2026-12-08
+- Status: **Accepted** for the frontend preview
+- Context: the user asked for popup and other appointment forms to show their contents and submit action without requiring a scroll, on both small and large screens.
+- Decision: compact embedded and dialog forms into a two-column layout for name, phone, concern, and preferred time; shorten the message area and dialog spacing; preserve all fields, disclosure, inline validation, and 48px controls. Give the dialog up to 94dvh.
+- Consequence: the complete default forms and submit buttons fit within one viewport at the tested 320×568, 390×844, 1024×600, and 1440×900 viewports.

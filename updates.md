@@ -1078,3 +1078,16 @@ This is the chronological handoff and work log. Append new entries at the top of
 - Files changed: components/LandingPage.tsx, app/globals.css, decisions.md, plan.md, updates.md.
 - Checks: `npm run typecheck`, `npx eslint components/LandingPage.tsx`, and `npm run build` passed. Verified at 390px that the profile card is visible and links to the exact listing; verified it is hidden at 1440px and the map remains in place. `npm run qa` was attempted twice but did not complete: the dev run hit the Next.js overlay at a click, and the production run timed out waiting for the auto-popup dialog.
 - Decision: DEC-085. Next: none for this map fix; full project QA remains pending under the existing browser QA handoff.
+
+### 2026-12-08 10:22 IST — STARTED — Codex — Fit appointment forms in the initial view
+
+- Task: compact embedded and popup form layouts so all fields and the submit action fit in view on common mobile and desktop viewport sizes.
+- Intended files: app/globals.css, decisions.md, plan.md, updates.md.
+- Assumption: keep all form fields and helper copy, with compact responsive layouts and preserved 48px controls.
+
+### 2026-12-08 10:28 IST — COMPLETED — Codex — Fit appointment forms in the initial view
+
+- Changed: compacted both embedded and dialog forms into responsive two-column fields, tightened dialog spacing and heading size, reduced the message box height, and let the sheet/dialog use up to 94dvh. All fields, disclosure, validation messages, and the 48px minimum controls remain available.
+- Files changed: app/globals.css, decisions.md, plan.md, updates.md.
+- Checks: `npm run typecheck` and `npm run build` passed. Direct Chromium measurements passed for both form placements at 320×568, 390×844, 1024×600, and 1440×900: each form fits within one viewport, and the dialog submit button is within its visible bounds. `npm run qa` remains blocked by the test’s 2-second wait for a popup configured to appear after 3 seconds.
+- Decision: DEC-086. Next: update the browser QA wait during the QA follow-up; no blocker for this layout change.

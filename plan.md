@@ -1,4 +1,4 @@
-﻿# Follicare appointment landing page plan
+# Follicare appointment landing page plan
 
 Last updated: 2026-12-06 (IST)
 
@@ -185,6 +185,7 @@ Status: **In progress — Next.js preview implemented; checks and stakeholder re
 - [x] Convert the clinic reception preview image to AVIF, preserve its dimensions, and update the page reference.
 - [ ] Build one shared appointment form component and validation schema.
 - [ ] Build accessible dialog/bottom-sheet behavior, sticky header CTA, desktop edge tab, mobile action bar, and embedded form.
+- [x] Keep embedded and dialog form fields and the submit action visible without internal scrolling at 320×568, 390×844, 1024×600, and 1440×900 viewports.
 - [ ] Add environment configuration examples without secrets.
 
 Exit criteria: full responsive page renders locally; all four entry points invoke the shared form and work with keyboard and touch.
