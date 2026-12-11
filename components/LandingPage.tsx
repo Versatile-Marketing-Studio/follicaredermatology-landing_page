@@ -265,6 +265,7 @@ export default function LandingPage() {
           </a>
           <nav className="header-nav" aria-label="Main navigation">
             <a href="#care">Our Services</a>
+            <a href="https://www.follicaredermatology.com/gallery">Gallery</a>
             <a href="#doctor">About Us</a>
             <a href="#faq">FAQs</a>
           </nav>

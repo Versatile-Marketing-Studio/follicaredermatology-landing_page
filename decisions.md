@@ -707,3 +707,11 @@ Record durable choices here so future sessions do not repeat settled discussions
 - Context: the user asked for popup and other appointment forms to show their contents and submit action without requiring a scroll, on both small and large screens.
 - Decision: compact embedded and dialog forms into a two-column layout for name, phone, concern, and preferred time; shorten the message area and dialog spacing; preserve all fields, disclosure, inline validation, and 48px controls. Give the dialog up to 94dvh.
 - Consequence: the complete default forms and submit buttons fit within one viewport at the tested 320×568, 390×844, 1024×600, and 1440×900 viewports.
+
+### DEC-087 — Add Gallery link to header navigation
+
+- Date: 2026-12-11
+- Status: **Accepted** for the frontend preview
+- Context: the user approved adding the official Follicare gallery URL to the landing-page navbar after reviewing the gallery-content concern.
+- Decision: place a Gallery text link immediately after Our Services in the existing header navigation. Link to `https://www.follicaredermatology.com/gallery` using normal same-tab navigation. Keep the existing responsive header behavior.
+- Consequence: the Gallery link appears wherever the existing header navigation is shown; that navigation is hidden at widths of 900px or less. The destination gallery's promotional before-and-after material still requires clinic review before launch.

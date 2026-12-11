@@ -1,6 +1,6 @@
 # Follicare appointment landing page plan
 
-Last updated: 2026-12-06 (IST)
+Last updated: 2026-12-11 (IST)
 
 ## Outcome
 
@@ -96,6 +96,7 @@ These facts were found on the official website and may guide drafts, but must be
 - [ ] Supply/approve logo, doctor photograph, clinic imagery, treatment imagery, testimonials, and consent records.
 - [ ] Confirm which treatments deserve priority for the ad campaign.
 - [ ] Approve final copy, FAQs, privacy notice, and consent language.
+- [ ] Review the official gallery's promotional before-and-after imagery against the October 2026 NMC guidelines before directing campaign traffic to it.
 - [ ] Select implementation stack, hosting, domain/path, and deployment owner.
 - [ ] Supply Google Sheet destination and secure integration method.
 - [ ] Supply Meta Pixel ID, event-testing access, and consent/cookie requirements.
@@ -186,6 +187,7 @@ Status: **In progress — Next.js preview implemented; checks and stakeholder re
 - [ ] Build one shared appointment form component and validation schema.
 - [ ] Build accessible dialog/bottom-sheet behavior, sticky header CTA, desktop edge tab, mobile action bar, and embedded form.
 - [x] Keep embedded and dialog form fields and the submit action visible without internal scrolling at 320×568, 390×844, 1024×600, and 1440×900 viewports.
+- [x] Add the official Gallery link after Our Services in the existing header navigation.
 - [ ] Add environment configuration examples without secrets.
 
 Exit criteria: full responsive page renders locally; all four entry points invoke the shared form and work with keyboard and touch.

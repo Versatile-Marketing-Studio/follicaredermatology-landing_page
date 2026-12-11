@@ -1091,3 +1091,16 @@ This is the chronological handoff and work log. Append new entries at the top of
 - Files changed: app/globals.css, decisions.md, plan.md, updates.md.
 - Checks: `npm run typecheck` and `npm run build` passed. Direct Chromium measurements passed for both form placements at 320×568, 390×844, 1024×600, and 1440×900: each form fits within one viewport, and the dialog submit button is within its visible bounds. `npm run qa` remains blocked by the test’s 2-second wait for a popup configured to appear after 3 seconds.
 - Decision: DEC-086. Next: update the browser QA wait during the QA follow-up; no blocker for this layout change.
+
+### 2026-12-11 14:28 IST — STARTED — Codex — Add Gallery link to header navigation
+
+- Task: add the user-requested link to Follicare's existing gallery after Our Services in the header navigation.
+- Intended files: components/LandingPage.tsx, decisions.md, updates.md.
+- Assumption: retain the existing header layout and navigation behavior; the gallery content remains a separate publication review item.
+
+### 2026-12-11 14:29 IST — PAUSED — Codex — Gallery link added to navbar preview
+
+- Changed: added Gallery after Our Services in the existing header navigation, linking to the user-supplied official gallery URL. The current mobile breakpoint hides that navigation; no mobile menu was added under this narrow request.
+- Files changed: components/LandingPage.tsx, decisions.md, plan.md, updates.md.
+- Checks: `npm run typecheck`, `npx eslint components/LandingPage.tsx`, `npm run build`, and `git diff --check` passed. Chromium confirmed the link and order at 1200px; at 390px it confirmed the existing header navigation remains hidden. Trail was refreshed.
+- Decision: DEC-087. Next: Follicare should review or remove the promotional before-and-after imagery on the linked gallery before campaign launch; the broader project QA and launch blockers remain open.
