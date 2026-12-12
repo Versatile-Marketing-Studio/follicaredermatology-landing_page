@@ -6,6 +6,7 @@
 /node_modules/
 /.next/
 /out/
+/.wrangler/
 /.env*
 !.env.example
 *.tsbuildinfo

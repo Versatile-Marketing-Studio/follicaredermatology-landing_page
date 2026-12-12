@@ -1,6 +1,6 @@
 # Follicare appointment landing page plan
 
-Last updated: 2026-12-11 (IST)
+Last updated: 2026-12-12 (IST)
 
 ## Outcome
 
@@ -10,7 +10,7 @@ The page is not a redesign of the main website. It is a focused ad destination w
 
 ## Current commissioned delivery: frontend preview
 
-The user selected Next.js and React and requested frontend work only for now. Build the responsive landing page and the PDF's four form entry points with one shared client-side validation definition. Valid input must explicitly state that no enquiry was sent. Backend capture, Google Sheets, deduplication, confirmed thank-you/WhatsApp handoff, Meta Pixel, hosting, and launch remain later phases. See DEC-008 through DEC-010. The preview is not launch-ready.
+The user selected Next.js and React. The page now routes all four form entry points through one Cloudflare Pages Function to the configured WEBHOOK (DEC-093). This extends the earlier frontend-only preview scope. Google Sheets persistence, durable deduplication, spam and rate controls, approved privacy notices, Meta Pixel, WhatsApp handoff, deployment verification, and launch remain open. The site is not launch-ready.
 
 ## Inputs reviewed
 
@@ -46,10 +46,10 @@ All placements must use the same component, fields, validation, endpoint, succes
 | Full name | Required; letters and spaces only; minimum 2 characters. The final implementation must support the intended real-world name character set. |
 | Phone number | Required; exactly 10 digits; begins with 6, 7, 8, or 9; numbers only; strip spaces and `+91`; open the numeric keypad on mobile. |
 | Concern | Required dropdown; placeholder **Select your concern**; options: Hair fall / hair treatment, Hair transplant, PRP / GFC / Exosome, Skin concern, Other. |
-| Preferred time | Required dropdown; placeholder **Select a time**; options: Morning, Afternoon, Evening. Clinic confirms exact hours. |
+| Preferred time | Required dropdown; placeholder **Select a time**; equal three-hour options: 11:00 am - 2:00 pm, 2:00 pm - 5:00 pm, 5:00 pm - 8:00 pm (DEC-092). These are preferences, not confirmed availability. |
 | Message | Optional; maximum 300 characters. |
 | Consent | Required checkbox; **I agree to be contacted by Follicare about my appointment.** |
-| Attribution | Hidden values for `utm_source`, `utm_campaign`, `utm_content`, page URL, and submission time. |
+| Attribution | Hidden values for `utm_source`, `utm_campaign`, `utm_content`, page URL, and submission time. The webhook receives server time as `dd/mm/yyyy hh:mm:ss AM/PM IST` in Asia/Kolkata (DEC-094). |
 
 ### Submission and success behavior
 
@@ -96,6 +96,11 @@ These facts were found on the official website and may guide drafts, but must be
 - [ ] Supply/approve logo, doctor photograph, clinic imagery, treatment imagery, testimonials, and consent records.
 - [ ] Confirm which treatments deserve priority for the ad campaign.
 - [ ] Approve final copy, FAQs, privacy notice, and consent language.
+- [ ] Review the official privacy, accessibility, refund, and terms pages for this landing page; correct placeholder contact details and unrelated page titles before launch.
+- [ ] Approve a landing-page privacy notice covering enquiry data, purposes, recipients, retention, withdrawal, rights, and a grievance contact before enabling lead capture.
+- [ ] Approve and publish landing-page Privacy Policy and Cookie Policy on the selected subdomain; link both in the footer and link the Privacy Policy beside every live appointment form.
+- [ ] Replace the preview form disclosure with an approved plain-language notice naming the data collected, why it is collected, and how the clinic uses it before enabling submission.
+- [ ] Decide whether optional analytics or Meta Pixel will run; if so, implement tracking choice and a footer control to reopen preferences before enabling it.
 - [ ] Review the official gallery's promotional before-and-after imagery against the October 2026 NMC guidelines before directing campaign traffic to it.
 - [ ] Select implementation stack, hosting, domain/path, and deployment owner.
 - [ ] Supply Google Sheet destination and secure integration method.
@@ -188,19 +193,21 @@ Status: **In progress — Next.js preview implemented; checks and stakeholder re
 - [ ] Build accessible dialog/bottom-sheet behavior, sticky header CTA, desktop edge tab, mobile action bar, and embedded form.
 - [x] Keep embedded and dialog form fields and the submit action visible without internal scrolling at 320×568, 390×844, 1024×600, and 1440×900 viewports.
 - [x] Add the official Gallery link after Our Services in the existing header navigation.
-- [ ] Add environment configuration examples without secrets.
+- [x] Link the four official legal pages from the footer and correct the Privacy Policy URL.
+- [x] Match footer section navigation to the header by adding Gallery, and enlarge footer link touch targets.
+- [x] Add environment configuration examples without secrets.
 
 Exit criteria: full responsive page renders locally; all four entry points invoke the shared form and work with keyboard and touch.
 
 ### Phase 3 — Lead capture and attribution
 
-Status: **Not started**
+Status: **In progress - shared webhook endpoint implemented locally; deployment and downstream capture unverified**
 
-- [ ] Implement one secure submission endpoint for every form placement.
-- [ ] Normalize and validate input on both client and server.
+- [x] Implement one server-side webhook proxy endpoint for every form placement.
+- [x] Normalize and validate input on both client and server.
 - [ ] Capture required UTM values, page URL, and timestamp; preserve approved attribution across the session.
 - [ ] Add in-flight protection, idempotency/deduplication, spam controls, rate limiting, and safe error handling.
-- [ ] Append one verified row per lead to Google Sheets without exposing credentials in the browser.
+- [ ] Verify the configured webhook writes one row per successful enquiry to the approved Google Sheet without exposing credentials in the browser.
 - [ ] Implement consistent thank-you and WhatsApp handoff behavior.
 
 Exit criteria: valid test enquiries create one correctly attributed Sheet row; invalid, repeated, spam, and integration-failure cases behave safely.
@@ -236,7 +243,7 @@ Exit criteria: no unresolved critical/high issues; real-phone test passed; stake
 Status: **Not started**
 
 - [x] Configure Next.js static export to produce the Cloudflare Pages `out` directory for the frontend preview (DEC-088).
-- [ ] Configure production environment variables, domain/path, HTTPS, monitoring, and rollback procedure.
+- [ ] Configure the encrypted WEBHOOK runtime secret in Cloudflare Pages plus domain/path, HTTPS, monitoring, and rollback procedure.
 - [ ] Deploy and run production smoke tests without polluting live lead data.
 - [ ] Verify the live Google Sheets integration, Meta Lead event, UTMs, WhatsApp link, contact details, and all A/B/C/D entry points.
 - [ ] Record release version, deployment owner, test evidence, known limitations, and rollback details.

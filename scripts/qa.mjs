@@ -23,12 +23,16 @@ try {
   await page.goto(`${baseUrl}?utm_source=qa&utm_campaign=frontend&utm_content=review`, { waitUntil: "networkidle2" });
   await page.waitForFunction(() => [...document.querySelectorAll(".hero-word")].every((word) => getComputedStyle(word).opacity === "1"));
 
-  const nav = await page.$$eval(".header-nav a", (links) => links.map((link) => ({ label: link.textContent?.trim(), target: link.getAttribute("href"), exists: Boolean(document.querySelector(link.getAttribute("href"))) })));
+  const nav = await page.$$eval(".header-nav a", (links) => links.map((link) => ({ label: link.textContent?.trim(), target: link.getAttribute("href"), exists: link.getAttribute("href")?.startsWith("#") ? Boolean(document.querySelector(link.getAttribute("href"))) : Boolean(link.href) })));
   assert.deepEqual(nav, [
     { label: "Our Services", target: "#care", exists: true },
+    { label: "Gallery", target: "https://www.follicaredermatology.com/gallery", exists: true },
     { label: "About Us", target: "#doctor", exists: true },
     { label: "FAQs", target: "#faq", exists: true },
   ]);
+
+  const footerNav = await page.$$eval(".footer-nav a", (links) => links.map((link) => ({ label: link.textContent?.trim(), target: link.getAttribute("href") })));
+  assert.deepEqual(footerNav, nav.map(({ label, target }) => ({ label, target })));
 
   const responsiveViewports = [[320, 568], [360, 800], [390, 844], [430, 932], [768, 1024], [820, 1180], [1024, 768], [1280, 800], [1440, 900], [1920, 1080], [2560, 1440], [3440, 1440]];
   for (const [width, height] of responsiveViewports) {
@@ -144,31 +148,45 @@ try {
   assert.equal(await page.$(".mobile-actions"), null, "dismissed phone booking bar should stay closed after reload");
 
   const form = 'form[data-placement="embedded"]';
+  let submittedPayload;
+  await page.setRequestInterception(true);
+  page.on("request", (request) => {
+    if (new URL(request.url()).pathname === "/api/appointments") {
+      submittedPayload = JSON.parse(request.postData());
+      return request.respond({ status: 200, contentType: "application/json", body: '{"message":"Enquiry received."}' });
+    }
+    return request.continue();
+  });
   await page.click(`${form} button[type="submit"]`);
   const errorCount = await page.$$eval(`${form} [aria-invalid="true"]`, (items) => items.length);
   assert.equal(errorCount, 5, "empty submit should mark five required fields");
   await page.type(`${form} [data-field="fullName"]`, "Asha Sen");
   await page.type(`${form} [data-field="phone"]`, "+91 98765 43210");
   await page.select(`${form} [data-field="concern"]`, "Skin concern");
-  await page.select(`${form} [data-field="preferredTime"]`, "Morning");
+  await page.select(`${form} [data-field="preferredTime"]`, "11:00 am - 2:00 pm");
   await page.click(`${form} [data-field="consent"]`);
   await page.click(`${form} button[type="submit"]`);
+  await page.waitForFunction((selector) => document.querySelector(selector)?.querySelector(".form-status")?.textContent?.includes("Thank you."), {}, form);
   const formState = await page.$eval(form, (node) => ({
     status: node.querySelector(".form-status").textContent,
     phone: node.querySelector('[name="phone"]')?.value ?? node.querySelector('[data-field="phone"]')?.value,
     source: node.querySelector('[name="utm_source"]').value,
     time: node.querySelector('[name="submission_time"]').value,
   }));
-  assert.match(formState.status, /No enquiry was sent/);
+  assert.match(formState.status, /Thank you\. The clinic will call you soon\./);
   assert.equal(formState.phone, "9876543210");
   assert.equal(formState.source, "qa");
-  assert.ok(formState.time, "valid preview check should record a local timestamp");
+  assert.match(formState.time, /^\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}:\d{2} (AM|PM) IST$/, "valid enquiry should record Kolkata time");
+  assert.equal(submittedPayload.submission_time, formState.time);
+  assert.equal(submittedPayload.preferredTime, "11:00 am - 2:00 pm");
+  assert.equal(submittedPayload.phone, "9876543210");
+  assert.equal(submittedPayload.utm_source, "qa");
 
   const scrollPage = await browser.newPage();
   await scrollPage.setViewport({ width: 1440, height: 900 });
   await scrollPage.goto(baseUrl, { waitUntil: "domcontentloaded" });
   await scrollPage.evaluate(() => window.scrollTo(0, (document.documentElement.scrollHeight - window.innerHeight) * 0.35));
-  await scrollPage.waitForSelector("dialog[open]", { timeout: 2000 });
+  await scrollPage.waitForSelector("dialog[open]", { timeout: 5500 });
   await scrollPage.click(".dialog-close");
   await new Promise((resolve) => setTimeout(resolve, 4200));
   assert.equal(await scrollPage.$("dialog[open]"), null, "dismissed automatic dialog must not reopen");

@@ -723,3 +723,54 @@ Record durable choices here so future sessions do not repeat settled discussions
 - Context: Cloudflare Pages runs `npx next build` and expects `out`, but the previous build produced only `.next`.
 - Decision: set Next.js `output: export` and disable runtime image optimization so the build emits static files in `out`. Keep the form as its existing validation-only preview.
 - Consequence: Cloudflare Pages can deploy the preview from `out`; lead capture and launch checks remain pending.
+
+### DEC-089 — Link the official legal pages in the footer
+
+- Date: 2026-12-11
+- Status: **Accepted** for the frontend preview
+- Context: the user asked to add the legal links from Follicare's official website. The current privacy-policy footer URL returns 404; the live site links to `/english-privacy-policy`.
+- Decision: link Privacy Policy, Accessibility Statement, Refund Policy, and Terms & Conditions to their verified official-site URLs in the existing footer legal group. Retain Contact and the current new-tab external-link behavior. Do not copy policy text into the landing page.
+- Consequence: visitors can reach all four official documents from the footer. Before launch, the clinic must review the documents for applicability to this landing page; the live privacy page contains `info@mysite.com`, and the refund and terms pages have `T. Garcia` browser titles.
+
+
+### DEC-090 — Complete footer navigation and improve link targets
+
+- Date: 2026-12-11
+- Status: **Accepted** for the frontend preview
+- Context: the footer lacked the Gallery destination already present in the header; footer legal links had small touch targets.
+- Decision: add the official Gallery URL after Our Services in footer navigation and give footer navigation, legal, and scroll-to-top links 48px minimum height. Keep the existing official legal destinations. Add no placeholder legal or tracking-preference link before an approved destination and mechanism exist.
+- Consequence: header and footer section navigation match. Landing-page-specific DPDP notice, tracking controls if Pixel is enabled, manual accessibility QA, and medical-advertising review remain launch gates.
+
+
+### DEC-091 — Draft subdomain privacy and cookie disclosures before publication
+
+- Date: 2026-12-11
+- Status: **Accepted** as a launch requirement; policy content pending clinic approval
+- Context: the user requested Privacy Policy, Cookie Policy, and clear disclosure of appointment-form data, purpose, and use for the planned subdomain landing page. The current form is a non-submitting preview, and data recipients, retention, grievance contact, and tracking choices are not yet confirmed.
+- Decision: maintain an internal source-backed draft in privacy-and-cookies-draft.md; do not publish unverified handling claims. Before enabling live submissions, approve and publish both policies, place links in the footer, and place a short data-use notice plus Privacy Policy link beside each form. Implement cookie preferences if optional tracking is deployed.
+- Consequence: the implementation has a concrete content checklist without asserting that planned integrations already operate or that the clinic has approved retention and sharing terms.
+
+
+### DEC-092 - Divide preferred time into three equal slots
+
+- Date: 2026-12-12
+- Status: **Accepted**
+- Context: the user replaced the generic Morning, Afternoon, Evening choices with equal slots spanning 11 am to 8 pm.
+- Decision: offer 11:00 am - 2:00 pm, 2:00 pm - 5:00 pm, and 5:00 pm - 8:00 pm in the shared form and validation definition.
+- Consequence: each preference covers three hours; selection does not promise clinic availability.
+
+### DEC-093 - Route appointment enquiries through a Cloudflare Pages Function
+
+- Date: 2026-12-12
+- Status: **Accepted** for implementation; deployment pending
+- Context: the user asked to connect all forms to the WEBHOOK value in the ignored .env file. The Next.js site is a static export, so it cannot host a dynamic Next route.
+- Decision: all form placements POST to /api/appointments; the Pages Function validates data and forwards JSON to WEBHOOK from a runtime secret. The browser never receives the webhook URL. A successful webhook HTTP response enables the thank-you state; failures remain retryable.
+- Consequence: Cloudflare Pages needs an encrypted WEBHOOK secret. A 2xx webhook response does not prove one Google Sheet row; durable deduplication, spam controls, rate limits, approved privacy text, Pixel, and WhatsApp handoff remain launch tasks.
+
+### DEC-094 - Format submitted time in Asia/Kolkata
+
+- Date: 2026-12-12
+- Status: **Accepted**
+- Context: the user requested the submitted timestamp as day/month/year followed by a space and 12-hour Kolkata time.
+- Decision: use a shared formatter to produce `dd/mm/yyyy hh:mm:ss AM/PM IST` in Asia/Kolkata. The Pages Function generates the authoritative value for the webhook, and the form hidden field uses the same format.
+- Consequence: server timezone and visitor timezone do not alter the submitted time; seconds and AM/PM disambiguate each value.

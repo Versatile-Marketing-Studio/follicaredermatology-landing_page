@@ -4,6 +4,7 @@ import { useId, useRef, useState } from "react";
 import {
   concerns,
   emptyAppointment,
+  formatSubmissionTime,
   normalizePhone,
   preferredTimes,
   validateAppointment,
@@ -20,7 +21,15 @@ export default function AppointmentForm({ placement }: { placement: "embedded" |
   const [touched, setTouched] = useState<Partial<Record<AppointmentField, boolean>>>({});
   const [checked, setChecked] = useState(false);
   const [status, setStatus] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const submittingRef = useRef(false);
+  const submissionIdRef = useRef<string | null>(null);
   function update<K extends AppointmentField>(field: K, value: AppointmentValues[K]) {
+    if (submitted) {
+      setSubmitted(false);
+      submissionIdRef.current = null;
+    }
     const next = { ...values, [field]: value };
     setValues(next);
     setStatus("");
@@ -36,8 +45,9 @@ export default function AppointmentForm({ placement }: { placement: "embedded" |
     setErrors((current) => ({ ...current, [field]: validateAppointment(next)[field] }));
   }
 
-  function submit(event: React.FormEvent<HTMLFormElement>) {
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submittingRef.current || submitted) return;
     const normalized = { ...values, phone: normalizePhone(values.phone) };
     const nextErrors = validateAppointment(normalized);
     setValues(normalized);
@@ -55,13 +65,30 @@ export default function AppointmentForm({ placement }: { placement: "embedded" |
       utm_campaign: params.get("utm_campaign") ?? "",
       utm_content: params.get("utm_content") ?? "",
       page_url: window.location.href,
-      submission_time: new Date().toISOString(),
+      submission_time: formatSubmissionTime(new Date()),
     };
     for (const [name, value] of Object.entries(attribution)) {
       const input = formRef.current?.elements.namedItem(name);
       if (input instanceof HTMLInputElement) input.value = value;
     }
-    setStatus("Your details pass the form checks. No enquiry was sent. Online booking will be available when the clinic connects this form.");
+    submittingRef.current = true;
+    setIsSubmitting(true);
+    submissionIdRef.current ??= crypto.randomUUID();
+    try {
+      const response = await fetch("/api/appointments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...normalized, ...attribution, submission_id: submissionIdRef.current }),
+      });
+      if (!response.ok) throw new Error("Submission failed");
+      setSubmitted(true);
+      setStatus("Thank you. The clinic will call you soon.");
+    } catch {
+      setStatus("We could not send your enquiry. Please try again.");
+    } finally {
+      submittingRef.current = false;
+      setIsSubmitting(false);
+    }
   }
 
   function fieldProps(field: AppointmentField) {
@@ -126,8 +153,8 @@ export default function AppointmentForm({ placement }: { placement: "embedded" |
       <input type="hidden" name="utm_content" />
       <input type="hidden" name="page_url" />
       <input type="hidden" name="submission_time" />
-      <button className="button button-primary submit-button" type="submit">Check details</button>
-      <p className="form-disclosure">Preview only. This form does not send or save your details.</p>
+      <button className="button button-primary submit-button" type="submit" disabled={isSubmitting || submitted}>{isSubmitting ? "Sending..." : submitted ? "Enquiry sent" : "Submit appointment enquiry"}</button>
+      <p className="form-disclosure">We use your details to respond to your appointment enquiry. Submitting does not confirm an appointment.</p>
       <p className="form-status" role="status" aria-live="polite">{status}</p>
     </form>
   );

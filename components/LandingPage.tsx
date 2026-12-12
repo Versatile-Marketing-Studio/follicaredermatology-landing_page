@@ -420,6 +420,7 @@ export default function LandingPage() {
             <div className="footer-action">
               <nav className="footer-nav" aria-label="Footer navigation">
                 <a href="#care">Our Services</a>
+                <a href="https://www.follicaredermatology.com/gallery">Gallery</a>
                 <a href="#doctor">About Us</a>
                 <a href="#faq">FAQs</a>
               </nav>
@@ -430,7 +431,10 @@ export default function LandingPage() {
           <div className="footer-bottom">
             <span>© 2026 Follicare Dermatology. All rights reserved.</span>
             <div className="footer-legal">
-              <a href="https://www.follicaredermatology.com/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy policy</a>
+              <a href="https://www.follicaredermatology.com/english-privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+              <a href="https://www.follicaredermatology.com/accessibility-statement" target="_blank" rel="noopener noreferrer">Accessibility Statement</a>
+              <a href="https://www.follicaredermatology.com/refund-policy" target="_blank" rel="noopener noreferrer">Refund Policy</a>
+              <a href="https://www.follicaredermatology.com/terms-conditions" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a>
               <a href="https://www.follicaredermatology.com/contact-us" target="_blank" rel="noopener noreferrer">Contact</a>
             </div>
             <a className="footer-to-top" href="#top">Scroll to top <span aria-hidden="true">↑</span></a>

@@ -6,7 +6,7 @@ export const concerns = [
   "Other",
 ] as const;
 
-export const preferredTimes = ["Morning", "Afternoon", "Evening"] as const;
+export const preferredTimes = ["11:00 am - 2:00 pm", "2:00 pm - 5:00 pm", "5:00 pm - 8:00 pm"] as const;
 
 export type AppointmentValues = {
   fullName: string;
@@ -31,6 +31,20 @@ export const emptyAppointment: AppointmentValues = {
 
 export function normalizePhone(value: string): string {
   return value.trim().replace(/^\+91\s*/, "").replace(/\s+/g, "");
+}
+
+export function formatSubmissionTime(date: Date): string {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata",
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h12",
+  }).formatToParts(date).map(({ type, value }) => [type, value]));
+  return `${parts.day}/${parts.month}/${parts.year} ${parts.hour}:${parts.minute}:${parts.second} ${parts.dayPeriod.toUpperCase()} IST`;
 }
 
 export function validateAppointment(values: AppointmentValues): AppointmentErrors {

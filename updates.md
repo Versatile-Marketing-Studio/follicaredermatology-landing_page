@@ -1105,6 +1105,50 @@ This is the chronological handoff and work log. Append new entries at the top of
 - Checks: `npm run typecheck`, `npx eslint components/LandingPage.tsx`, `npm run build`, and `git diff --check` passed. Chromium confirmed the link and order at 1200px; at 390px it confirmed the existing header navigation remains hidden. Trail was refreshed.
 - Decision: DEC-087. Next: Follicare should review or remove the promotional before-and-after imagery on the linked gallery before campaign launch; the broader project QA and launch blockers remain open.
 
+
+### 2026-12-11 17:14 IST — STARTED — Codex — Link official legal pages in footer
+
+- Task: add the four legal links from Follicare's live footer and correct the existing broken privacy-policy URL.
+- Intended files: components/LandingPage.tsx, plan.md, decisions.md, updates.md.
+- Assumption: link the official pages without copying their legal text; keep the existing footer layout and external-link behavior.
+
+### 2026-12-11 17:15 IST — PAUSED — Codex — Official legal links added to footer preview
+
+- Changed: corrected the Privacy Policy URL and added Accessibility Statement, Refund Policy, and Terms & Conditions links beside the existing Contact link. Kept the footer layout and new-tab behavior.
+- Files changed: components/LandingPage.tsx, plan.md, decisions.md, updates.md.
+- Checks: all four official destinations returned HTTP 200; `npm run typecheck`, `npx eslint components/LandingPage.tsx`, `npm run build`, and `git diff --check` passed. Chromium verified five footer links and no horizontal page overflow at 390px, 768px, and 1200px. Trail refreshed.
+- Decision: DEC-089. Next: clinic to review the official legal documents for this landing page and correct the privacy-page placeholder email and unrelated browser titles on Refund Policy and Terms & Conditions before launch. Other project launch checks remain open.
+
+
+### 2026-12-11 17:23 IST — STARTED — Codex — Footer navigation and legal audit
+
+- Task: add Gallery to footer navigation, improve footer link targets, and audit privacy, tracking, accessibility, and medical legal gaps.
+- Intended files: components/LandingPage.tsx, app/globals.css, plan.md, decisions.md, updates.md.
+- Assumption: link existing official documents and report missing approved policies and implementation separately.
+
+
+### 2026-12-11 17:26 IST — PAUSED — Codex — Footer parity and legal inventory
+
+- Changed: added Gallery to footer navigation, raised footer navigation/legal/scroll link targets to 48px, and updated the QA navigation check for the external Gallery URL and footer parity. Existing official Privacy, Accessibility, Refund, Terms, and Contact links remain in place.
+- Files changed in this session: components/LandingPage.tsx, app/globals.css, scripts/qa.mjs, plan.md, decisions.md, updates.md. Earlier uncommitted legal-link work in LandingPage, plan, decisions, and updates was preserved.
+- Checks: typecheck, ESLint on LandingPage, production build, and git diff --check passed. Chromium at 320, 390, 768, and 1200px confirmed all four footer navigation links, 48px minimum link height, and no horizontal overflow. Full npm run qa reached a pre-existing dialog-overlay click failure after the Gallery selector test was corrected; it did not pass. Trail refreshed after edits.
+- Decision: DEC-090. Next: clinic to approve landing-page privacy and grievance details, correct external policy placeholders/titles, decide Pixel and tracking consent behavior, review gallery/claims under NMC guidance, and complete accessibility plus full real-device QA before launch.
+
+
+### 2026-12-11 17:42 IST — STARTED — Codex — Specify privacy and cookie disclosures
+
+- Task: record the requested Privacy Policy, Cookie Policy, and appointment-form data-use disclosure for the planned subdomain landing page.
+- Intended files: docs/privacy-and-cookies-draft.md, plan.md, decisions.md, updates.md.
+- Assumption: draft only facts verified from the current preview and mark launch-specific recipients, retention, and tracking choices for clinic approval before publication.
+
+
+### 2026-12-11 17:43 IST — PAUSED — Codex — Privacy and cookie disclosure draft recorded
+
+- Changed: added privacy-and-cookies-draft.md with verified current form fields, intended appointment-use wording, current storage/tracking inventory, source links, and approval gates. Added explicit Privacy Policy, Cookie Policy, footer/form-link, and form-notice launch tasks. The STARTED entry proposed docs/ but the draft was placed at repository root because no docs directory exists.
+- Files changed this session: privacy-and-cookies-draft.md, plan.md, decisions.md, updates.md. Existing uncommitted footer work was preserved.
+- Checks: reviewed form field and hidden attribution definitions, sessionStorage use, map embed, and absence of Pixel in current source; git diff --check passed; Trail re-queried. No runtime code changed in this session.
+- Decision: DEC-091. Next: clinic confirms legal entity, privacy/grievance contact, actual recipients, retention/deletion terms, and tracking deployment; then finalize and approve policy copy, publish both pages, add footer and form links, and test the live data flow before launch.
+
 ### 2026-12-12 19:06 IST - STARTED - Codex - Repair Cloudflare Pages output
 
 - Task: make the existing Next build produce the out directory configured in Cloudflare Pages, then push the fix to origin/main.
@@ -1117,3 +1161,58 @@ This is the chronological handoff and work log. Append new entries at the top of
 - Files changed: next.config.ts, next-env.d.ts (regenerated by Next.js), decisions.md, plan.md, updates.md.
 - Checks: `npm run build`, `npm run typecheck`, `git diff --check`, and existence of `out/index.html` and `out/icon.png` passed. Trail CLI is unavailable in this checkout, so re-query could not run.
 - Decision: DEC-088. Next: push to origin/main and verify the new Cloudflare Pages deployment; full launch blockers remain open.
+
+### 2026-12-12 22:46 IST - STARTED - Codex - Pull latest origin/main
+
+- Task: fetch and integrate the latest main-branch changes while preserving all existing local edits.
+- Intended files: Git metadata and updates.md; other files only if required by the merge.
+- Assumption: origin/main is the requested main repository branch.
+
+### 2026-12-12 22:49 IST - COMPLETED - Codex - Pull latest origin/main
+
+- Changed: fast-forwarded main to 319bf71 and restored all pre-existing local edits; reconciled the decision and update logs, assigning unique local IDs DEC-089 through DEC-091.
+- Files changed by the pulled commit: next.config.ts, next-env.d.ts, decisions.md, plan.md, updates.md. Preserved local edits in app/globals.css, components/LandingPage.tsx, scripts/qa.mjs, privacy-and-cookies-draft.md, and the shared docs.
+- Checks: main equals origin/main; npm run typecheck and npm run build passed; static export generated out/index.html; conflict-marker and git diff --check checks passed; Trail re-queried.
+- Decisions: DEC-088 through DEC-091. Next: review and commit the preserved local work when ready; verify the Cloudflare Pages preview deployment separately. Project launch blockers remain open.
+
+
+### 2026-12-12 22:56 IST - STARTED - Codex - Time slots and webhook submissions
+
+- Task: split the 11 am to 8 pm preferred-time range into three equal options and connect every shared appointment form to the configured webhook through a Pages Function.
+- Intended files: lib/appointment.ts, components/AppointmentForm.tsx, functions/api/appointments.ts, scripts/qa.mjs, plan.md, decisions.md, updates.md, and configuration examples if needed.
+- Assumption: WEBHOOK in the ignored .env is a server-side HTTPS endpoint; the Cloudflare Pages deployment will need the same runtime secret.
+
+### 2026-12-12 23:03 IST - PAUSED - Codex - Time slots and webhook submissions implemented locally
+
+- Changed: replaced Morning/Afternoon/Evening with three equal 11 am to 8 pm slots; all shared forms now POST to one Cloudflare Pages Function, which validates and forwards to the WEBHOOK runtime secret. Added submission states, a non-secret env example, and QA payload assertions.
+- Files changed this session: .gitignore, .env.example, lib/appointment.ts, components/AppointmentForm.tsx, functions/api/appointments.ts, scripts/qa.mjs, plan.md, decisions.md, updates.md, privacy-and-cookies-draft.md. Earlier local edits in other files were preserved.
+- Checks: typecheck, focused ESLint, build, and git diff --check passed. Local Pages Function rejected invalid requests (400) and delivered one synthetic test request to the configured webhook (200). The webhook URL was absent from 58 static export files. Browser checks confirmed matching embedded/dialog options at 390px and 1440px. Full npm run qa passed the form stage but failed later at an existing carousel-chevron clickability assertion.
+- Decisions: DEC-092 and DEC-093. Next: set encrypted WEBHOOK in Cloudflare Pages, deploy and verify delivery into the approved destination; complete durable deduplication, rate/spam controls, approved privacy/consent copy and links, WhatsApp handoff, Meta tracking, and full QA before campaign launch.
+
+
+### 2026-12-12 23:20 IST - STARTED - Codex - Format submission time in Kolkata time
+
+- Task: change form attribution and webhook submission_time to dd/mm/yyyy with a space, 12-hour time, and IST.
+- Intended files: lib/appointment.ts, components/AppointmentForm.tsx, functions/api/appointments.ts, scripts/qa.mjs, decisions.md, updates.md.
+- Assumption: include seconds and AM/PM so the submitted value is unambiguous.
+
+### 2026-12-12 23:24 IST - PAUSED - Codex - Format submission time in Kolkata time
+
+- Changed: added one Asia/Kolkata formatter for the form hidden timestamp and the server-generated webhook submission_time. Output is dd/mm/yyyy hh:mm:ss AM/PM IST.
+- Files changed this session: lib/appointment.ts, components/AppointmentForm.tsx, functions/api/appointments.ts, scripts/qa.mjs, plan.md, decisions.md, updates.md. Earlier local edits were preserved.
+- Checks: exact midnight, noon, and year-boundary cases passed; mocked Pages Function confirmed it overrides client time; browser submission checks passed at 390px and 1440px; typecheck, focused ESLint, build, and git diff --check passed. Full npm run qa passed the form stage but stopped at the existing carousel-chevron assertion. No real webhook request was sent in this session.
+- Decision: DEC-094. Next: deploy with the WEBHOOK runtime secret, verify the received timestamp and downstream row, and complete the remaining launch checks; repair the unrelated carousel QA failure.
+
+
+### 2026-12-12 23:44 IST - STARTED - Codex - Push current work to main
+
+- Task: review, commit, and push the current local changes to origin/main as requested.
+- Intended files: current tracked and untracked project changes, plus this work log.
+- Assumption: the user wants the current accumulated local work included in one commit; .env and generated files stay untracked.
+
+### 2026-12-12 23:46 IST - PAUSED - Codex - Main push prepared
+
+- Changed: reviewed and prepared the accumulated footer, privacy draft, form, webhook, timing, and timestamp changes for the requested main-branch push. The ignored .env and generated files remain outside the commit.
+- Files changed: .gitignore, .env.example, app/globals.css, components/AppointmentForm.tsx, components/LandingPage.tsx, functions/api/appointments.ts, lib/appointment.ts, scripts/qa.mjs, privacy-and-cookies-draft.md, plan.md, decisions.md, updates.md.
+- Checks: origin/main has no new commits; typecheck, focused ESLint, production build, git diff --check, and webhook-secret scan passed. Prior mobile and desktop form checks passed. Full browser QA still fails at the previously recorded carousel-chevron assertion.
+- Decisions: DEC-089 through DEC-094. Next: push the prepared commit, verify Cloudflare deployment and the encrypted WEBHOOK setting, then finish the remaining launch checks.
