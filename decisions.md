@@ -715,3 +715,11 @@ Record durable choices here so future sessions do not repeat settled discussions
 - Context: the user approved adding the official Follicare gallery URL to the landing-page navbar after reviewing the gallery-content concern.
 - Decision: place a Gallery text link immediately after Our Services in the existing header navigation. Link to `https://www.follicaredermatology.com/gallery` using normal same-tab navigation. Keep the existing responsive header behavior.
 - Consequence: the Gallery link appears wherever the existing header navigation is shown; that navigation is hidden at widths of 900px or less. The destination gallery's promotional before-and-after material still requires clinic review before launch.
+
+### DEC-088 - Export the frontend preview for Cloudflare Pages
+
+- Date: 2026-12-12
+- Status: **Accepted** for the frontend preview
+- Context: Cloudflare Pages runs `npx next build` and expects `out`, but the previous build produced only `.next`.
+- Decision: set Next.js `output: export` and disable runtime image optimization so the build emits static files in `out`. Keep the form as its existing validation-only preview.
+- Consequence: Cloudflare Pages can deploy the preview from `out`; lead capture and launch checks remain pending.

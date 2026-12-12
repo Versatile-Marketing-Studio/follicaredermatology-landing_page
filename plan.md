@@ -235,6 +235,7 @@ Exit criteria: no unresolved critical/high issues; real-phone test passed; stake
 
 Status: **Not started**
 
+- [x] Configure Next.js static export to produce the Cloudflare Pages `out` directory for the frontend preview (DEC-088).
 - [ ] Configure production environment variables, domain/path, HTTPS, monitoring, and rollback procedure.
 - [ ] Deploy and run production smoke tests without polluting live lead data.
 - [ ] Verify the live Google Sheets integration, Meta Lead event, UTMs, WhatsApp link, contact details, and all A/B/C/D entry points.
