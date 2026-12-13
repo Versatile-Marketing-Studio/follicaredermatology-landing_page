@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import AppointmentForm from "./AppointmentForm";
+import { trackBookingOpen, trackFaqOpen, trackGalleryNavigate, trackGalleryOpen, trackSectionView } from "@/lib/analytics";
 
 const mobileBarKey = "follicare-mobile-booking-bar-dismissed";
 const mobileBarChangeEvent = "follicare-mobile-booking-bar-change";
@@ -45,9 +46,25 @@ const faqs = [
   { question: "How long does it take to see results from a Hair Loss Treatment in Kolkata?", answer: "PRP and GFC usually cut shedding within 4 to 8 weeks. After a transplant, new permanent hair starts to sprout around months 3 to 4. Full density shows in 8 to 12 months." },
 ];
 
+const galleryPhotos = [
+  { src: "/images/gallery/follicare-10.webp", width: 680, height: 370, alt: "Dr. Sushil Singh at the Follicare reception desk" },
+  { src: "/images/gallery/follicare-04.webp", width: 680, height: 510, alt: "Dr. Sushil Singh speaking at a dermatology conference" },
+  { src: "/images/gallery/follicare-05.webp", width: 680, height: 382, alt: "Presentation at a dermatology conference" },
+  { src: "/images/gallery/follicare-08.webp", width: 680, height: 453, alt: "Seating area at Follicare Dermatology" },
+  { src: "/images/gallery/follicare-02.webp", width: 340, height: 510, alt: "Follicare Dermatology reception desk" },
+  { src: "/images/gallery/follicare-06.webp", width: 382, height: 510, alt: "Dr. Sushil Singh at an event" },
+  { src: "/images/gallery/follicare-07.webp", width: 396, height: 510, alt: "Dr. Sushil Singh in a consultation room" },
+  { src: "/images/gallery/follicare-09.webp", width: 408, height: 510, alt: "Dr. Sushil Singh in the clinic" },
+];
+const galleryLeadCount = 4;
+
 export default function LandingPage() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const treatmentTrackRef = useRef<HTMLDivElement>(null);
+  const galleryRef = useRef<HTMLElement>(null);
+  const galleryDialogRef = useRef<HTMLDialogElement>(null);
+  const [galleryIndex, setGalleryIndex] = useState(0);
+  const [selectedGalleryPhoto, setSelectedGalleryPhoto] = useState<number | null>(null);
   const marqueeResumeAtRef = useRef(0);
   const resumeMarqueeAfterDialogRef = useRef<(() => void) | null>(null);
   const pointerOpenedCardDialogRef = useRef(false);
@@ -57,9 +74,26 @@ export default function LandingPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const mobileBarVisible = useSyncExternalStore(subscribeMobileBar, getMobileBarVisible, getMobileBarServerVisible);
 
-  const openDialog = useCallback(() => {
+  const openDialog = useCallback((placement = "automatic") => {
     popupOpenedThisLoadRef.current = true;
+    trackBookingOpen(placement);
     setDialogOpen(true);
+  }, []);
+
+  useEffect(() => {
+    const seen = new Set<string>();
+    const sections = document.querySelectorAll<HTMLElement>("main section[id]");
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const id = entry.target.id;
+        if (!entry.isIntersecting || seen.has(id)) continue;
+        seen.add(id);
+        trackSectionView(id);
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0.25 });
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
 
   const closeDialog = useCallback(() => {
@@ -80,6 +114,34 @@ export default function LandingPage() {
     marqueeResumeAtRef.current = performance.now() + 800;
     track.scrollBy({ left: direction * (card.offsetWidth + gap), behavior: "smooth" });
   };
+
+  const scrollGallery = (direction: -1 | 1) => {
+    trackGalleryNavigate(direction === -1 ? "previous" : "next");
+    setGalleryIndex((index) => (index + direction + galleryLeadCount) % galleryLeadCount);
+  };
+
+  const visibleGalleryPhotos = Array.from({ length: 5 }, (_, offset) => galleryPhotos[(galleryIndex + offset) % galleryPhotos.length]);
+
+  useEffect(() => {
+    const dialog = galleryDialogRef.current;
+    if (!dialog) return;
+    if (selectedGalleryPhoto !== null && !dialog.open) dialog.showModal();
+    if (selectedGalleryPhoto === null && dialog.open) dialog.close();
+  }, [selectedGalleryPhoto]);
+
+  useEffect(() => {
+    const gallery = galleryRef.current;
+    if (!gallery) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: 0.2 });
+    observer.observe(gallery);
+    const timer = window.setInterval(() => {
+      if (!visible || document.hidden || reducedMotion.matches || selectedGalleryPhoto !== null || gallery.matches(":hover") || gallery.contains(document.activeElement)) return;
+      setGalleryIndex((index) => (index + 1) % galleryLeadCount);
+    }, 3500);
+    return () => { window.clearInterval(timer); observer.disconnect(); };
+  }, [selectedGalleryPhoto]);
 
   useEffect(() => {
     const track = treatmentTrackRef.current;
@@ -269,7 +331,7 @@ export default function LandingPage() {
             <a href="#doctor">About Us</a>
             <a href="#faq">FAQs</a>
           </nav>
-          <button className="button button-primary header-cta" type="button" onClick={openDialog}>Get Consultation</button>
+          <button className="button button-primary header-cta" type="button" onClick={() => openDialog("header")}>Get Consultation</button>
         </div>
       </header>
 
@@ -283,14 +345,11 @@ export default function LandingPage() {
                 <span className="hero-heading-line hero-heading-accent"><span className="hero-word">Let’s</span>{" "}<span className="hero-word">talk</span>{" "}<span className="hero-word">about</span>{" "}<span className="hero-word">it.</span></span>
               </h1>
               <p className="hero-lede">Tell us what’s on your mind. Ask about an appointment with Dr. Sushil Singh at Follicare Dermatology.</p>
-              <button className="button button-primary hero-cta" type="button" onClick={openDialog}>Book Appointment</button>
+              <button className="button button-primary hero-cta" type="button" onClick={() => openDialog("hero")}>Book Appointment</button>
             </div>
             <div className="hero-visual">
               <div className="hero-photo-frame">
-                <Image className="hero-panel" src="/images/hero-panel.webp" alt="" aria-hidden="true" width={1341} height={1173} priority sizes="(min-width: 900px) 46vw, 100vw" />
-                <div className="hero-people-window">
-                  <Image className="hero-people" src="/images/hero-people-seated.webp" alt="Doctor discussing care with a patient" width={1341} height={1173} priority sizes="(min-width: 900px) 46vw, 100vw" />
-                </div>
+                <Image className="hero-photo" src="/images/gallery/follicare-10.webp" alt="Dr. Sushil Singh at the Follicare reception desk" width={680} height={370} priority sizes="(min-width: 900px) 46vw, 100vw" />
               </div>
             </div>
           </div>
@@ -309,7 +368,7 @@ export default function LandingPage() {
               </button>
               <div className="treatment-track" id="treatment-track" ref={treatmentTrackRef} role="region" aria-roledescription="carousel" aria-label="Hair and skin services" tabIndex={0}>
                 {[...treatments, ...treatments, ...treatments].map((item, index) => (
-                  <button className="treatment-card" type="button" key={`${item.title}-${index}`} onPointerDown={() => { pointerOpenedCardDialogRef.current = true; }} onKeyDown={() => { pointerOpenedCardDialogRef.current = false; }} onClick={openDialog} aria-label={`Discuss ${item.title}; open appointment form`} aria-hidden={index < treatments.length || index >= treatments.length * 2 ? true : undefined} tabIndex={index < treatments.length || index >= treatments.length * 2 ? -1 : undefined}>
+                  <button className="treatment-card" type="button" key={`${item.title}-${index}`} onPointerDown={() => { pointerOpenedCardDialogRef.current = true; }} onKeyDown={() => { pointerOpenedCardDialogRef.current = false; }} onClick={() => openDialog("services")} aria-label={`Discuss ${item.title}; open appointment form`} aria-hidden={index < treatments.length || index >= treatments.length * 2 ? true : undefined} tabIndex={index < treatments.length || index >= treatments.length * 2 ? -1 : undefined}>
                     <Image src={item.image} alt={item.alt} width={item.width} height={item.height} sizes="(max-width: 700px) 75vw, (max-width: 1100px) 40vw, 25vw" />
                     <span className="treatment-card-content">
                       <span className="treatment-card-title">{item.title}</span>
@@ -331,13 +390,55 @@ export default function LandingPage() {
               <span className="section-pill section-pill-on-dark">About Us</span>
               <h2 id="doctor-heading">Meet Dr.<br />Sushil Singh</h2>
               <p>Follicare presents Dr. Singh as the dermatologist behind its hair and skin services. This page helps you share your concern before speaking with the clinic.</p>
-              <button className="button button-secondary" type="button" onClick={openDialog}>Book Appointment</button>
+              <button className="button button-secondary" type="button" onClick={() => openDialog("doctor")}>Book Appointment</button>
             </div>
             <div className="doctor-portrait" data-scroll-reveal="portrait">
               <Image src="/images/doctor-cutout.webp" alt="Dr. Sushil Singh wearing a white coat" width={1145} height={1374} sizes="(max-width: 700px) 78vw, (max-width: 1100px) 48vw, 28vw" />
             </div>
           </div>
         </section>
+
+        <section className="gallery-section section-space" id="gallery" aria-labelledby="gallery-heading" ref={galleryRef}>
+          <div className="container">
+            <div className="gallery-heading-row">
+              <div>
+                <span className="section-pill">Gallery</span>
+                <h2 id="gallery-heading">A closer look at Follicare</h2>
+                <p>Explore the clinic and moments from Dr. Singh’s work.</p>
+              </div>
+              <div className="gallery-controls">
+                <button type="button" aria-label="Previous gallery photo" aria-controls="gallery-feature" onClick={() => scrollGallery(-1)}>←</button>
+                <button type="button" aria-label="Next gallery photo" aria-controls="gallery-feature" onClick={() => scrollGallery(1)}>→</button>
+              </div>
+            </div>
+            <div className="gallery-viewer" id="gallery-feature" role="region" aria-label="Follicare photo gallery" aria-roledescription="slideshow">
+              <div className="gallery-mosaic">
+                {visibleGalleryPhotos.map((photo, index) => (
+                  <button className="gallery-tile" type="button" key={photo.src} aria-label={`Open photo: ${photo.alt}`} onClick={() => { trackGalleryOpen(galleryPhotos.indexOf(photo) + 1); setSelectedGalleryPhoto(galleryPhotos.indexOf(photo)); }}>
+                    <Image src={photo.src} alt="" width={photo.width} height={photo.height} sizes={index === 0 ? "(max-width: 700px) 94vw, 50vw" : "(max-width: 700px) 46vw, 25vw"} />
+                  </button>
+                ))}
+              </div>
+              <p className="gallery-count">{String(galleryIndex + 1).padStart(2, "0")} / {String(galleryLeadCount).padStart(2, "0")}</p>
+            </div>
+          </div>
+        </section>
+
+        <dialog className="gallery-dialog" ref={galleryDialogRef} aria-label="Gallery photo viewer" onClose={() => setSelectedGalleryPhoto(null)} onClick={(event) => { if (event.target === galleryDialogRef.current) setSelectedGalleryPhoto(null); }} onKeyDown={(event) => {
+          if (selectedGalleryPhoto === null) return;
+          if (event.key === "ArrowLeft") { trackGalleryNavigate("previous"); setSelectedGalleryPhoto((selectedGalleryPhoto - 1 + galleryPhotos.length) % galleryPhotos.length); }
+          if (event.key === "ArrowRight") { trackGalleryNavigate("next"); setSelectedGalleryPhoto((selectedGalleryPhoto + 1) % galleryPhotos.length); }
+        }}>
+          {selectedGalleryPhoto !== null && <div className="gallery-dialog-inner" data-lenis-prevent>
+            <button className="gallery-dialog-close" type="button" aria-label="Close gallery photo" onClick={() => setSelectedGalleryPhoto(null)}>×</button>
+            <button className="gallery-dialog-arrow" type="button" aria-label="Previous photo" onClick={() => { trackGalleryNavigate("previous"); setSelectedGalleryPhoto((selectedGalleryPhoto - 1 + galleryPhotos.length) % galleryPhotos.length); }}>←</button>
+            <figure className="gallery-dialog-figure">
+              <Image src={galleryPhotos[selectedGalleryPhoto].src} alt={galleryPhotos[selectedGalleryPhoto].alt} width={galleryPhotos[selectedGalleryPhoto].width} height={galleryPhotos[selectedGalleryPhoto].height} sizes="95vw" />
+              <figcaption>{selectedGalleryPhoto + 1} / {galleryPhotos.length}</figcaption>
+            </figure>
+            <button className="gallery-dialog-arrow" type="button" aria-label="Next photo" onClick={() => { trackGalleryNavigate("next"); setSelectedGalleryPhoto((selectedGalleryPhoto + 1) % galleryPhotos.length); }}>→</button>
+          </div>}
+        </dialog>
 
         <section className="clinic-section section-space" id="clinic" aria-labelledby="clinic-heading">
           <div className="container clinic-grid">
@@ -349,7 +450,7 @@ export default function LandingPage() {
               <h2 id="clinic-heading">Visit Follicare in Kolkata</h2>
               <p>The clinic is listed at 28/1 S.N. Roy Road, Chitrakamal Apartments, Ground Floor, Kolkata 700038.</p>
               <p>Choose morning, afternoon, or evening in the form. The clinic confirms the exact appointment time.</p>
-              <button className="button button-primary" type="button" onClick={openDialog}>Enquire Now</button>
+              <button className="button button-primary" type="button" onClick={() => openDialog("clinic")}>Enquire Now</button>
             </div>
           </div>
         </section>
@@ -366,7 +467,7 @@ export default function LandingPage() {
                 const isOpen = openFaq === index;
                 return (
                   <div className={`faq-item${isOpen ? " is-open" : ""}`} key={faq.question}>
-                    <button id={`faq-trigger-${index}`} type="button" aria-expanded={isOpen} aria-controls={`faq-panel-${index}`} onClick={() => setOpenFaq((current) => current === index ? null : index)}>
+                    <button id={`faq-trigger-${index}`} type="button" aria-expanded={isOpen} aria-controls={`faq-panel-${index}`} onClick={() => { if (!isOpen) trackFaqOpen(index + 1); setOpenFaq((current) => current === index ? null : index); }}>
                       <span className="faq-number" aria-hidden="true">{index + 1}.</span><span className="faq-question">{faq.question}</span>
                     </button>
                     <div className="faq-panel" id={`faq-panel-${index}`} role="region" aria-labelledby={`faq-trigger-${index}`} aria-hidden={!isOpen}>
@@ -411,7 +512,7 @@ export default function LandingPage() {
             <div className="footer-connect">
               <div className="footer-socials" aria-label="Follicare social profiles">
                 <a href="https://www.instagram.com/follicaredermatology/" target="_blank" rel="noopener noreferrer" aria-label="Follicare on Instagram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg></a>
-                <a href="https://www.facebook.com/follicaredermatology" target="_blank" rel="noopener noreferrer" aria-label="Follicare on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.5 8H17V4.5A20 20 0 0 0 14.5 4C11.5 4 10 5.8 10 9v2H7v4h3v7h4v-7h3l.5-4H14V9c0-.7.2-1 1-1Z" /></svg></a>
+                <a href="https://www.facebook.com/people/Follicare-Dermatology/61597110760828/" target="_blank" rel="noopener noreferrer" aria-label="Follicare on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.5 8H17V4.5A20 20 0 0 0 14.5 4C11.5 4 10 5.8 10 9v2H7v4h3v7h4v-7h3l.5-4H14V9c0-.7.2-1 1-1Z" /></svg></a>
                 <a href="https://www.youtube.com/@FollicareDermatology" target="_blank" rel="noopener noreferrer" aria-label="Follicare on YouTube"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" /><path d="m10 9 5 3-5 3Z" fill="currentColor" stroke="none" /></svg></a>
               </div>
               <a className="footer-contact-link" href="mailto:follicareskinhairclinic@gmail.com"><span>Email</span>follicareskinhairclinic@gmail.com</a>
@@ -425,7 +526,7 @@ export default function LandingPage() {
                 <a href="#faq">FAQs</a>
               </nav>
               <p>Have a hair or skin concern?</p>
-              <button className="button button-secondary footer-booking-button" type="button" onClick={openDialog}>Book Appointment</button>
+              <button className="button button-secondary footer-booking-button" type="button" onClick={() => openDialog("footer")}>Book Appointment</button>
             </div>
           </div>
           <div className="footer-bottom">
@@ -442,9 +543,9 @@ export default function LandingPage() {
         </div>
       </footer>
 
-      <button className="edge-cta" type="button" onClick={openDialog}>Enquire Now</button>
+      <button className="edge-cta" type="button" onClick={() => openDialog("edge")}>Enquire Now</button>
       {mobileBarVisible && <div className="mobile-actions" aria-label="Quick appointment action">
-        <button className="button button-primary" type="button" onClick={openDialog}>Book Appointment</button>
+        <button className="button button-primary" type="button" onClick={() => openDialog("mobile_bar")}>Book Appointment</button>
         <button className="mobile-actions-close" type="button" aria-label="Dismiss booking bar" onClick={() => { window.sessionStorage.setItem(mobileBarKey, "true"); window.dispatchEvent(new Event(mobileBarChangeEvent)); }}>×</button>
       </div>}
 

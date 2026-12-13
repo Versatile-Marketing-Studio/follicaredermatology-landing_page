@@ -10,7 +10,7 @@ The page is not a redesign of the main website. It is a focused ad destination w
 
 ## Current commissioned delivery: frontend preview
 
-The user selected Next.js and React. The page now routes all four form entry points through one Cloudflare Pages Function to the configured WEBHOOK (DEC-093). This extends the earlier frontend-only preview scope. Google Sheets persistence, durable deduplication, spam and rate controls, approved privacy notices, Meta Pixel, WhatsApp handoff, deployment verification, and launch remain open. The site is not launch-ready.
+The user selected Next.js and React. The page now routes all four form entry points through one Cloudflare Pages Function to the configured WEBHOOK (DEC-093). This extends the earlier frontend-only preview scope. Google Sheets persistence, durable deduplication, spam and rate controls, approved privacy notices, Meta Events Manager verification, WhatsApp handoff, deployment verification, and launch remain open. The site is not launch-ready.
 
 ## Inputs reviewed
 
@@ -49,7 +49,7 @@ All placements must use the same component, fields, validation, endpoint, succes
 | Preferred time | Required dropdown; placeholder **Select a time**; equal three-hour options: 11:00 am - 2:00 pm, 2:00 pm - 5:00 pm, 5:00 pm - 8:00 pm (DEC-092). These are preferences, not confirmed availability. |
 | Message | Optional; maximum 300 characters. |
 | Consent | Required checkbox; **I agree to be contacted by Follicare about my appointment.** |
-| Attribution | Hidden values for `utm_source`, `utm_campaign`, `utm_content`, page URL, and submission time. The webhook receives server time as `dd/mm/yyyy hh:mm:ss AM/PM IST` in Asia/Kolkata (DEC-094). |
+| Attribution | Hidden values for `utm_source`, `utm_campaign`, `utm_content`, page URL, and submission time. The saved `utm_source` is exactly `website`, `instagram`, `instagram ads`, or `facebook ads` (DEC-108). The webhook receives server time as `dd/mm/yyyy hh:mm:ss AM/PM IST` in Asia/Kolkata (DEC-094). |
 
 ### Submission and success behavior
 
@@ -100,14 +100,14 @@ These facts were found on the official website and may guide drafts, but must be
 - [ ] Approve a landing-page privacy notice covering enquiry data, purposes, recipients, retention, withdrawal, rights, and a grievance contact before enabling lead capture.
 - [ ] Approve and publish landing-page Privacy Policy and Cookie Policy on the selected subdomain; link both in the footer and link the Privacy Policy beside every live appointment form.
 - [ ] Replace the preview form disclosure with an approved plain-language notice naming the data collected, why it is collected, and how the clinic uses it before enabling submission.
-- [ ] Decide whether optional analytics or Meta Pixel will run; if so, implement tracking choice and a footer control to reopen preferences before enabling it.
+- [ ] Confirm the tracking choice and implement a footer control to reopen preferences before launch; Meta Pixel and GTM are now installed for the preview.
 - [ ] Review the official gallery's promotional before-and-after imagery against the October 2026 NMC guidelines before directing campaign traffic to it.
 - [ ] Select implementation stack, hosting, domain/path, and deployment owner.
 - [ ] Supply Google Sheet destination and secure integration method.
-- [ ] Supply Meta Pixel ID, event-testing access, and consent/cookie requirements.
+- [ ] Supply Meta event-testing access and confirm consent/cookie requirements. Pixel ID 1863689104662624, GTM container GTM-TBFLTKJF, and GA4 stream G-XPENK5LZ0R were supplied by the user.
 - [ ] Define WhatsApp destination and prefilled message.
 - [ ] Decide spam protection, rate limiting, retention, access control, and lead notification behavior.
-- [ ] Confirm UTM persistence rules and whether additional parameters such as `utm_medium`, `utm_term`, `fbclid`, and landing-page variant are required.
+- [ ] Confirm UTM persistence rules and whether additional parameters such as `utm_term`, `fbclid`, and landing-page variant are required. The source classifier reads `utm_medium` for paid traffic, but does not send it as a separate webhook field.
 
 ## Phased delivery plan
 
@@ -132,6 +132,8 @@ Status: **In progress — reference-matched hero and selected site-wide typograp
 - [ ] Draft treatment summaries, doctor bio, trust content, FAQs, and form microcopy.
 - [ ] Establish colors, typography, spacing, imagery treatment, and reusable UI states from approved references.
 - [x] Build the requested dark, two-column hero preview with the supplied optimized right-side image and a mobile layout.
+- [x] Replace the hero illustration with a user-supplied doctor photograph in WebP.
+- [x] Add the selected clinic and doctor photos in a mobile-responsive gallery after About Us; use the high-resolution reception photo in the hero. Photos 01 and 03 were removed at the user's request.
 - [x] Apply Stack Sans Text 300 to the hero heading, Stack Sans Text 400 to other headings, and Inter 400 to body and controls; update the hero pill to the user-supplied copy.
 - [x] Replace sample hero copy with a draft, keep the two-tone heading and star pill, center desktop navigation, and balance hero padding.
 - [x] Replace the star emoji with a transparent, tightly cropped SVG based on the user-supplied reference.
@@ -205,7 +207,7 @@ Status: **In progress - shared webhook endpoint implemented locally; deployment 
 
 - [x] Implement one server-side webhook proxy endpoint for every form placement.
 - [x] Normalize and validate input on both client and server.
-- [ ] Capture required UTM values, page URL, and timestamp; preserve approved attribution across the session.
+- [ ] Capture required UTM values, page URL, and timestamp; preserve approved attribution across the session. Exact four-label source mapping is implemented locally; session persistence remains open.
 - [ ] Add in-flight protection, idempotency/deduplication, spam controls, rate limiting, and safe error handling.
 - [ ] Verify the configured webhook writes one row per successful enquiry to the approved Google Sheet without exposing credentials in the browser.
 - [ ] Implement consistent thank-you and WhatsApp handoff behavior.
@@ -214,10 +216,13 @@ Exit criteria: valid test enquiries create one correctly attributed Sheet row; i
 
 ### Phase 4 — Analytics and campaign readiness
 
-Status: **Not started**
+Status: **In progress — Meta Pixel and GTM installed; GA4 custom-event tags, consent, and live verification remain open**
 
-- [ ] Install the approved Meta Pixel and any consent gating.
-- [ ] Fire one `Lead` event only after the server confirms a successful submission.
+- [x] Install the user-supplied Meta Pixel ID with one PageView per load.
+- [ ] Confirm and implement any required consent gating before launch.
+- [x] Fire one Meta `Lead` and one GTM `appointment_lead` event only after the server confirms a successful submission in browser-mocked checks.
+- [x] Install supplied GTM container once; push safe section, booking, gallery, FAQ, and lead events to the data layer.
+- [ ] Configure and publish GA4 event tags for the data-layer events in GTM; mark `generate_lead` as a key event.
 - [ ] Prevent duplicate events across retries, reopened forms, and navigation.
 - [ ] Verify UTMs and any additional approved attribution parameters end to end.
 - [ ] Document test-event evidence and production configuration.

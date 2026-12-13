@@ -12,6 +12,9 @@ import {
   type AppointmentField,
   type AppointmentValues,
 } from "@/lib/appointment";
+import { trackLead } from "@/lib/meta-pixel";
+import { trackAppointmentLead } from "@/lib/analytics";
+import { getAppointmentSource } from "@/lib/attribution";
 
 export default function AppointmentForm({ placement }: { placement: "embedded" | "dialog" }) {
   const formRef = useRef<HTMLFormElement>(null);
@@ -61,7 +64,7 @@ export default function AppointmentForm({ placement }: { placement: "embedded" |
     }
     const params = new URLSearchParams(window.location.search);
     const attribution = {
-      utm_source: params.get("utm_source") ?? "",
+      utm_source: getAppointmentSource(window.location.href),
       utm_campaign: params.get("utm_campaign") ?? "",
       utm_content: params.get("utm_content") ?? "",
       page_url: window.location.href,
@@ -81,6 +84,8 @@ export default function AppointmentForm({ placement }: { placement: "embedded" |
         body: JSON.stringify({ ...normalized, ...attribution, submission_id: submissionIdRef.current }),
       });
       if (!response.ok) throw new Error("Submission failed");
+      trackLead(submissionIdRef.current);
+      trackAppointmentLead(submissionIdRef.current, placement);
       setSubmitted(true);
       setStatus("Thank you. The clinic will call you soon.");
     } catch {

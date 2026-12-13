@@ -1,4 +1,5 @@
 import { formatSubmissionTime, normalizePhone, validateAppointment, type AppointmentValues } from "../../lib/appointment";
+import { getAppointmentSource } from "../../lib/attribution";
 
 type Env = { WEBHOOK?: string };
 type Context = { request: Request; env: Env };
@@ -66,7 +67,7 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         ...values,
-        utm_source: data.utm_source,
+        utm_source: getAppointmentSource(data.page_url),
         utm_campaign: data.utm_campaign,
         utm_content: data.utm_content,
         page_url: data.page_url,

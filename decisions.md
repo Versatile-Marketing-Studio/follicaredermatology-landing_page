@@ -774,3 +774,115 @@ Record durable choices here so future sessions do not repeat settled discussions
 - Context: the user requested the submitted timestamp as day/month/year followed by a space and 12-hour Kolkata time.
 - Decision: use a shared formatter to produce `dd/mm/yyyy hh:mm:ss AM/PM IST` in Asia/Kolkata. The Pages Function generates the authoritative value for the webhook, and the form hidden field uses the same format.
 - Consequence: server timezone and visitor timezone do not alter the submitted time; seconds and AM/PM disambiguate each value.
+
+### DEC-095 - Use the supplied conference photograph in the hero
+
+- Date: 2026-12-13
+- Status: **Accepted** for the frontend preview
+- Context: the user supplied a photograph of Dr. Sushil Singh speaking at a dermatology conference and requested it in the hero as WebP without reducing quality.
+- Decision: convert the 1440x1080 JPEG to lossless WebP as dr-sushil-singh-conference.webp, replace the two-layer hero artwork with this photograph, and remove the original JPEG.
+- Consequence: the hero uses the supplied image at its native aspect ratio; image publication approval remains part of the project launch review.
+
+### DEC-096 - Show supplied photos in a gallery and change the hero
+
+- Date: 2026-12-13
+- Status: **Accepted** for the frontend preview
+- Context: the user supplied ten Google-hosted photos, requested a mobile-responsive gallery after About Us, and selected the last image for the hero.
+- Decision: store the ten supplied WebP files locally, show them in a swipeable scroll-snap gallery with previous/next controls, and use photo 10 in the hero. Avoid captions that claim awards, outcomes, or credentials.
+- Consequence: visitors can browse the supplied clinic and doctor photos without relying on remote image delivery. This supersedes the DEC-095 hero image choice; publication approval remains a launch gate.
+
+### DEC-097 - Preserve the newly supplied hero image resolution
+
+- Date: 2026-12-13
+- Status: **Accepted** for the frontend preview
+- Context: the user supplied the reception image again and asked to use it in the hero without losing quality.
+- Decision: request the source image at its full available 1575x856 resolution and store the original JPEG bytes locally. Use its native aspect ratio in the hero without recompression or enlargement.
+- Consequence: the hero uses the highest resolution supplied by this image URL; the ten-photo gallery remains available. This refines DEC-096.
+
+### DEC-098 - Dark full-image gallery with automatic advance
+
+- Date: 2026-12-13
+- Status: **Accepted** for the frontend preview
+- Context: the user requested a gallery without a white backdrop, full uncropped images, and automatic changes.
+- Decision: use the dark brand background, contain each image within its slide, and advance the gallery every 3.5 seconds while visible. Pause automatic movement on hover, keyboard focus, background tabs, and reduced-motion preference; keep swipe and arrows.
+- Consequence: all ten images remain fully visible and the gallery moves without user input where motion is allowed.
+
+### DEC-099 - Remove gallery photo 01
+
+- Date: 2026-12-13
+- Status: **Accepted** for the frontend preview
+- Context: the user identified follicare-01.webp as unnecessary.
+- Decision: remove photo 01 from the gallery and local assets; retain photos 02 through 10 in their existing order.
+- Consequence: the gallery displays nine images and no longer serves the removed file.
+
+### DEC-100 - Use a single-stage gallery for mixed image ratios
+
+- Date: 2026-12-13
+- Status: **Accepted** for the frontend preview
+- Context: the user found the mixed portrait and landscape carousel awkward and requested a distinct layout that fits a screen on mobile and desktop, taking the supplied reference site as inspiration.
+- Decision: use one contained main image with a compact thumbnail strip, previous/next controls, and automatic advance. Cap the main image height by viewport, reduce mobile section padding, and retain full image visibility and reduced-motion behavior.
+- Consequence: portrait and landscape images share a stable viewing area without cropping or stretching; gallery selection remains available on phones and laptops.
+
+### DEC-101 - Replace gallery viewer with a responsive photo collage
+
+- Date: 2026-12-13
+- Status: **Accepted** for the frontend preview
+- Context: the user rejected the fixed single-image viewer and supplied a screenshot of the Sumeet Urban Nest gallery with one large tile and four smaller tiles.
+- Decision: display five images at a time in a responsive collage, with the lead tile spanning two columns and rows on desktop and a full-width lead tile above paired tiles on mobile. Keep arrows and automatic image changes.
+- Consequence: the gallery maintains a stable section footprint and a more editorial arrangement; images fill their tiles and may be cropped at the edges. This supersedes DEC-100.
+
+### DEC-102 - Remove the portrait that crops poorly in the collage
+
+- Date: 2026-12-13
+- Status: **Accepted** for the frontend preview
+- Context: the user reported that follicare-03.webp looked over-zoomed in the landscape collage.
+- Decision: remove photo 03 from the gallery and local assets. Use landscape photos as the rotating lead images, with the full-resolution reception image leading the first view.
+- Consequence: the reported portrait no longer appears and the large collage tile always starts with a landscape image.
+
+### DEC-103 - Open collage images in a photo viewer
+
+- Date: 2026-12-13
+- Status: **Accepted** for the frontend preview
+- Context: the user requested clickable gallery images with a popup on mobile and laptop, then requested a gallery background other than brown.
+- Decision: make every collage tile a button opening its full image in a native modal dialog, with close and previous/next controls, keyboard arrows, Escape, and a cool pale blue gallery background.
+- Consequence: visitors can inspect uncropped photos at either viewport size while the collage retains its existing rotation and layout.
+
+### DEC-104 - Track PageView and confirmed appointment leads with supplied Meta Pixel
+
+- Date: 2026-12-13
+- Status: **Accepted** for implementation; production verification pending
+- Context: the user supplied Meta Pixel ID 1863689104662624 and requested Lead tracking for every appointment form submission.
+- Decision: initialize the Pixel once in the root layout and send one PageView per page load. The shared form sends a Lead only after /api/appointments returns a successful response. Use the submission ID as the event ID to avoid duplicate browser events; send no form fields as Pixel parameters. Include the supplied no-JavaScript PageView image.
+- Consequence: every form entry point shares the same Lead rule. Browser-mocked responses verify success and failure behavior; live Meta Events Manager verification, consent/cookie decisions, approved notices, and downstream Google Sheet confirmation remain launch gates.
+
+### DEC-105 - Add GTM and safe landing-page interaction events
+
+- Date: 2026-12-13
+- Status: **Accepted** for implementation; GA4 custom-event setup pending
+- Context: the user supplied GTM-TBFLTKJF and GA4 web stream G-XPENK5LZ0R and requested section, booking, gallery, and lead measurement for Meta-ad traffic.
+- Decision: install the GTM container once with its standard data layer. Push `section_view`, `booking_open`, `gallery_open`, `gallery_navigate`, `faq_open`, and `appointment_lead` with only coarse placement and numeric position parameters. A section counts once when at least 25% enters the viewport. Push the lead event only after the shared endpoint returns success. Retain the existing direct Meta Pixel and do not add another Meta tag in GTM.
+- Consequence: local browser checks confirm the published GTM container sends `page_view` to G-XPENK5LZ0R. It does not yet forward the custom section/gallery events; matching GA4 Event tags must be configured and published in GTM. No personal or medical form values are placed in these custom event payloads. Live domain, privacy, and consent verification remain launch gates.
+
+### DEC-106 - Suppress document-root hydration warning from Tag Assistant
+
+- Date: 2026-12-13
+- Status: **Accepted**
+- Context: Google Tag Assistant adds data-tag-assistant attributes to the html element before React hydrates, producing an attribute-only mismatch warning.
+- Decision: set suppressHydrationWarning on the root html element only. Keep all nested content and analytics behavior unchanged.
+- Consequence: Tag Assistant's injected root attributes no longer cause the reported warning; unrelated hydration mismatches deeper in the page remain visible.
+
+### DEC-107 - Use the newly supplied Facebook page in the footer
+
+- Date: 2026-12-13
+- Status: **Accepted**
+- Context: the user supplied https://www.facebook.com/people/Follicare-Dermatology/61597110760828/ as the new Facebook page.
+- Decision: replace the footer Facebook icon destination with the supplied URL, preserving its accessible label and external-link behavior.
+- Consequence: footer visitors reach the newly supplied page. Facebook blocked automated page inspection, so its page content was not independently verified.
+
+### DEC-108 - Save canonical appointment source labels
+
+- Date: 2026-12-13
+- Status: **Accepted**
+- Context: the user requested exact `utm_source` values for untagged/search, organic Instagram, Instagram ads, and Facebook ads.
+- Decision: save only `website`, `instagram`, `instagram ads`, or `facebook ads`. Both the shared form and Pages Function derive the label from the landing URL. `utm_source=instagram` without a paid medium maps to organic Instagram; `utm_source=instagram ads` or Instagram plus `utm_medium=paid_social` maps to Instagram ads; the equivalent Facebook values map to Facebook ads. Untagged, Google/search, and unsupported sources map to website. The server recomputes the label from `page_url` before forwarding to the webhook.
+- Consequence: the downstream source field has exact, consistent labels even if a client submits a different source value. Instagram bio and Meta ad links need explicit URL tags; `fbclid` alone is not used to infer the source.

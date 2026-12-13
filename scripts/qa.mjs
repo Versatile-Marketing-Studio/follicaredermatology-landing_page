@@ -120,20 +120,20 @@ try {
 
   await page.setViewport({ width: 320, height: 568, deviceScaleFactor: 1 });
   await page.click(".header-cta");
-  await page.waitForSelector("dialog[open]");
+  await page.waitForSelector(".appointment-dialog[open]");
   const narrowSheet = await page.evaluate(() => {
-    const dialog = document.querySelector("dialog").getBoundingClientRect();
+    const dialog = document.querySelector(".appointment-dialog").getBoundingClientRect();
     const close = document.querySelector(".dialog-close").getBoundingClientRect();
-    return { dialogLeft: dialog.left, dialogRight: dialog.right, dialogBottom: dialog.bottom, dialogHeight: dialog.height, closeRight: close.right, closeTop: close.top, viewportWidth: innerWidth, viewportHeight: innerHeight, computedLeft: getComputedStyle(document.querySelector("dialog")).left, computedWidth: getComputedStyle(document.querySelector("dialog")).width };
+    return { dialogLeft: dialog.left, dialogRight: dialog.right, dialogBottom: dialog.bottom, dialogHeight: dialog.height, closeRight: close.right, closeTop: close.top, viewportWidth: innerWidth, viewportHeight: innerHeight, computedLeft: getComputedStyle(document.querySelector(".appointment-dialog")).left, computedWidth: getComputedStyle(document.querySelector(".appointment-dialog")).width };
   });
   assert.ok(narrowSheet.dialogBottom >= narrowSheet.viewportHeight - 1 && narrowSheet.dialogHeight < narrowSheet.viewportHeight, "320px phone must show a scrollable bottom sheet");
   assert.ok(narrowSheet.closeRight <= narrowSheet.viewportWidth && narrowSheet.closeTop >= 0, `320px sheet close control must remain visible: ${JSON.stringify(narrowSheet)}`);
   await page.click(".dialog-close");
   await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
   await page.click(".mobile-actions button");
-  await page.waitForSelector("dialog[open]");
+  await page.waitForSelector(".appointment-dialog[open]");
   const sheet = await page.evaluate(() => {
-    const rect = document.querySelector("dialog").getBoundingClientRect();
+    const rect = document.querySelector(".appointment-dialog").getBoundingClientRect();
     return { bottom: rect.bottom, height: rect.height, viewport: window.innerHeight };
   });
   assert.ok(sheet.bottom >= sheet.viewport - 1 && sheet.height < sheet.viewport, "mobile dialog should be a scrollable bottom sheet");
@@ -175,12 +175,12 @@ try {
   }));
   assert.match(formState.status, /Thank you\. The clinic will call you soon\./);
   assert.equal(formState.phone, "9876543210");
-  assert.equal(formState.source, "qa");
+  assert.equal(formState.source, "website");
   assert.match(formState.time, /^\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}:\d{2} (AM|PM) IST$/, "valid enquiry should record Kolkata time");
   assert.equal(submittedPayload.submission_time, formState.time);
   assert.equal(submittedPayload.preferredTime, "11:00 am - 2:00 pm");
   assert.equal(submittedPayload.phone, "9876543210");
-  assert.equal(submittedPayload.utm_source, "qa");
+  assert.equal(submittedPayload.utm_source, "website");
 
   const scrollPage = await browser.newPage();
   await scrollPage.setViewport({ width: 1440, height: 900 });
@@ -191,7 +191,7 @@ try {
   await new Promise((resolve) => setTimeout(resolve, 4200));
   assert.equal(await scrollPage.$("dialog[open]"), null, "dismissed automatic dialog must not reopen");
   await scrollPage.click(".edge-cta");
-  await scrollPage.waitForSelector("dialog[open]");
+  await scrollPage.waitForSelector(".appointment-dialog[open]");
   await scrollPage.close();
 
   const timerPage = await browser.newPage();
@@ -203,6 +203,8 @@ try {
   await motionPage.setViewport({ width: 1440, height: 900 });
   await motionPage.evaluateOnNewDocument((key) => window.sessionStorage.setItem(key, "true"), popupKey);
   await motionPage.goto(baseUrl, { waitUntil: "networkidle2" });
+  await motionPage.click(".header-cta");
+  await motionPage.click(".dialog-close");
   assert.equal(await motionPage.$eval(".booking-map iframe", (map) => map.loading), "lazy", "offscreen map should remain lazy");
   await motionPage.waitForFunction(() => [".clinic-photo", ".booking-map", ".booking-card"].every((selector) => getComputedStyle(document.querySelector(selector)).opacity === "0"));
   const mediaEntrance = await motionPage.evaluate(() => [".clinic-photo", ".booking-map", ".booking-card"].map((selector) => {
@@ -216,34 +218,31 @@ try {
   assert.equal(await motionPage.$$eval(".hero-word", (words) => words.length), 8, "hero headline should build word by word");
   assert.equal(await motionPage.$eval(".hero-word", (word) => getComputedStyle(word).animationName), "hero-word-reveal", "normal motion should reveal each word");
   const heroLayers = await motionPage.evaluate(() => ({
-    panel: getComputedStyle(document.querySelector(".hero-panel")).animationName,
-    people: getComputedStyle(document.querySelector(".hero-people")).animationName,
-    clip: getComputedStyle(document.querySelector(".hero-people-window")).clipPath,
+    photo: getComputedStyle(document.querySelector(".hero-photo")).animationName,
+    source: document.querySelector(".hero-photo").getAttribute("src"),
   }));
-  assert.equal(heroLayers.panel, "none", "hero background must remain static");
-  assert.equal(heroLayers.people, "hero-people-settle", "doctor and patient should slide into place");
-  assert.equal(heroLayers.clip, "inset(0px 4.55% 1.45% 0px round 0px 0px 6.1% / 0px 0px 7%)", "foreground should follow the panel's right, bottom, and rounded corner");
-  await motionPage.$eval(".hero-people", (people) => Promise.all(people.getAnimations().map((animation) => animation.finished)));
+  assert.equal(heroLayers.photo, "hero-photo-settle", "hero photograph should settle into place");
+  assert.equal(heroLayers.source, "/images/gallery/follicare-10.webp", "hero should use the available reception photograph");
+  await motionPage.$eval(".hero-photo", (photo) => Promise.all(photo.getAnimations().map((animation) => animation.finished)));
   for (const [width, height] of [[1440, 900], [1440, 700], [1280, 800], [390, 844]]) {
     await motionPage.setViewport({ width, height });
-    const rects = await motionPage.evaluate(() => [".hero-photo-frame", ".hero-panel", ".hero-people"].map((selector) => {
+    const rects = await motionPage.evaluate(() => [".hero-photo-frame", ".hero-photo"].map((selector) => {
       const box = document.querySelector(selector).getBoundingClientRect();
       return [box.x, box.y, box.width, box.height].map((value) => Math.round(value));
     }));
-    assert.deepEqual(rects[1], rects[0], `hero panel should fill the frame at ${width}x${height}`);
-    assert.deepEqual(rects[2], rects[0], `hero people should align exactly with the panel at ${width}x${height}`);
-    assert.ok(Math.abs(rects[0][2] / rects[0][3] - 1341 / 1173) < 0.01, `hero frame should keep the artwork ratio at ${width}x${height}`);
+    assert.deepEqual(rects[1], rects[0], `hero photograph should fill the frame at ${width}x${height}`);
+    assert.ok(Math.abs(rects[0][2] / rects[0][3] - 1575 / 856) < 0.01, `hero frame should keep the photograph ratio at ${width}x${height}`);
   }
   await motionPage.setViewport({ width: 1440, height: 900 });
-  const heroPeopleStart = await motionPage.$eval(".hero-people", (people) => {
-    const animation = people.getAnimations()[0];
+  const heroPeopleStart = await motionPage.$eval(".hero-photo", (photo) => {
+    const animation = photo.getAnimations()[0];
     animation.pause();
     const sample = (time) => {
       animation.currentTime = time;
-      const matrix = new DOMMatrixReadOnly(getComputedStyle(people).transform);
+      const matrix = new DOMMatrixReadOnly(getComputedStyle(photo).transform);
       return [Math.round(matrix.m41), Math.round(matrix.m42)];
     };
-    const result = { start: sample(100), end: sample(1300), height: Math.round(people.offsetHeight * 0.1) };
+    const result = { start: sample(100), end: sample(1300), height: Math.round(photo.offsetHeight * 0.1) };
     animation.finish();
     return result;
   });
@@ -409,7 +408,7 @@ try {
   const reducedMotion = await reducedMotionPage.evaluate(() => ({
     pillAnimation: getComputedStyle(document.querySelector(".hero-eyebrow")).animationName,
     heroAnimation: getComputedStyle(document.querySelector(".hero-word")).animationName,
-    peopleAnimation: getComputedStyle(document.querySelector(".hero-people")).animationName,
+    peopleAnimation: getComputedStyle(document.querySelector(".hero-photo")).animationName,
     faqPending: document.querySelector(".faq-list").classList.contains("reveal-pending"),
     faqOpacity: getComputedStyle(document.querySelector(".faq-list")).opacity,
   }));

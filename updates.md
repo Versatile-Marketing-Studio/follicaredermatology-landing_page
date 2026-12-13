@@ -1216,3 +1216,175 @@ This is the chronological handoff and work log. Append new entries at the top of
 - Files changed: .gitignore, .env.example, app/globals.css, components/AppointmentForm.tsx, components/LandingPage.tsx, functions/api/appointments.ts, lib/appointment.ts, scripts/qa.mjs, privacy-and-cookies-draft.md, plan.md, decisions.md, updates.md.
 - Checks: origin/main has no new commits; typecheck, focused ESLint, production build, git diff --check, and webhook-secret scan passed. Prior mobile and desktop form checks passed. Full browser QA still fails at the previously recorded carousel-chevron assertion.
 - Decisions: DEC-089 through DEC-094. Next: push the prepared commit, verify Cloudflare deployment and the encrypted WEBHOOK setting, then finish the remaining launch checks.
+
+### 2026-12-13 11:33 IST - STARTED - Codex - Replace hero photograph
+
+- Task: rename the user-supplied conference photograph, convert it to WebP without further quality loss, and use it in the hero.
+- Intended files: public/images, components/LandingPage.tsx, app/globals.css, plan.md, decisions.md, updates.md.
+- Assumption: the supplied photograph is approved for this frontend preview; publication approval remains subject to the project image review.
+
+### 2026-12-13 11:36 IST - COMPLETED - Codex - Replace hero photograph
+
+- Changed: converted the supplied 1440x1080 JPEG to lossless WebP, removed the original JPEG, replaced the two-layer hero image with the supplied photograph, and updated the hero QA assertions.
+- Files changed: public/images/dr-sushil-singh-conference.webp, components/LandingPage.tsx, app/globals.css, scripts/qa.mjs, plan.md, decisions.md, updates.md.
+- Checks: typecheck, focused ESLint, production build, and git diff --check passed. Headless Chrome confirmed the image loads at 390x844 and 1440x900, keeps its 4:3 ratio, and causes no horizontal overflow. Trail CLI is unavailable in this checkout.
+- Decision: DEC-095. Next: review the preview photograph for publication approval; other launch gates remain open.
+
+### 2026-12-13 11:40 IST - STARTED - Codex - Add photo gallery and change hero
+
+- Task: use the last supplied image as the hero and add a responsive photo carousel after About Us using all ten supplied images.
+- Intended files: public/images, components/LandingPage.tsx, app/globals.css, scripts/qa.mjs, plan.md, decisions.md, updates.md.
+- Assumption: the supplied images are approved for the frontend preview; no award, outcome, or patient claim will be inferred from them.
+
+### 2026-12-13 11:50 IST - COMPLETED - Codex - Add gallery and full-resolution hero image
+
+- Changed: completed the swipeable ten-photo gallery after About Us with responsive cards and previous/next controls. Replaced the hero source with the newly supplied reception photograph fetched at its full available 1575x856 resolution, retaining the original JPEG bytes.
+- Files changed: public/images/gallery/, public/images/dr-sushil-singh-reception.jpg, components/LandingPage.tsx, app/globals.css, scripts/qa.mjs, plan.md, decisions.md, updates.md.
+- Checks: typecheck, focused ESLint, production build, and git diff --check passed. Browser QA passed its viewport checks, then stopped at the previously recorded right carousel-chevron clickability assertion. Trail CLI remains unavailable in this checkout.
+- Decisions: DEC-096 and DEC-097. Next: resolve the carousel QA failure, review the supplied photographs for publication approval, and continue the remaining lead-capture and launch gates.
+
+### 2026-12-13 12:00 IST - COMPLETED - Codex - Refine gallery display and motion
+
+- Changed: replaced the pale gallery backdrop with the dark brand color, kept every photo fully visible without cropping, and added automatic slide advance with interaction and reduced-motion pauses.
+- Files changed: components/LandingPage.tsx, app/globals.css, decisions.md, updates.md.
+- Checks: production build, focused ESLint, and git diff --check passed. Trail CLI remains unavailable. The existing full QA carousel-chevron failure remains open.
+- Decision: DEC-098. Next: visually review on devices and resolve the existing carousel QA failure; publication approval and launch gates remain pending.
+
+### 2026-12-13 12:10 IST - COMPLETED - Codex - Remove first gallery photo
+
+- Changed: removed follicare-01.webp from the gallery data and local assets; preserved photos 02 through 10 in order.
+- Files changed: components/LandingPage.tsx, public/images/gallery/follicare-01.webp, plan.md, decisions.md, updates.md.
+- Checks: production build and git diff --check passed. Trail CLI remains unavailable.
+- Decision: DEC-099. Next: review the nine-photo gallery on devices; other launch gates remain pending.
+
+### 2026-12-13 12:20 IST - COMPLETED - Codex - Redesign mixed-ratio gallery
+
+- Changed: replaced the row of equal-height image cards with a single contained photo and selectable thumbnail strip. Kept automatic advance and arrows, with motion pausing for hover, focus, hidden tabs, and reduced-motion preference. Set viewport-based heights for desktop and mobile.
+- Files changed: components/LandingPage.tsx, app/globals.css, decisions.md, updates.md.
+- Checks: production build, focused ESLint, and git diff --check passed. Direct browser visual inspection was unavailable in this session; the reference site HTML showed a lazy-loaded gallery section but did not expose its rendered layout. Trail CLI remains unavailable.
+- Decision: DEC-100. Next: visually review on devices and resolve the existing unrelated carousel QA failure; publication and launch gates remain pending.
+
+### 2026-12-13 12:30 IST - COMPLETED - Codex - Match gallery collage reference
+
+- Changed: replaced the single-image stage and thumbnail strip with a five-image collage modeled on the supplied reference screenshot. The collage uses a large lead tile, four smaller tiles, arrows, and automatic image cycling; mobile rearranges into a lead image above paired images.
+- Files changed: components/LandingPage.tsx, app/globals.css, decisions.md, updates.md.
+- Checks: production build, focused ESLint, and git diff --check passed. Visual browser inspection was unavailable through the configured browser tool; Trail CLI remains unavailable.
+- Decision: DEC-101. Next: review collage cropping and layout on real phones and laptops; remaining launch gates remain open.
+
+### 2026-12-13 12:40 IST - COMPLETED - Codex - Replace poorly cropped gallery image
+
+- Changed: removed follicare-03.webp and ordered the collage so its rotating lead tile uses landscape photos only, starting with the full-resolution reception image.
+- Files changed: components/LandingPage.tsx, public/images/gallery/follicare-03.webp, plan.md, decisions.md, updates.md.
+- Checks: production build, focused ESLint, and git diff --check passed; the removed photo is absent from public/images and out/images. Trail CLI remains unavailable.
+- Decision: DEC-102. Next: review collage crops on devices; remaining launch gates remain pending.
+
+### 2026-12-13 12:45 IST - STARTED - Codex - Open gallery photos in a popup
+
+- Task: make each collage image open a full-size viewer on mobile and laptop.
+- Intended files: components/LandingPage.tsx, app/globals.css, plan.md, decisions.md, updates.md.
+- Assumption: the viewer supports close, previous/next, keyboard arrows, and Escape while preserving gallery order.
+
+### 2026-12-13 12:50 IST - COMPLETED - Codex - Gallery popup and new background
+
+- Changed: each collage image opens a full-image modal with close and previous/next controls; changed the gallery section from brown to pale blue with dark text and controls.
+- Files changed: components/LandingPage.tsx, app/globals.css, decisions.md, updates.md.
+- Checks: typecheck, focused ESLint, production build, and git diff --check passed. Mobile and desktop browser interaction checks remain pending. Trail CLI remains unavailable.
+- Decision: DEC-103. Next: verify the popup visually on real phones and laptops; publication and launch gates remain open.
+
+### 2026-12-13 12:55 IST - COMPLETED - Codex - Verify gallery popup assets
+
+- Changed: corrected the gallery lead and hero references to the available reception photo at public/images/gallery/follicare-10.webp because the previously referenced high-resolution JPEG is absent from this checkout.
+- Files changed: components/LandingPage.tsx, updates.md.
+- Checks: rebuilt successfully; headless Chrome at 390px and 1440px confirmed the popup opens, its image loads, ArrowRight advances, and Escape closes it. Typecheck, focused ESLint, and git diff --check passed before the asset correction; the final build includes TypeScript checking. Trail CLI remains unavailable.
+- Decision: DEC-103. Next: restore the high-resolution reception source if it is supplied again; review on real devices. Publication and launch gates remain open.
+
+### 2026-12-13 13:00 IST - STARTED - Codex - Add Meta Pixel tracking
+
+- Task: install supplied Pixel ID 1863689104662624 and fire Lead after a confirmed shared-form submission.
+- Intended files: app/layout.tsx, components/AppointmentForm.tsx, lib/meta-pixel.ts, plan.md, decisions.md, updates.md, focused verification.
+- Assumption: the user's explicit instruction authorizes this Pixel ID; no patient name, phone, or concern will be sent as event parameters.
+
+### 2026-12-13 13:10 IST - COMPLETED - Codex - Add shared Meta Pixel events
+
+- Changed: installed the supplied Pixel ID and PageView globally, then added one Lead call to the shared form's successful response path with submission-ID deduplication.
+- Files changed: app/layout.tsx, components/AppointmentForm.tsx, lib/meta-pixel.ts, plan.md, decisions.md, updates.md.
+- Checks: typecheck, focused ESLint, production build, and git diff --check passed. Headless Chrome at 390px and 1440px confirmed one PageView; failed mocked submission produced zero Leads; successful mocked submission produced one Lead. No real webhook submission was sent. Trail CLI remains unavailable.
+- Decision: DEC-104. Next: verify live events in Meta Events Manager, settle tracking consent and disclosures, and confirm downstream Sheet capture before launch.
+
+### 2026-12-13 13:20 IST - STARTED - Codex - Add GTM and landing-page events
+
+- Task: install GTM-TBFLTKJF once and emit safe events for section views, booking intent, gallery interaction, and confirmed leads.
+- Intended files: app/layout.tsx, components/LandingPage.tsx, components/AppointmentForm.tsx, lib/analytics.ts, analytics-setup.md, plan.md, decisions.md, updates.md.
+- Assumption: the GTM container is supplied, but GA4 measurement ID and container access are not; no medical details or personal data go into analytics events.
+
+### 2026-12-13 13:35 IST - COMPLETED - Codex - Install GTM and interaction data layer
+
+- Changed: installed GTM-TBFLTKJF once, added safe events for section views, booking CTA openings, gallery views/navigation, FAQ openings, and successful enquiries; documented the required GA4 Event tags and key event in analytics-setup.md.
+- Files changed: app/layout.tsx, components/LandingPage.tsx, components/AppointmentForm.tsx, lib/analytics.ts, analytics-setup.md, plan.md, decisions.md, updates.md.
+- Checks: typecheck, focused ESLint, production build, and git diff --check passed. Headless Chrome at 390px and 1440px verified GTM bootstrap once, section and booking events, zero leads on failed mocked submission, one lead on successful mocked submission, no form details in event payloads, and gallery section/image events. A live request from the published container to GA4 carried `page_view` with measurement ID G-XPENK5LZ0R; custom section/gallery events were not forwarded by that container. No real enquiry was sent. Trail CLI remains unavailable.
+- Decision: DEC-105. Next: configure/publish GA4 Event tags in GTM, mark `generate_lead` as a key event, verify on the deployed domain and in GA4 Realtime/DebugView, and resolve privacy and consent launch gates.
+
+### 2026-12-13 13:45 IST - STARTED - Codex - Resolve Tag Assistant hydration warning
+
+- Task: handle browser-injected data-tag-assistant attributes on the document root without changing analytics events.
+- Intended files: app/layout.tsx, decisions.md, updates.md.
+- Assumption: the supplied diff shows only Tag Assistant attributes added to html before hydration; a root-only suppression is appropriate.
+
+### 2026-12-13 13:50 IST - COMPLETED - Codex - Resolve Tag Assistant hydration warning
+
+- Changed: added root-only hydration warning suppression for Tag Assistant's injected html attributes.
+- Files changed: app/layout.tsx, decisions.md, updates.md.
+- Checks: typecheck, focused ESLint, production build, and git diff --check passed. Headless Chrome injected both reported Tag Assistant attributes before hydration and reported no hydration errors. Trail CLI remains unavailable.
+- Decision: DEC-106. Next: recheck in the user's Tag Assistant browser session; the existing analytics and launch verification gates remain open.
+
+### 2026-12-13 14:00 IST - STARTED - Codex - Update footer Facebook page
+
+- Task: point the footer Facebook icon to the new user-supplied page.
+- Intended files: components/LandingPage.tsx, decisions.md, updates.md.
+- Assumption: the supplied URL is the approved replacement; Facebook blocks automated page inspection.
+
+### 2026-12-13 14:05 IST - COMPLETED - Codex - Update footer Facebook page
+
+- Changed: replaced the footer Facebook icon URL with the user's new page URL.
+- Files changed: components/LandingPage.tsx, decisions.md, updates.md.
+- Checks: focused ESLint, exact URL search, and git diff --check passed. Facebook blocked automated page inspection; Trail CLI remains unavailable.
+- Decision: DEC-107. Next: visually confirm the destination in a signed-in browser if desired; the existing launch gates remain open.
+
+### 2026-12-13 14:15 IST - STARTED - Codex - Canonical lead source labels
+
+- Task: save each appointment enquiry source as exactly website, instagram, instagram ads, or facebook ads.
+- Intended files: lib/attribution.ts, components/AppointmentForm.tsx, functions/api/appointments.ts, scripts/qa.mjs, analytics-setup.md, plan.md, decisions.md, updates.md.
+- Assumption: untagged and search visits are website; Instagram bio links and paid ads must carry explicit source tags because an untagged in-app visit cannot be reliably identified.
+
+### 2026-12-13 14:30 IST - COMPLETED - Codex - Canonical lead source labels
+
+- Changed: derived the form and webhook `utm_source` from the landing URL as exactly website, instagram, instagram ads, or facebook ads; documented link tagging examples.
+- Files changed: lib/attribution.ts, components/AppointmentForm.tsx, functions/api/appointments.ts, scripts/qa.mjs, scripts/verify-attribution.mjs, analytics-setup.md, plan.md, decisions.md, updates.md.
+- Checks: 10 source classification cases, browser form submissions for all four labels, and mocked Pages Function forwarding for all four labels passed. Typecheck, focused ESLint, production build, and git diff --check passed. No real webhook request was sent. Trail CLI remains unavailable.
+- Decision: DEC-108. Next: set the Instagram bio and ad destination URLs with explicit source tags, then verify downstream Sheet rows; session attribution persistence and other launch gates remain open.
+
+### 2026-12-13 14:40 IST - STARTED - Codex - Send one live webhook test
+
+- Task: submit one clearly marked test enquiry through the Cloudflare Pages Function using the configured WEBHOOK.
+- Intended files: updates.md and an ignored temporary test runner.
+- Assumption: the user's explicit request authorizes one live test submission; a 2xx webhook response does not independently confirm a Google Sheet row.
+
+### 2026-12-13 14:45 IST - COMPLETED - Codex - Send one live webhook test
+
+- Changed: sent one test enquiry through the current Pages Function to the configured WEBHOOK. The test used full name Webhook Test, source website, campaign webhook_test, and a message saying TEST ENQUIRY ONLY / do not call.
+- Files changed: updates.md; the test runner is under ignored .tools/.
+- Checks: Pages Function returned HTTP 200 with Enquiry received. Submission ID: 10fa5a5d-250f-45dd-b602-fe1cfd20295e. This confirms webhook acceptance, not that a Google Sheet row was saved. Exactly one live request was sent; no retry.
+- Decision: DEC-093 and DEC-108. Next: check the downstream sheet or webhook logs for that submission ID, then continue the remaining lead-capture and launch checks.
+
+### 2026-12-13 15:00 IST - STARTED - Codex - Push and verify live landing page
+
+- Task: review and push the current changes to origin/main, then verify the deployed webhook, GTM, and Meta Pixel behavior.
+- Intended files: existing accumulated changes and updates.md; verification may reveal focused fixes.
+- Assumption: the user's explicit push request authorizes committing current reviewed project work and one clearly marked live test enquiry if needed.
+
+### 2026-12-13 15:15 IST - PAUSED - Codex - Push prepared after local verification
+
+- Changed: aligned browser QA selectors with the separate gallery and appointment dialogs, updated its expected hero asset, and excluded the tracked Trail hook from app linting.
+- Files changed in this step: scripts/qa.mjs, eslint.config.mjs, updates.md, plus the previously recorded page, gallery, form, analytics, attribution, and documentation changes.
+- Checks: typecheck, full ESLint, production build, attribution cases, mocked Pages Function source forwarding, and focused mobile popup/desktop embedded Meta and GTM Lead tests passed. Full browser QA still fails its pre-existing service-marquee movement assertion after the dialog and image assertions were corrected. No real webhook request was sent during this step.
+- Decisions: DEC-093 through DEC-108 as applicable. Next: commit and push origin/main, verify deployment and live webhook/analytics; inspect the independent marquee QA timing failure separately.
