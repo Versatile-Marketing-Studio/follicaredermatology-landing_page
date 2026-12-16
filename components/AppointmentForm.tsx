@@ -128,7 +128,7 @@ export default function AppointmentForm({ placement }: { placement: "embedded" |
         <div className="form-row">
           <label htmlFor={`${prefix}-concern`}>Concern <span className="required">Required</span></label>
           <select {...fieldProps("concern")} value={values.concern} onChange={(event) => update("concern", event.target.value)} required>
-            <option value="">Select your concern</option>
+            <option value="" disabled>Select your concern</option>
             {concerns.map((concern) => <option key={concern} value={concern}>{concern}</option>)}
           </select>
           {errorFor("concern")}

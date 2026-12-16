@@ -886,3 +886,86 @@ Record durable choices here so future sessions do not repeat settled discussions
 - Context: the user requested exact `utm_source` values for untagged/search, organic Instagram, Instagram ads, and Facebook ads.
 - Decision: save only `website`, `instagram`, `instagram ads`, or `facebook ads`. Both the shared form and Pages Function derive the label from the landing URL. `utm_source=instagram` without a paid medium maps to organic Instagram; `utm_source=instagram ads` or Instagram plus `utm_medium=paid_social` maps to Instagram ads; the equivalent Facebook values map to Facebook ads. Untagged, Google/search, and unsupported sources map to website. The server recomputes the label from `page_url` before forwarding to the webhook.
 - Consequence: the downstream source field has exact, consistent labels even if a client submits a different source value. Instagram bio and Meta ad links need explicit URL tags; `fbclid` alone is not used to infer the source.
+
+### DEC-109 - Fade between gallery viewer selections
+
+- Date: 2026-12-16
+- Status: **Accepted** for the frontend preview
+- Context: the user found the photo viewer's instant arrow navigation visually abrupt.
+- Decision: fade each newly selected viewer photo in over 360ms; use the existing reduced-motion rule to make the change effectively instant when reduced motion is requested.
+- Consequence: arrow and keyboard navigation keep their current behavior while photo changes appear softer.
+
+### DEC-110 - Fade gallery preview changes
+
+- Date: 2026-12-16
+- Status: **Superseded** for the frontend preview
+- Context: the user clarified that the instant change also affects the five-photo gallery preview.
+- Decision: remount all five preview tiles on every gallery index change and apply the same 360ms fade as the photo viewer. The existing reduced-motion rule makes the fade effectively instant when requested.
+- Consequence: arrow clicks and automatic preview advances share the softer transition; tile click behavior and rotation timing stay the same.
+
+### DEC-111 - Add a short directional slide to preview transitions
+
+- Date: 2026-12-16
+- Status: **Superseded** for the frontend preview
+- Context: the user asked whether a slide-in would improve the gallery preview after the fade was added.
+- Decision: move newly rendered preview tiles 14px into place while they fade over 360ms. Next and automatic advances enter from the right; Previous enters from the left. Respect reduced-motion preference.
+- Consequence: the collage gains directional feedback without moving its container or changing navigation behavior.
+
+### DEC-112 - Remove opacity fade from gallery preview
+
+- Date: 2026-12-16
+- Status: **Superseded** for the frontend preview
+- Context: the user clarified that the fade-in makes the preview appear to flash and does not fit the site's aesthetic.
+- Decision: keep the 14px direction-aware slide for preview tile changes but animate no opacity. Preserve the popup photo viewer fade, which the user previously accepted.
+- Consequence: preview tiles stay fully visible throughout their short slide; reduced-motion preference still makes the movement effectively instant.
+- Supersedes: DEC-110 and DEC-111 for the gallery preview animation.
+
+### DEC-113 - Slow the gallery preview slide
+
+- Date: 2026-12-16
+- Status: **Superseded** for the frontend preview
+- Context: the user found the 360ms preview slide too quick after the fade was removed.
+- Decision: animate the same 14px preview slide over 650ms with ease-in-out timing. Keep tiles fully opaque and leave the popup viewer fade at 360ms.
+- Consequence: the preview motion is more noticeable without reintroducing the opacity flash; reduced-motion preference still makes the slide effectively instant.
+
+### DEC-114 - Slide complete gallery collages between previews
+
+- Date: 2026-12-16
+- Status: **Accepted** for the frontend preview
+- Context: the small per-tile slide still looked like an instant replacement to the user.
+- Decision: keep the outgoing five-photo collage visible while the incoming collage slides alongside it over 650ms. Next and automatic advances move left; Previous moves right. Keep both collages fully opaque, and use an instant change for reduced-motion users.
+- Consequence: the preview has continuous movement instead of a disappearing collage. While a slide runs, its tiles are temporarily inert; gallery arrows resume after it completes. The popup viewer retains its separate fade.
+- Supersedes: DEC-112 and DEC-113 for preview animation.
+
+### DEC-115 - Show full photos in gallery preview tiles
+
+- Date: 2026-12-16
+- Status: **Superseded** for the frontend preview
+- Context: the user reported portrait photos being cut off in the preview collage.
+- Decision: fit the complete image within every preview tile using object-fit: contain. Fill unused tile space with a subdued blurred copy of that same local photo. Shorten the desktop collage height to reduce empty space around landscape lead photos while retaining the mobile grid and the continuous slide.
+- Consequence: people and other photo content remain visible in the preview without changing the popup's full-image display or gallery navigation.
+
+### DEC-116 - Add Hydrafacial to the concern dropdown
+
+- Date: 2026-12-16
+- Status: **Accepted**
+- Context: the user requested Hydrafacial at the top of the concern list and reported that the placeholder could be selected again.
+- Decision: put Hydrafacial first in the shared concern definition and disable the empty Select your concern option in the shared form. The empty value remains the initial display and is invalid on submission.
+- Consequence: all four form entry points show the same order, and both client and server validation accept Hydrafacial while rejecting the empty placeholder. This updates the PDF's earlier option list by explicit user instruction.
+
+### DEC-117 - Frame original gallery photos edge to edge
+
+- Date: 2026-12-16
+- Status: **Accepted** for the frontend preview
+- Context: the user clarified that the contained preview images and blurred filler were not the intended fix; tiles should remain fully filled while faces stay visible.
+- Decision: restore object-fit: cover, remove the generated-looking tile backdrop and shortened desktop collage, and set focal positions for portrait photos using CSS. Keep source image files and the popup viewer unchanged.
+- Consequence: each preview tile is filled edge to edge with original photo content, and the portrait crops prioritize faces. Some lower-body or background content may still fall outside the tile because source and tile aspect ratios differ.
+- Supersedes: DEC-115.
+
+### DEC-118 - Show progressive gallery image placeholders
+
+- Date: 2026-12-16
+- Status: **Accepted** for the frontend preview
+- Context: the user requested a low-quality version to appear if gallery WebP images load slowly, then develop into the full-quality photo.
+- Decision: statically import the eight existing WebP files so Next.js embeds tiny blur placeholders, show those placeholders in both preview tiles and the popup, and animate the loaded image from blurred to sharp over 420ms. Remember loaded photo sources during the page session so the blur does not replay on cached gallery rotations. Keep the static export and original WebP assets.
+- Consequence: delayed gallery requests show recognizable image content rather than an empty tile, while full-resolution photos sharpen when ready. The full WebP remains the served asset; this does not add responsive file sizes.

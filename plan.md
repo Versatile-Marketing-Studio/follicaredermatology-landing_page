@@ -45,7 +45,7 @@ All placements must use the same component, fields, validation, endpoint, succes
 | --- | --- |
 | Full name | Required; letters and spaces only; minimum 2 characters. The final implementation must support the intended real-world name character set. |
 | Phone number | Required; exactly 10 digits; begins with 6, 7, 8, or 9; numbers only; strip spaces and `+91`; open the numeric keypad on mobile. |
-| Concern | Required dropdown; placeholder **Select your concern**; options: Hair fall / hair treatment, Hair transplant, PRP / GFC / Exosome, Skin concern, Other. |
+| Concern | Required dropdown; disabled placeholder **Select your concern**; options in order: Hydrafacial, Hair fall / hair treatment, Hair transplant, PRP / GFC / Exosome, Skin concern, Other (DEC-116). |
 | Preferred time | Required dropdown; placeholder **Select a time**; equal three-hour options: 11:00 am - 2:00 pm, 2:00 pm - 5:00 pm, 5:00 pm - 8:00 pm (DEC-092). These are preferences, not confirmed availability. |
 | Message | Optional; maximum 300 characters. |
 | Consent | Required checkbox; **I agree to be contacted by Follicare about my appointment.** |
@@ -194,6 +194,13 @@ Status: **In progress — Next.js preview implemented; checks and stakeholder re
 - [ ] Build one shared appointment form component and validation schema.
 - [ ] Build accessible dialog/bottom-sheet behavior, sticky header CTA, desktop edge tab, mobile action bar, and embedded form.
 - [x] Keep embedded and dialog form fields and the submit action visible without internal scrolling at 320×568, 390×844, 1024×600, and 1440×900 viewports.
+- [x] Keep adjacent appointment inputs aligned and at normal height when a validation error appears beside them.
+- [x] Match the gallery photo viewer arrows to the gallery controls while retaining visible 48px targets on the dark overlay.
+- [x] Fade in each selected gallery viewer photo after arrow navigation, with reduced-motion preference respected.
+- [x] Slide the outgoing and incoming gallery preview collages together over 650ms for arrows and automatic advances, without opacity changes and with reduced-motion support.
+- [x] Fill gallery preview tiles edge to edge and set per-photo focal positions so faces stay visible without added backdrops or padding.
+- [x] Display a tiny blurred version of each gallery photo while its full WebP loads, then sharpen the image in the preview and popup without replaying the effect for photos already loaded in the page session.
+- [x] Offer Hydrafacial first in every appointment form and prevent selecting the concern placeholder.
 - [x] Add the official Gallery link after Our Services in the existing header navigation.
 - [x] Link the four official legal pages from the footer and correct the Privacy Policy URL.
 - [x] Match footer section navigation to the header by adding Gallery, and enlarge footer link touch targets.

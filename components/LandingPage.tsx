@@ -2,6 +2,15 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import type { CSSProperties } from "react";
+import gallery02 from "../public/images/gallery/follicare-02.webp";
+import gallery04 from "../public/images/gallery/follicare-04.webp";
+import gallery05 from "../public/images/gallery/follicare-05.webp";
+import gallery06 from "../public/images/gallery/follicare-06.webp";
+import gallery07 from "../public/images/gallery/follicare-07.webp";
+import gallery08 from "../public/images/gallery/follicare-08.webp";
+import gallery09 from "../public/images/gallery/follicare-09.webp";
+import gallery10 from "../public/images/gallery/follicare-10.webp";
 import AppointmentForm from "./AppointmentForm";
 import { trackBookingOpen, trackFaqOpen, trackGalleryNavigate, trackGalleryOpen, trackSectionView } from "@/lib/analytics";
 
@@ -47,16 +56,37 @@ const faqs = [
 ];
 
 const galleryPhotos = [
-  { src: "/images/gallery/follicare-10.webp", width: 680, height: 370, alt: "Dr. Sushil Singh at the Follicare reception desk" },
-  { src: "/images/gallery/follicare-04.webp", width: 680, height: 510, alt: "Dr. Sushil Singh speaking at a dermatology conference" },
-  { src: "/images/gallery/follicare-05.webp", width: 680, height: 382, alt: "Presentation at a dermatology conference" },
-  { src: "/images/gallery/follicare-08.webp", width: 680, height: 453, alt: "Seating area at Follicare Dermatology" },
-  { src: "/images/gallery/follicare-02.webp", width: 340, height: 510, alt: "Follicare Dermatology reception desk" },
-  { src: "/images/gallery/follicare-06.webp", width: 382, height: 510, alt: "Dr. Sushil Singh at an event" },
-  { src: "/images/gallery/follicare-07.webp", width: 396, height: 510, alt: "Dr. Sushil Singh in a consultation room" },
-  { src: "/images/gallery/follicare-09.webp", width: 408, height: 510, alt: "Dr. Sushil Singh in the clinic" },
+  { src: gallery10, alt: "Dr. Sushil Singh at the Follicare reception desk", focus: "center" },
+  { src: gallery04, alt: "Dr. Sushil Singh speaking at a dermatology conference", focus: "center" },
+  { src: gallery05, alt: "Presentation at a dermatology conference", focus: "center" },
+  { src: gallery08, alt: "Seating area at Follicare Dermatology", focus: "center" },
+  { src: gallery02, alt: "Follicare Dermatology reception desk", focus: "center 30%" },
+  { src: gallery06, alt: "Dr. Sushil Singh at an event", focus: "center 10%" },
+  { src: gallery07, alt: "Dr. Sushil Singh in a consultation room", focus: "center 20%" },
+  { src: gallery09, alt: "Dr. Sushil Singh in the clinic", focus: "center 8%" },
 ];
 const galleryLeadCount = 4;
+type GalleryPhoto = (typeof galleryPhotos)[number];
+const loadedGalleryPhotos = new Set<string>();
+
+function GalleryImage({ photo, alt, sizes, loading, style }: { photo: GalleryPhoto; alt: string; sizes: string; loading?: "eager" | "lazy"; style?: CSSProperties }) {
+  const [loaded, setLoaded] = useState(() => loadedGalleryPhotos.has(photo.src.src));
+  return (
+    <Image
+      src={photo.src}
+      alt={alt}
+      sizes={sizes}
+      loading={loading}
+      placeholder={loaded ? "empty" : "blur"}
+      className={loaded ? "gallery-photo-loaded" : "gallery-photo-loading"}
+      style={style}
+      onLoad={() => {
+        loadedGalleryPhotos.add(photo.src.src);
+        setLoaded(true);
+      }}
+    />
+  );
+}
 
 export default function LandingPage() {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -64,6 +94,8 @@ export default function LandingPage() {
   const galleryRef = useRef<HTMLElement>(null);
   const galleryDialogRef = useRef<HTMLDialogElement>(null);
   const [galleryIndex, setGalleryIndex] = useState(0);
+  const [galleryTransition, setGalleryTransition] = useState<{ to: number; direction: -1 | 1 } | null>(null);
+  const galleryTransitionRef = useRef(false);
   const [selectedGalleryPhoto, setSelectedGalleryPhoto] = useState<number | null>(null);
   const marqueeResumeAtRef = useRef(0);
   const resumeMarqueeAfterDialogRef = useRef<(() => void) | null>(null);
@@ -116,11 +148,37 @@ export default function LandingPage() {
   };
 
   const scrollGallery = (direction: -1 | 1) => {
+    if (galleryTransitionRef.current) return;
     trackGalleryNavigate(direction === -1 ? "previous" : "next");
-    setGalleryIndex((index) => (index + direction + galleryLeadCount) % galleryLeadCount);
+    const next = (galleryIndex + direction + galleryLeadCount) % galleryLeadCount;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setGalleryIndex(next);
+      return;
+    }
+    galleryTransitionRef.current = true;
+    setGalleryTransition({ to: next, direction });
   };
 
-  const visibleGalleryPhotos = Array.from({ length: 5 }, (_, offset) => galleryPhotos[(galleryIndex + offset) % galleryPhotos.length]);
+  const renderGalleryMosaic = (startIndex: number, phase: "idle" | "incoming" | "outgoing") => (
+    <div
+      className={`gallery-mosaic${phase === "idle" ? "" : ` gallery-mosaic--${phase}`}`}
+      data-direction={galleryTransition?.direction === -1 ? "previous" : "next"}
+      aria-hidden={phase === "idle" ? undefined : true}
+      inert={phase !== "idle"}
+      onAnimationEnd={phase === "incoming" ? (event) => {
+        if (event.target !== event.currentTarget || !galleryTransition) return;
+        setGalleryIndex(galleryTransition.to);
+        setGalleryTransition(null);
+        galleryTransitionRef.current = false;
+      } : undefined}
+    >
+      {Array.from({ length: 5 }, (_, offset) => galleryPhotos[(startIndex + offset) % galleryPhotos.length]).map((photo, index) => (
+        <button className="gallery-tile" type="button" key={photo.src.src} aria-label={`Open photo: ${photo.alt}`} onClick={() => { trackGalleryOpen(galleryPhotos.indexOf(photo) + 1); setSelectedGalleryPhoto(galleryPhotos.indexOf(photo)); }}>
+          <GalleryImage photo={photo} alt="" sizes={index === 0 ? "(max-width: 700px) 94vw, 50vw" : "(max-width: 700px) 46vw, 25vw"} loading={phase === "incoming" ? "eager" : undefined} style={{ objectPosition: photo.focus }} />
+        </button>
+      ))}
+    </div>
+  );
 
   useEffect(() => {
     const dialog = galleryDialogRef.current;
@@ -137,11 +195,12 @@ export default function LandingPage() {
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: 0.2 });
     observer.observe(gallery);
     const timer = window.setInterval(() => {
-      if (!visible || document.hidden || reducedMotion.matches || selectedGalleryPhoto !== null || gallery.matches(":hover") || gallery.contains(document.activeElement)) return;
-      setGalleryIndex((index) => (index + 1) % galleryLeadCount);
+      if (!visible || document.hidden || reducedMotion.matches || selectedGalleryPhoto !== null || galleryTransitionRef.current || gallery.matches(":hover") || gallery.contains(document.activeElement)) return;
+      galleryTransitionRef.current = true;
+      setGalleryTransition({ to: (galleryIndex + 1) % galleryLeadCount, direction: 1 });
     }, 3500);
     return () => { window.clearInterval(timer); observer.disconnect(); };
-  }, [selectedGalleryPhoto]);
+  }, [galleryIndex, selectedGalleryPhoto]);
 
   useEffect(() => {
     const track = treatmentTrackRef.current;
@@ -407,19 +466,17 @@ export default function LandingPage() {
                 <p>Explore the clinic and moments from Dr. Singh’s work.</p>
               </div>
               <div className="gallery-controls">
-                <button type="button" aria-label="Previous gallery photo" aria-controls="gallery-feature" onClick={() => scrollGallery(-1)}>←</button>
-                <button type="button" aria-label="Next gallery photo" aria-controls="gallery-feature" onClick={() => scrollGallery(1)}>→</button>
+                <button type="button" aria-label="Previous gallery photo" aria-controls="gallery-feature" onClick={() => scrollGallery(-1)}>
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
+                </button>
+                <button type="button" aria-label="Next gallery photo" aria-controls="gallery-feature" onClick={() => scrollGallery(1)}>
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+                </button>
               </div>
             </div>
             <div className="gallery-viewer" id="gallery-feature" role="region" aria-label="Follicare photo gallery" aria-roledescription="slideshow">
-              <div className="gallery-mosaic">
-                {visibleGalleryPhotos.map((photo, index) => (
-                  <button className="gallery-tile" type="button" key={photo.src} aria-label={`Open photo: ${photo.alt}`} onClick={() => { trackGalleryOpen(galleryPhotos.indexOf(photo) + 1); setSelectedGalleryPhoto(galleryPhotos.indexOf(photo)); }}>
-                    <Image src={photo.src} alt="" width={photo.width} height={photo.height} sizes={index === 0 ? "(max-width: 700px) 94vw, 50vw" : "(max-width: 700px) 46vw, 25vw"} />
-                  </button>
-                ))}
-              </div>
-              <p className="gallery-count">{String(galleryIndex + 1).padStart(2, "0")} / {String(galleryLeadCount).padStart(2, "0")}</p>
+              {renderGalleryMosaic(galleryIndex, galleryTransition ? "outgoing" : "idle")}
+              {galleryTransition && renderGalleryMosaic(galleryTransition.to, "incoming")}
             </div>
           </div>
         </section>
@@ -431,12 +488,16 @@ export default function LandingPage() {
         }}>
           {selectedGalleryPhoto !== null && <div className="gallery-dialog-inner" data-lenis-prevent>
             <button className="gallery-dialog-close" type="button" aria-label="Close gallery photo" onClick={() => setSelectedGalleryPhoto(null)}>×</button>
-            <button className="gallery-dialog-arrow" type="button" aria-label="Previous photo" onClick={() => { trackGalleryNavigate("previous"); setSelectedGalleryPhoto((selectedGalleryPhoto - 1 + galleryPhotos.length) % galleryPhotos.length); }}>←</button>
+            <button className="gallery-dialog-arrow" type="button" aria-label="Previous photo" onClick={() => { trackGalleryNavigate("previous"); setSelectedGalleryPhoto((selectedGalleryPhoto - 1 + galleryPhotos.length) % galleryPhotos.length); }}>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
+            </button>
             <figure className="gallery-dialog-figure">
-              <Image src={galleryPhotos[selectedGalleryPhoto].src} alt={galleryPhotos[selectedGalleryPhoto].alt} width={galleryPhotos[selectedGalleryPhoto].width} height={galleryPhotos[selectedGalleryPhoto].height} sizes="95vw" />
+              <GalleryImage key={galleryPhotos[selectedGalleryPhoto].src.src} photo={galleryPhotos[selectedGalleryPhoto]} alt={galleryPhotos[selectedGalleryPhoto].alt} sizes="95vw" loading="eager" />
               <figcaption>{selectedGalleryPhoto + 1} / {galleryPhotos.length}</figcaption>
             </figure>
-            <button className="gallery-dialog-arrow" type="button" aria-label="Next photo" onClick={() => { trackGalleryNavigate("next"); setSelectedGalleryPhoto((selectedGalleryPhoto + 1) % galleryPhotos.length); }}>→</button>
+            <button className="gallery-dialog-arrow" type="button" aria-label="Next photo" onClick={() => { trackGalleryNavigate("next"); setSelectedGalleryPhoto((selectedGalleryPhoto + 1) % galleryPhotos.length); }}>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+            </button>
           </div>}
         </dialog>
 

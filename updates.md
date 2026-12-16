@@ -1388,3 +1388,211 @@ This is the chronological handoff and work log. Append new entries at the top of
 - Files changed in this step: scripts/qa.mjs, eslint.config.mjs, updates.md, plus the previously recorded page, gallery, form, analytics, attribution, and documentation changes.
 - Checks: typecheck, full ESLint, production build, attribution cases, mocked Pages Function source forwarding, and focused mobile popup/desktop embedded Meta and GTM Lead tests passed. Full browser QA still fails its pre-existing service-marquee movement assertion after the dialog and image assertions were corrected. No real webhook request was sent during this step.
 - Decisions: DEC-093 through DEC-108 as applicable. Next: commit and push origin/main, verify deployment and live webhook/analytics; inspect the independent marquee QA timing failure separately.
+
+### 2026-12-16 13:10 IST - COMPLETED - Codex - Removed gallery counter
+
+- Changed: removed the "04 / 04" slide counter beneath the gallery mosaic.
+- Files changed: components/LandingPage.tsx, updates.md.
+- Checks: source inspection; no tests run for this markup-only removal.
+- Decisions: no new decision required. Next: review the gallery visually in the browser when convenient.
+
+### 2026-12-16 13:22 IST - STARTED - Codex - Remove gallery slide counter
+
+- Task: remove the bottom-right gallery slide counter requested by the user.
+- Intended files: components/LandingPage.tsx, app/globals.css if needed, and updates.md.
+- Assumption: remove the collage overlay counter while preserving gallery navigation and the full-image viewer controls.
+
+### 2026-12-16 13:23 IST - COMPLETED - Codex - Remove gallery slide counter
+
+- Changed: removed the gallery mosaic's bottom-right slide counter and its unused `.gallery-count` style.
+- Files changed: components/LandingPage.tsx, app/globals.css, updates.md.
+- Checks: confirmed no `gallery-count` or mosaic counter markup remains; `npm run typecheck`, `npm run lint`, and `git diff --check` passed. ESLint reports 8 pre-existing warnings from generated `.wrangler` bundles and no errors.
+- Decisions: no new decision required. Next: refresh the browser preview to confirm the gallery spacing visually.
+
+### 2026-12-16 13:27 IST - STARTED - Codex - Match gallery arrows to Services controls
+
+- Task: replace the gallery text arrows with the circular SVG arrow treatment used by Our Services, adapted to the gallery colors.
+- Intended files: components/LandingPage.tsx, app/globals.css, and updates.md.
+- Assumption: preserve the existing gallery controls, accessibility labels, navigation behavior, and hover/focus states.
+
+### 2026-12-16 13:28 IST - COMPLETED - Codex - Match gallery arrows to Services controls
+
+- Changed: replaced the gallery text arrows with inline SVG chevrons and a circular 48px button treatment matching Our Services; kept the gallery's dark teal border, icon, and hover/focus colors.
+- Files changed: components/LandingPage.tsx, app/globals.css, updates.md.
+- Checks: `npm run typecheck`, `npm run lint`, and `git diff --check` passed. ESLint reports 8 existing warnings from generated `.wrangler` bundles and no errors.
+- Decisions: no new decision required. Next: refresh the browser preview to review the arrows visually at desktop and mobile widths.
+
+### 2026-12-16 13:30 IST - STARTED - Codex - Place plain gallery arrows in outer gaps
+
+- Task: remove the gallery arrow circles and move the plain arrows to the left and right gaps beside the mosaic, matching Our Services placement.
+- Intended files: components/LandingPage.tsx, app/globals.css, and updates.md.
+- Assumption: keep the current SVG arrow icons, colors, click behavior, and accessible labels.
+
+### 2026-12-16 13:31 IST - COMPLETED - Codex - Place plain gallery arrows in outer gaps
+
+- Changed: removed gallery arrow circles and moved the SVG arrows into absolute left/right positions outside the mosaic, matching the Our Services layout; mobile offsets use the narrower outer gaps.
+- Files changed: components/LandingPage.tsx, app/globals.css, updates.md.
+- Checks: `npm run typecheck`, `npm run lint`, and `git diff --check` passed. ESLint reports 8 existing warnings from generated `.wrangler` bundles and no errors.
+- Decisions: no new decision required. Next: refresh the browser preview to review desktop and mobile arrow spacing.
+
+### 2026-12-16 13:37 IST — STARTED — Codex — Fix appointment field stretching
+
+- Task: correct the oversized phone input shown when the adjacent full-name field displays a validation error.
+- Intended files: app/globals.css and updates.md.
+- Assumption: the screenshot shows the shared form's two-column layout; preserve current form behavior and the existing gallery edits.
+
+### 2026-12-16 13:38 IST — COMPLETED — Codex — Keep appointment inputs aligned during validation
+
+- Changed: set form rows to pack their contents at the top so an adjacent validation message cannot stretch or shift an input.
+- Files changed: app/globals.css, plan.md, updates.md.
+- Checks: browser measurements at 390px and 1024px with the full-name error visible showed both inputs at 48px high with aligned top edges; npm run typecheck and git diff --check passed. Trail was queried after the change.
+- Decisions: no new product decision; this corrects the existing shared form layout. Next: refresh the page and confirm the same state in the appointment dialog; other launch blockers in plan.md remain open.
+
+### 2026-12-16 13:52 IST — STARTED — Codex — Match photo viewer arrows to gallery controls
+
+- Task: make the popup photo viewer arrows use the same icon theme as the gallery controls.
+- Intended files: components/LandingPage.tsx, app/globals.css, plan.md, and updates.md.
+- Assumption: retain the viewer's circular white controls on the dark overlay while matching the gallery's SVG chevrons and interaction states.
+
+### 2026-12-16 13:54 IST — COMPLETED — Codex — Match photo viewer arrows to gallery controls
+
+- Changed: replaced the viewer's text arrows with the same SVG chevrons used by the gallery controls; matched icon size, stroke, and hover/focus motion while retaining the viewer's white circular targets.
+- Files changed: components/LandingPage.tsx, app/globals.css, plan.md, updates.md.
+- Checks: browser checks at 390px and 1440px confirmed both icons render and Next advances the image; npm run typecheck passed; Trail refreshed after edits.
+- Decisions: no new decision; this extends the existing gallery control style. Next: review the viewer visually on a real phone during Phase 5 QA.
+
+### 2026-12-16 13:56 IST — STARTED — Codex — Soften gallery viewer photo changes
+
+- Task: replace the instant image swap after viewer arrow navigation with a short fade.
+- Intended files: components/LandingPage.tsx, app/globals.css, plan.md, updates.md.
+- Assumption: animate the displayed image on each selection change and use the existing reduced-motion CSS rule to minimize motion for users who request it.
+
+### 2026-12-16 13:58 IST — COMPLETED — Codex — Soften gallery viewer photo changes
+
+- Changed: remounted the selected viewer image on navigation and added a 360ms fade-in; reduced-motion users receive an effectively instant change.
+- Files changed: components/LandingPage.tsx, app/globals.css, plan.md, decisions.md, updates.md.
+- Checks: browser checks at 390px and 1440px confirmed the selected image changes and the 360ms animation runs; a reduced-motion browser check confirmed a 0.01ms duration; npm run typecheck and git diff --check passed; Trail refreshed after edits.
+- Decision: DEC-109. Next: review the transition on a real phone during Phase 5 QA; unrelated launch blockers remain open.
+
+### 2026-12-16 14:01 IST — STARTED — Codex — Fade gallery preview changes
+
+- Task: extend the recently added gallery fade to the five-photo preview mosaic on manual and automatic advance.
+- Intended files: components/LandingPage.tsx, app/globals.css, plan.md, decisions.md, updates.md.
+- Assumption: use the same 360ms fade and respect the existing reduced-motion rule; keep tile click behavior and gallery timing.
+
+### 2026-12-16 14:02 IST — COMPLETED — Codex — Fade gallery preview changes
+
+- Changed: all five preview tiles restart the 360ms fade whenever the gallery index changes, covering arrow clicks and automatic advances; reduced-motion users receive an effectively instant change.
+- Files changed: components/LandingPage.tsx, app/globals.css, plan.md, decisions.md, updates.md.
+- Checks: browser checks at 390px and 1440px confirmed manual navigation changes the preview and runs the fade; a reduced-motion check confirmed 0.01ms duration; an automatic-advance check confirmed the same animation; npm run typecheck passed; Trail refreshed after edits.
+- Decision: DEC-110 extends DEC-109 to the preview. Next: review the transition on a real phone during Phase 5 QA; unrelated launch blockers remain open.
+
+### 2026-12-16 14:03 IST — STARTED — Codex — Add direction to gallery preview fade
+
+- Task: add a subtle slide-in to the preview collage while retaining its fade.
+- Intended files: components/LandingPage.tsx, app/globals.css, plan.md, decisions.md, updates.md.
+- Assumption: Next and automatic changes enter from the right, Previous enters from the left; keep the offset small and respect reduced motion.
+
+### 2026-12-16 14:05 IST — COMPLETED — Codex — Add direction to gallery preview fade
+
+- Changed: preview tiles now move 14px into place with the existing 360ms fade. Next and automatic changes enter from the right; Previous enters from the left. Reduced-motion preference remains respected.
+- Files changed: components/LandingPage.tsx, app/globals.css, plan.md, decisions.md, updates.md.
+- Checks: browser checks at 390px and 1440px confirmed image changes, correct arrow direction, animation, and reduced-motion duration; npm run typecheck, npm run lint, and git diff --check passed. Lint reported 8 existing generated .wrangler warnings. Trail refreshed after edits.
+- Decision: DEC-111. Next: review the motion on a real phone during Phase 5 QA; unrelated launch blockers remain open.
+
+### 2026-12-16 14:46 IST — STARTED — Codex — Remove preview fade flash
+
+- Task: remove the opacity fade from gallery preview changes while retaining its directional slide.
+- Intended files: app/globals.css, plan.md, decisions.md, updates.md.
+- Assumption: the correction applies to the five-photo preview; the user previously accepted the popup viewer fade.
+
+### 2026-12-16 14:47 IST — COMPLETED — Codex — Remove preview fade flash
+
+- Changed: removed opacity changes from the five-photo preview animation while keeping the small directional slide; the popup viewer retains its accepted fade.
+- Files changed: app/globals.css, plan.md, decisions.md, updates.md.
+- Checks: browser checks at 390px and 1440px confirmed preview tile opacity stays 1 through Next and Previous transitions and popup images still use their fade; npm run typecheck and git diff --check passed; Trail refreshed after edits.
+- Decision: DEC-112 supersedes DEC-110 and DEC-111 for preview animation. Next: review the slide on a real phone during Phase 5 QA; unrelated launch blockers remain open.
+
+### 2026-12-16 15:36 IST — STARTED — Codex — Slow gallery preview slide
+
+- Task: increase the gallery preview's directional slide duration in response to user feedback that it is too quick.
+- Intended files: app/globals.css, plan.md, decisions.md, updates.md.
+- Assumption: adjust only the preview transition timing; keep the popup fade and reduced-motion behavior.
+
+### 2026-12-16 15:37 IST — COMPLETED — Codex — Slow gallery preview slide
+
+- Changed: increased preview slide timing from 360ms to 650ms with ease-in-out timing; retained the 14px movement, full opacity, and separate 360ms popup fade.
+- Files changed: app/globals.css, plan.md, decisions.md, updates.md.
+- Checks: browser checks at 390px and 1440px confirmed 650ms preview timing, full opacity, unchanged popup timing, and reduced-motion behavior; git diff --check passed; Trail refreshed after edits.
+- Decision: DEC-113. Next: review the timing on a real phone during Phase 5 QA; unrelated launch blockers remain open.
+
+### 2026-12-16 15:39 IST — STARTED — Codex — Make gallery preview slide continuously
+
+- Task: replace the small tile entrance effect with a true two-collage slide so the current preview remains visible while the next enters.
+- Intended files: components/LandingPage.tsx, app/globals.css, plan.md, decisions.md, updates.md.
+- Assumption: retain the five-tile collage, 650ms timing, arrow and automatic behavior, popup viewer, and reduced-motion support.
+
+### 2026-12-16 15:45 IST — COMPLETED — Codex — Make gallery preview slide continuously
+
+- Changed: replaced the tile entrance effect with two fully opaque collages that slide together for 650ms. The outgoing collage stays visible until the incoming one arrives; Next, Previous, and automatic rotation use the same transition. Reduced-motion users get an immediate change.
+- Files changed: components/LandingPage.tsx, app/globals.css, plan.md, decisions.md, updates.md.
+- Checks: browser checks at 320px, 390px, and 1440px confirmed both collages coexist and move during the transition, settle to one clickable collage, do not cause page overflow, and support reverse and automatic navigation. Reduced-motion navigation changed immediately. npm run typecheck and npm run lint passed; lint reported 8 existing generated .wrangler warnings. git diff --check passed; Trail refreshed after edits.
+- Decision: DEC-114 supersedes DEC-112 and DEC-113 for preview animation. Next: review the continuous slide on a real phone during Phase 5 QA; unrelated launch blockers remain open.
+
+### 2026-12-16 15:46 IST — STARTED — Codex — Show full images in gallery preview
+
+- Task: stop gallery preview tiles from cropping people and other image content.
+- Intended files: components/LandingPage.tsx, app/globals.css, plan.md, decisions.md, updates.md.
+- Assumption: preserve the five-tile collage and slide interaction while fitting every full photo within its tile, using a subdued backdrop where aspect ratios differ.
+
+### 2026-12-16 15:49 IST — COMPLETED — Codex — Show full images in gallery preview
+
+- Changed: made every preview image fit entirely within its tile and used a muted blurred copy of the same image behind any unused space. Shortened the desktop collage to reduce empty space around wide photos. The two-collage slide and popup viewer remain functional.
+- Files changed: components/LandingPage.tsx, app/globals.css, plan.md, decisions.md, updates.md.
+- Checks: visually reviewed initial and portrait-heavy collage states at 390px and 1440px; browser checks confirmed object-fit: contain and backdrop on all tiles, slide operation, and no horizontal overflow at 320px. npm run typecheck, npm run lint, and git diff --check passed; lint reported 8 existing generated .wrangler warnings. Trail refreshed after edits.
+- Decision: DEC-115. Next: verify the gallery on a real phone during Phase 5 QA; unrelated launch blockers remain open.
+
+### 2026-12-16 15:50 IST — STARTED — Codex — Update concern dropdown
+
+- Task: add Hydrafacial as the first concern choice and make the placeholder unselectable.
+- Intended files: lib/appointment.ts, components/AppointmentForm.tsx, plan.md, decisions.md, updates.md.
+- Assumption: the new user instruction overrides the PDF's earlier option list; all form placements and server validation continue using the shared concern definition.
+
+### 2026-12-16 15:51 IST — COMPLETED — Codex — Update concern dropdown
+
+- Changed: added Hydrafacial as the first shared concern choice and disabled the empty Select your concern option. Updated the form schema and recorded DEC-116.
+- Files changed: lib/appointment.ts, components/AppointmentForm.tsx, plan.md, decisions.md, updates.md.
+- Checks: browser checks confirmed the embedded and dialog forms show Hydrafacial first, the placeholder is disabled, and keyboard Home cannot reselect it after Hydrafacial is chosen. Shared validation accepts Hydrafacial and rejects the empty concern. npm run typecheck, npm run lint, and git diff --check passed; lint reported 8 existing generated .wrangler warnings. Trail refreshed after edits.
+- Decision: DEC-116. Next: real-device form QA and the unrelated launch blockers in plan.md remain open.
+
+### 2026-12-16 16:09 IST — STARTED — Codex — Restore edge-to-edge gallery preview framing
+
+- Task: remove the added blurred inset treatment and fill each preview tile while keeping faces in view through per-photo crop positioning.
+- Intended files: components/LandingPage.tsx, app/globals.css, plan.md, decisions.md, updates.md.
+- Assumption: preserve the original photo files and continuous collage slide; use CSS focal positions rather than altering source imagery.
+
+### 2026-12-16 16:11 IST — COMPLETED — Codex — Restore edge-to-edge gallery preview framing
+
+- Changed: removed the blurred tile backdrop and contained image treatment, restored edge-to-edge image coverage and the earlier desktop collage height, and set focal positions for portrait photos so faces stay visible. Original image files and the popup viewer remain unchanged.
+- Files changed: components/LandingPage.tsx, app/globals.css, plan.md, decisions.md, updates.md.
+- Checks: visually reviewed the portrait-heavy collage at 390px and 1440px; browser checks confirmed all tiles use cover with the intended focal positions, the continuous slide works at 320px and 1440px, and no horizontal overflow occurs. npm run typecheck, npm run lint, and git diff --check passed; lint reported 8 existing generated .wrangler warnings. Trail refreshed after edits.
+- Decision: DEC-117 supersedes DEC-115. Next: review the framing on a real phone during Phase 5 QA; unrelated launch blockers remain open.
+
+### 2026-12-16 17:11 IST — STARTED — Codex — Add progressive gallery image loading
+
+- Task: show a tiny blurred version of each gallery photo while its full WebP loads, then sharpen smoothly in both the preview and popup viewer.
+- Intended files: components/LandingPage.tsx, app/globals.css, plan.md, decisions.md, updates.md.
+- Assumption: use Next.js static-image blur data for the existing WebP assets and avoid replaying the blur effect after an image has already loaded in this page session.
+
+### 2026-12-16 17:16 IST — COMPLETED — Codex — Add progressive gallery image loading
+
+- Changed: statically imported the eight existing WebP gallery photos so Next.js embeds tiny blur placeholders. Both preview tiles and popup images show the placeholder during loading and sharpen over 420ms after the full WebP arrives. Loaded photos are remembered during the page session to avoid replaying the blur on carousel rotation.
+- Files changed: components/LandingPage.tsx, app/globals.css, plan.md, decisions.md, updates.md.
+- Checks: throttled-image browser checks confirmed placeholders before full loads and sharp images afterward in both preview and popup; the static export passed npm run build and showed the same behavior when served locally. npm run lint and git diff --check passed; lint reported 8 existing generated .wrangler warnings. Trail refreshed after edits.
+- Decision: DEC-118. Next: verify the effect on a real mobile device during Phase 5 QA; unrelated launch blockers remain open.
+
+### 2026-12-16 17:19 IST — STARTED — Codex — Commit and push current work to main
+
+- Task: review the current gallery, form, and documentation changes, commit them with the configured user identity, and push main to origin.
+- Intended files: current tracked changes plus updates.md for the handoff record.
+- Assumption: the user's explicit push request authorizes committing the current reviewed work; existing launch blockers do not prevent pushing the frontend preview.

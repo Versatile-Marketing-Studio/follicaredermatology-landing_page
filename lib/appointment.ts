@@ -1,4 +1,5 @@
 export const concerns = [
+  "Hydrafacial",
   "Hair fall / hair treatment",
   "Hair transplant",
   "PRP / GFC / Exosome",
