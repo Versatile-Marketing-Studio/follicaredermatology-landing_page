@@ -1596,3 +1596,10 @@ This is the chronological handoff and work log. Append new entries at the top of
 - Task: review the current gallery, form, and documentation changes, commit them with the configured user identity, and push main to origin.
 - Intended files: current tracked changes plus updates.md for the handoff record.
 - Assumption: the user's explicit push request authorizes committing the current reviewed work; existing launch blockers do not prevent pushing the frontend preview.
+
+### 2026-12-16 17:21 IST — COMPLETED — Codex — Commit and push current work to main
+
+- Changed: committed the reviewed gallery transitions, progressive image loading, photo framing, appointment form changes, and related documentation; pushed commit 0caa720 to origin/main.
+- Files changed: app/globals.css, components/AppointmentForm.tsx, components/LandingPage.tsx, lib/appointment.ts, plan.md, decisions.md, updates.md.
+- Checks: npm run build and npm run lint passed in the preceding implementation session; throttled gallery loading and mobile/desktop preview checks passed there. Staged git diff --check passed; origin/main matched local main after the push. Lint retains 8 existing generated .wrangler warnings.
+- Decisions: DEC-109 through DEC-118. Next: complete real-device Phase 5 QA and resolve the launch blockers recorded in plan.md before publishing.
