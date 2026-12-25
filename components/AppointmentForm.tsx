@@ -12,8 +12,8 @@ import {
   type AppointmentField,
   type AppointmentValues,
 } from "@/lib/appointment";
-import { trackAppointmentLead } from "@/lib/analytics";
 import { getAppointmentSource } from "@/lib/attribution";
+import { appointmentAddress } from "@/lib/analytics";
 
 export default function AppointmentForm({ placement }: { placement: "embedded" | "dialog" }) {
   const formRef = useRef<HTMLFormElement>(null);
@@ -61,12 +61,13 @@ export default function AppointmentForm({ placement }: { placement: "embedded" |
       formRef.current?.querySelector<HTMLElement>(`[data-field="${firstField}"]`)?.focus();
       return;
     }
-    const params = new URLSearchParams(window.location.search);
+    const pageUrl = appointmentAddress();
+    const params = new URL(pageUrl).searchParams;
     const attribution = {
-      utm_source: getAppointmentSource(window.location.href),
+      utm_source: getAppointmentSource(pageUrl),
       utm_campaign: params.get("utm_campaign") ?? "",
       utm_content: params.get("utm_content") ?? "",
-      page_url: window.location.href,
+      page_url: pageUrl,
       submission_time: formatSubmissionTime(new Date()),
     };
     for (const [name, value] of Object.entries(attribution)) {
@@ -83,7 +84,6 @@ export default function AppointmentForm({ placement }: { placement: "embedded" |
         body: JSON.stringify({ ...normalized, ...attribution, submission_id: submissionIdRef.current }),
       });
       if (!response.ok) throw new Error("Submission failed");
-      trackAppointmentLead(submissionIdRef.current, placement);
       setSubmitted(true);
       setStatus("Thank you. The clinic will call you soon.");
     } catch {
@@ -157,7 +157,7 @@ export default function AppointmentForm({ placement }: { placement: "embedded" |
       <input type="hidden" name="page_url" />
       <input type="hidden" name="submission_time" />
       <button className="button button-primary submit-button" type="submit" disabled={isSubmitting || submitted}>{isSubmitting ? "Sending..." : submitted ? "Enquiry sent" : "Submit appointment enquiry"}</button>
-      <p className="form-disclosure">We use your details to respond to your appointment enquiry. Submitting does not confirm an appointment.</p>
+      <p className="form-disclosure">Follicare uses your details to respond to your enquiry. Submitting does not confirm an appointment. <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></p>
       <p className="form-status" role="status" aria-live="polite">{status}</p>
     </form>
   );

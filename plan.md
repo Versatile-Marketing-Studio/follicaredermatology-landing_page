@@ -280,3 +280,9 @@ Exit criteria: production is verified, monitoring ownership is clear, rollback i
 - [x] Verify zero Meta and GTM requests during local mobile and desktop mock submissions.
 - [ ] Review account restrictions, automatic matching, custom conversions and server events. Verify deployed behavior in Events Manager before restoring any approved tracking.
 - The earlier Pixel and GTM launch criteria are suspended pending this review.
+
+## Phase 5 — DEC-120
+
+- [x] Implement site-specific privacy page, form and footer links, visitor choice and direct GA4 and Meta visit measurement.
+- [ ] Confirm live events in both accounts. Review automatic matching, inferred events, GA4 form measurement and Meta health restrictions before enabling conversion reporting.
+- [ ] Confirm clinic retention and privacy contact.

@@ -975,3 +975,9 @@ Record durable choices here so future sessions do not repeat settled discussions
 - Date: 2026-12-25
 - Status: Accepted for local build
 - The privacy audit supersedes prior Pixel and GTM requirements. Remove both loaders and Meta Lead including no-script tracking. GTM-based GA4 pauses too. Revisit after account restrictions, consent and tag behavior are verified.
+
+### DEC-120 — Restore optional measurement and publish consultation privacy notice
+
+- Date: 2026-12-25
+- Status: Accepted. Supersedes DEC-119 for visits and engagement.
+- Use direct GA4 and Meta PageView after opt-in. Disable Meta automatic setup. Keep medical enquiries in Make pending review of restrictions. Preserve original address for the form and remove query and fragment before analytics starts. Use the existing clinic contact for privacy requests.

@@ -12,7 +12,8 @@ import gallery08 from "../public/images/gallery/follicare-08.webp";
 import gallery09 from "../public/images/gallery/follicare-09.webp";
 import gallery10 from "../public/images/gallery/follicare-10.webp";
 import AppointmentForm from "./AppointmentForm";
-import { trackBookingOpen, trackFaqOpen, trackGalleryNavigate, trackGalleryOpen, trackSectionView } from "@/lib/analytics";
+import { trackFaqOpen, trackGalleryNavigate, trackGalleryOpen, trackSectionView } from "@/lib/analytics";
+import TrackingPreferences from "./TrackingPreferences";
 
 const mobileBarKey = "follicare-mobile-booking-bar-dismissed";
 const mobileBarChangeEvent = "follicare-mobile-booking-bar-change";
@@ -106,9 +107,8 @@ export default function LandingPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const mobileBarVisible = useSyncExternalStore(subscribeMobileBar, getMobileBarVisible, getMobileBarServerVisible);
 
-  const openDialog = useCallback((placement = "automatic") => {
+  const openDialog = useCallback(() => {
     popupOpenedThisLoadRef.current = true;
-    trackBookingOpen(placement);
     setDialogOpen(true);
   }, []);
 
@@ -390,7 +390,7 @@ export default function LandingPage() {
             <a href="#doctor">About Us</a>
             <a href="#faq">FAQs</a>
           </nav>
-          <button className="button button-primary header-cta" type="button" onClick={() => openDialog("header")}>Get Consultation</button>
+          <button className="button button-primary header-cta" type="button" onClick={() => openDialog()}>Get Consultation</button>
         </div>
       </header>
 
@@ -404,7 +404,7 @@ export default function LandingPage() {
                 <span className="hero-heading-line hero-heading-accent"><span className="hero-word">Let’s</span>{" "}<span className="hero-word">talk</span>{" "}<span className="hero-word">about</span>{" "}<span className="hero-word">it.</span></span>
               </h1>
               <p className="hero-lede">Tell us what’s on your mind. Ask about an appointment with Dr. Sushil Singh at Follicare Dermatology.</p>
-              <button className="button button-primary hero-cta" type="button" onClick={() => openDialog("hero")}>Book Appointment</button>
+              <button className="button button-primary hero-cta" type="button" onClick={() => openDialog()}>Book Appointment</button>
             </div>
             <div className="hero-visual">
               <div className="hero-photo-frame">
@@ -427,7 +427,7 @@ export default function LandingPage() {
               </button>
               <div className="treatment-track" id="treatment-track" ref={treatmentTrackRef} role="region" aria-roledescription="carousel" aria-label="Hair and skin services" tabIndex={0}>
                 {[...treatments, ...treatments, ...treatments].map((item, index) => (
-                  <button className="treatment-card" type="button" key={`${item.title}-${index}`} onPointerDown={() => { pointerOpenedCardDialogRef.current = true; }} onKeyDown={() => { pointerOpenedCardDialogRef.current = false; }} onClick={() => openDialog("services")} aria-label={`Discuss ${item.title}; open appointment form`} aria-hidden={index < treatments.length || index >= treatments.length * 2 ? true : undefined} tabIndex={index < treatments.length || index >= treatments.length * 2 ? -1 : undefined}>
+                  <button className="treatment-card" type="button" key={`${item.title}-${index}`} onPointerDown={() => { pointerOpenedCardDialogRef.current = true; }} onKeyDown={() => { pointerOpenedCardDialogRef.current = false; }} onClick={() => openDialog()} aria-label={`Discuss ${item.title}; open appointment form`} aria-hidden={index < treatments.length || index >= treatments.length * 2 ? true : undefined} tabIndex={index < treatments.length || index >= treatments.length * 2 ? -1 : undefined}>
                     <Image src={item.image} alt={item.alt} width={item.width} height={item.height} sizes="(max-width: 700px) 75vw, (max-width: 1100px) 40vw, 25vw" />
                     <span className="treatment-card-content">
                       <span className="treatment-card-title">{item.title}</span>
@@ -449,7 +449,7 @@ export default function LandingPage() {
               <span className="section-pill section-pill-on-dark">About Us</span>
               <h2 id="doctor-heading">Meet Dr.<br />Sushil Singh</h2>
               <p>Follicare presents Dr. Singh as the dermatologist behind its hair and skin services. This page helps you share your concern before speaking with the clinic.</p>
-              <button className="button button-secondary" type="button" onClick={() => openDialog("doctor")}>Book Appointment</button>
+              <button className="button button-secondary" type="button" onClick={() => openDialog()}>Book Appointment</button>
             </div>
             <div className="doctor-portrait" data-scroll-reveal="portrait">
               <Image src="/images/doctor-cutout.webp" alt="Dr. Sushil Singh wearing a white coat" width={1145} height={1374} sizes="(max-width: 700px) 78vw, (max-width: 1100px) 48vw, 28vw" />
@@ -511,7 +511,7 @@ export default function LandingPage() {
               <h2 id="clinic-heading">Visit Follicare in Kolkata</h2>
               <p>The clinic is listed at 28/1 S.N. Roy Road, Chitrakamal Apartments, Ground Floor, Kolkata 700038.</p>
               <p>Choose morning, afternoon, or evening in the form. The clinic confirms the exact appointment time.</p>
-              <button className="button button-primary" type="button" onClick={() => openDialog("clinic")}>Enquire Now</button>
+              <button className="button button-primary" type="button" onClick={() => openDialog()}>Enquire Now</button>
             </div>
           </div>
         </section>
@@ -587,13 +587,14 @@ export default function LandingPage() {
                 <a href="#faq">FAQs</a>
               </nav>
               <p>Have a hair or skin concern?</p>
-              <button className="button button-secondary footer-booking-button" type="button" onClick={() => openDialog("footer")}>Book Appointment</button>
+              <button className="button button-secondary footer-booking-button" type="button" onClick={() => openDialog()}>Book Appointment</button>
             </div>
           </div>
           <div className="footer-bottom">
             <span>© 2026 Follicare Dermatology. All rights reserved.</span>
             <div className="footer-legal">
-              <a href="https://www.follicaredermatology.com/english-privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+              <a href="/privacy">Privacy Policy</a>
+              <TrackingPreferences />
               <a href="https://www.follicaredermatology.com/accessibility-statement" target="_blank" rel="noopener noreferrer">Accessibility Statement</a>
               <a href="https://www.follicaredermatology.com/refund-policy" target="_blank" rel="noopener noreferrer">Refund Policy</a>
               <a href="https://www.follicaredermatology.com/terms-conditions" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a>
@@ -604,9 +605,9 @@ export default function LandingPage() {
         </div>
       </footer>
 
-      <button className="edge-cta" type="button" onClick={() => openDialog("edge")}>Enquire Now</button>
+      <button className="edge-cta" type="button" onClick={() => openDialog()}>Enquire Now</button>
       {mobileBarVisible && <div className="mobile-actions" aria-label="Quick appointment action">
-        <button className="button button-primary" type="button" onClick={() => openDialog("mobile_bar")}>Book Appointment</button>
+        <button className="button button-primary" type="button" onClick={() => openDialog()}>Book Appointment</button>
         <button className="mobile-actions-close" type="button" aria-label="Dismiss booking bar" onClick={() => { window.sessionStorage.setItem(mobileBarKey, "true"); window.dispatchEvent(new Event(mobileBarChangeEvent)); }}>×</button>
       </div>}
 

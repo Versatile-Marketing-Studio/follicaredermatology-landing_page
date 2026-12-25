@@ -19,6 +19,7 @@ const body = Inter({
 });
 
 export const metadata: Metadata = {
+  referrer: "no-referrer",
   title: "Appointment enquiry | Follicare Dermatology",
   description: "Explore hair and skin care at Follicare Dermatology and prepare an appointment enquiry.",
   robots: { index: false, follow: false },
