@@ -1617,3 +1617,8 @@ This is the chronological handoff and work log. Append new entries at the top of
 ### 2026-12-25 10:09 IST — STARTED — Codex — Diagnostics follow-up
 
 - Verify DEC-119 for production, check publishing access and document the alert. Assume the clinic needs uninterrupted Make delivery.
+
+### 2026-12-25 10:11 IST — BLOCKED — Codex — Diagnostics follow-up
+
+- Published DEC-119 to main as 7d8ec2d. Production export passed mocked form checks at 390 and 1440px with no Meta or Google tracking requests. Trail refreshed. Live page still loads both scripts.
+- Cloudflare account lacks Follicare project. Next deploy main to follicare-consult, verify live and review Meta settings. See Meta-audit.md and Phase 5.
