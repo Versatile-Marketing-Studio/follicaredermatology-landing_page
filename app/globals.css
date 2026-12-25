@@ -189,6 +189,11 @@ h3 { font-family: var(--font-display); font-size: clamp(1.75rem, 2.2vw, 2.5rem);
 .doctor-copy { z-index: 1; max-width: 32rem; padding-block: var(--space-3xl); }
 .doctor-copy h2 { max-width: 12ch; margin-bottom: var(--space-xl); font-size: clamp(2.8rem, 4vw, 4rem); }
 .doctor-copy p { max-width: 39ch; margin-bottom: var(--space-md); color: var(--color-paper-3); font-size: 0.95rem; }
+.doctor-copy .doctor-credentials { font-size: 1.0625rem; font-weight: 500; }
+@media (max-width: 1100px) {
+  .doctor-credentials span[aria-hidden] { display: none; }
+  .doctor-credentials span:last-child { display: block; }
+}
 .doctor-portrait { position: absolute; right: clamp(0rem, 4vw, 5rem); bottom: 0; width: auto; height: calc(100% + clamp(2rem, 3.5vw, 3.5rem)); aspect-ratio: 1145 / 1374; }
 .doctor-portrait::before { position: absolute; z-index: 0; inset: 22% calc(-1 * clamp(1rem, 2vw, 2rem)) 0; border-radius: 2rem 2rem 0 0; background: color-mix(in srgb, var(--color-gold) 34%, var(--color-ink)); content: ""; }
 .doctor-portrait::after { position: absolute; z-index: 0; top: 38%; right: -4rem; width: 4rem; height: 5rem; background-image: radial-gradient(circle, var(--color-gold) 1px, transparent 1.5px); background-size: 9px 9px; content: ""; opacity: 0.48; }
@@ -197,7 +202,7 @@ h3 { font-family: var(--font-display); font-size: clamp(1.75rem, 2.2vw, 2.5rem);
 @media (min-width: 741px) and (max-width: 1100px) {
   .doctor-copy { max-width: clamp(17rem, 36vw, 21rem); }
   .doctor-copy p { font-size: 0.9rem; }
-  .doctor-portrait { right: 1rem; }
+  .doctor-portrait { right: 1rem; width: min(48%, 29rem); height: auto; }
   .doctor-portrait::after { right: -2.5rem; width: 3rem; }
 }
 

@@ -1622,3 +1622,29 @@ This is the chronological handoff and work log. Append new entries at the top of
 
 - Published DEC-119 to main as 7d8ec2d. Production export passed mocked form checks at 390 and 1440px with no Meta or Google tracking requests. Trail refreshed. Live page still loads both scripts.
 - Cloudflare account lacks Follicare project. Next deploy main to follicare-consult, verify live and review Meta settings. See Meta-audit.md and Phase 5.
+
+### 2026-12-25 10:43 IST — STARTED — Codex — Restore measurement and publish privacy page
+
+- Update tracking, forms, footer, styles and privacy page. Use optional visit measurement and keep medical enquiry details in the clinic workflow.
+
+### 2026-12-25 10:52 IST — STARTED — Codex — Doctor profile comparison
+
+- Create a temporary HTML preview outside the site and save the project preference in Trail.
+
+### 2026-12-25 10:53 IST — COMPLETED — Codex — Doctor profile comparison
+
+- Opened Follicare-Meet.html in the Windows temp folder. Verified all three options, fonts and width at 390 and 1440px. Saved preference l-07bd116c. Phase status pending selection and credential confirmation. Next apply the selected draft after approval.
+
+### 2026-12-25 10:55 IST — BLOCKED — Codex — Live measurement and privacy page
+
+- Published e647ac1 (DEC-120) to main and verified the live privacy page and consent choices. Updated app/layout.tsx, app/globals.css, app/privacy/page.tsx, components/AppointmentForm.tsx, components/LandingPage.tsx, components/TrackingPreferences.tsx, lib/analytics.ts, decisions.md and plan.md.
+- Build and lint passed with eight existing warnings. Trail refreshed. Mobile and desktop tests with intercepted requests verified GA4, Make campaign fields, consent and privacy links. Meta initialized and counted one visit internally but no outbound PageView was observed. No live records created.
+- Next verify Meta Test events and review account settings for automatic matching and inferred events. Keep appointment reporting in Make pending Meta review. Confirm clinic retention and privacy contact.
+
+### 2026-12-25 10:55 IST — STARTED — Codex — Apply compact doctor profile
+
+- Apply selected Version 1 in LandingPage.tsx and globals.css, check punctuation and push main.
+
+### 2026-12-25 10:57 IST — COMPLETED — Codex — Compact doctor profile
+
+- Applied DEC-121 in LandingPage.tsx and globals.css, capped tablet portrait width and corrected preview punctuation. Updated plan, decisions and Trail preference. Build passed, lint had eight existing Wrangler warnings. Verified 320–1440px layouts and refreshed Trail. Next confirm credentials and verify deployment.

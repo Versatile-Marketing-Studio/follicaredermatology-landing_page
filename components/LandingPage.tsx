@@ -448,7 +448,11 @@ export default function LandingPage() {
             <div className="doctor-copy" data-scroll-reveal="lede">
               <span className="section-pill section-pill-on-dark">About Us</span>
               <h2 id="doctor-heading">Meet Dr.<br />Sushil Singh</h2>
-              <p>Follicare presents Dr. Singh as the dermatologist behind its hair and skin services. This page helps you share your concern before speaking with the clinic.</p>
+              <p className="doctor-credentials">
+                Consultant Dermatologist <span aria-hidden="true">&middot;</span>{" "}
+                <span>MBBS, MD (DVL)</span>
+              </p>
+              <p>Dr. Singh leads the medical team at Follicare Dermatology. You can consult him about hair loss, scalp concerns and skin conditions.</p>
               <button className="button button-secondary" type="button" onClick={() => openDialog()}>Book Appointment</button>
             </div>
             <div className="doctor-portrait" data-scroll-reveal="portrait">

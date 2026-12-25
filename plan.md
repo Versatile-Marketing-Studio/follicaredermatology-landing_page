@@ -173,6 +173,7 @@ Status: **In progress — reference-matched hero and selected site-wide typograp
 - [x] Resume the services marquee after either arrow finishes scrolling, even if the pointer or keyboard focus stays on that arrow; keep both original plain chevrons clickable beside the fixed booking tab.
 - [x] Let the services card track fill the section's left and right margins at phone, tablet, and desktop widths, with both chevron icons outside the track.
 - [x] Fade the services carousel in as one group without per-card rise, tilt, scale, or stagger.
+- [x] Show the compact doctor profile with qualifications and areas of care (DEC-121).
 - [x] Give the doctor, clinic visit, and FAQ intro text blocks the hero supporting sentence's 34px fade-and-lift reveal.
 - [x] Stagger FAQ question rows upward from below; reveal the clinic photo and booking map upward without image wipes.
 - [x] Reveal the embedded booking form card and adjacent map with the same bottom-up motion on desktop and phone.

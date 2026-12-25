@@ -976,6 +976,12 @@ Record durable choices here so future sessions do not repeat settled discussions
 - Status: Accepted for local build
 - The privacy audit supersedes prior Pixel and GTM requirements. Remove both loaders and Meta Lead including no-script tracking. GTM-based GA4 pauses too. Revisit after account restrictions, consent and tag behavior are verified.
 
+### DEC-121 - Use the compact doctor profile
+
+- Status: **Accepted**
+- Decision: use Version 1 with peach credentials below the name and a short introduction covering the medical team role and areas of care. Stack qualifications on narrow screens.
+- Source: clinic website for degrees and leadership. Clinic confirmation remains pending.
+
 ### DEC-120 — Restore optional measurement and publish consultation privacy notice
 
 - Date: 2026-12-25
