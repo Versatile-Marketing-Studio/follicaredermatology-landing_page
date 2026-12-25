@@ -1603,3 +1603,17 @@ This is the chronological handoff and work log. Append new entries at the top of
 - Files changed: app/globals.css, components/AppointmentForm.tsx, components/LandingPage.tsx, lib/appointment.ts, plan.md, decisions.md, updates.md.
 - Checks: npm run build and npm run lint passed in the preceding implementation session; throttled gallery loading and mobile/desktop preview checks passed there. Staged git diff --check passed; origin/main matched local main after the push. Lint retains 8 existing generated .wrangler warnings.
 - Decisions: DEC-109 through DEC-118. Next: complete real-device Phase 5 QA and resolve the launch blockers recorded in plan.md before publishing.
+
+### 2026-12-25 09:42 IST — STARTED — Codex — Audit Meta data sharing
+
+- Local containment in layout, appointment form, Pixel helper and project logs. Assume no events cleared until account review.
+
+### 2026-12-25 09:45 IST — BLOCKED — Codex — Meta audit
+
+- Removed Pixel and GTM loaders in app/layout.tsx and Lead in components/AppointmentForm.tsx and lib/meta-pixel.ts. Updated plan.md and decisions.md (DEC-119).
+- Typecheck and lint passed with eight existing warnings. Trail refreshed. Mock submissions at 390 and 1440px with synthetic URL fields produced zero tracking requests.
+- Next deploy containment and verify in Meta Events Manager. Account access required for custom conversions, restrictions and server events. Production still loads both scripts.
+
+### 2026-12-25 10:09 IST — STARTED — Codex — Diagnostics follow-up
+
+- Verify DEC-119 for production, check publishing access and document the alert. Assume the clinic needs uninterrupted Make delivery.

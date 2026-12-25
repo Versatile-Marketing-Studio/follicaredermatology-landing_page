@@ -969,3 +969,9 @@ Record durable choices here so future sessions do not repeat settled discussions
 - Context: the user requested a low-quality version to appear if gallery WebP images load slowly, then develop into the full-quality photo.
 - Decision: statically import the eight existing WebP files so Next.js embeds tiny blur placeholders, show those placeholders in both preview tiles and the popup, and animate the loaded image from blurred to sharp over 420ms. Remember loaded photo sources during the page session so the blur does not replay on cached gallery rotations. Keep the static export and original WebP assets.
 - Consequence: delayed gallery requests show recognizable image content rather than an empty tile, while full-resolution photos sharpen when ready. The full WebP remains the served asset; this does not add responsive file sizes.
+
+### DEC-119 — Pause browser tracking pending Meta review
+
+- Date: 2026-12-25
+- Status: Accepted for local build
+- The privacy audit supersedes prior Pixel and GTM requirements. Remove both loaders and Meta Lead including no-script tracking. GTM-based GA4 pauses too. Revisit after account restrictions, consent and tag behavior are verified.

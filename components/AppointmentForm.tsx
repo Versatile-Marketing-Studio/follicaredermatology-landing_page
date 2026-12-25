@@ -12,7 +12,6 @@ import {
   type AppointmentField,
   type AppointmentValues,
 } from "@/lib/appointment";
-import { trackLead } from "@/lib/meta-pixel";
 import { trackAppointmentLead } from "@/lib/analytics";
 import { getAppointmentSource } from "@/lib/attribution";
 
@@ -84,7 +83,6 @@ export default function AppointmentForm({ placement }: { placement: "embedded" |
         body: JSON.stringify({ ...normalized, ...attribution, submission_id: submissionIdRef.current }),
       });
       if (!response.ok) throw new Error("Submission failed");
-      trackLead(submissionIdRef.current);
       trackAppointmentLead(submissionIdRef.current, placement);
       setSubmitted(true);
       setStatus("Thank you. The clinic will call you soon.");

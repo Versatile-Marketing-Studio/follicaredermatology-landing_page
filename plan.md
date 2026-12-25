@@ -274,3 +274,9 @@ Exit criteria: production is verified, monitoring ownership is clear, rollback i
 - The page is usable with touch, keyboard, screen reader, zoom, and reduced-motion preferences.
 - Clinic facts, claims, images, testimonials, consent language, and privacy handling are explicitly approved.
 - Real-device, integration, analytics, and launch checks are recorded in `updates.md`.
+
+## Phase 5 — Meta audit override (DEC-119)
+
+- [x] Verify zero Meta and GTM requests during local mobile and desktop mock submissions.
+- [ ] Review account restrictions, automatic matching, custom conversions and server events. Verify deployed behavior in Events Manager before restoring any approved tracking.
+- The earlier Pixel and GTM launch criteria are suspended pending this review.
