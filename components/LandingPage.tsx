@@ -398,7 +398,7 @@ export default function LandingPage() {
         <section className="hero" id="hero" aria-labelledby="hero-heading">
           <div className="container hero-grid">
             <div className="hero-copy">
-              <p className="hero-eyebrow"><Image src="/images/star.svg" alt="" width={14} height={14} aria-hidden="true" />50+ Happy Patients</p>
+              <p className="hero-eyebrow"><Image src="/images/star.svg" alt="" width={14} height={14} aria-hidden="true" />90+ Happy Patients</p>
               <h1 id="hero-heading">
                 <span className="hero-heading-line"><span className="hero-word">Hair</span>{" "}<span className="hero-word">or</span>{" "}<span className="hero-word">skin</span>{" "}<span className="hero-word">concern?</span></span>{" "}
                 <span className="hero-heading-line hero-heading-accent"><span className="hero-word">Let’s</span>{" "}<span className="hero-word">talk</span>{" "}<span className="hero-word">about</span>{" "}<span className="hero-word">it.</span></span>
