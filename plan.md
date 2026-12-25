@@ -137,6 +137,7 @@ Status: **In progress — reference-matched hero and selected site-wide typograp
 - [x] Apply Stack Sans Text 300 to the hero heading, Stack Sans Text 400 to other headings, and Inter 400 to body and controls; update the hero pill to the user-supplied copy.
 - [x] Replace sample hero copy with a draft, keep the two-tone heading and star pill, center desktop navigation, and balance hero padding.
 - [x] Replace the star emoji with a transparent, tightly cropped SVG based on the user-supplied reference.
+- [x] Center Dr. Singh in the 1341 x 1173 hero crop (DEC-122).
 - [x] Fit the desktop hero below the header within ordinary viewport heights without clipping its image; keep mobile content scrollable.
 - [x] Restore equal desktop hero columns and refine the spacing among pill, heading, supporting text, and booking button.
 - [x] Verify equal header and hero outer gutters at the captured desktop viewport and device scale, with no horizontal page scroll.

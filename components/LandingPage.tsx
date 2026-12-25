@@ -408,7 +408,7 @@ export default function LandingPage() {
             </div>
             <div className="hero-visual">
               <div className="hero-photo-frame">
-                <Image className="hero-photo" src="/images/gallery/follicare-10.webp" alt="Dr. Sushil Singh at the Follicare reception desk" width={680} height={370} priority sizes="(min-width: 900px) 46vw, 100vw" />
+                <Image className="hero-photo" src="/images/dr-sushil-singh-hero.webp" alt="Dr. Sushil Singh at the Follicare reception desk" width={1341} height={1173} priority sizes="(min-width: 900px) 46vw, 100vw" />
               </div>
             </div>
           </div>

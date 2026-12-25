@@ -976,6 +976,11 @@ Record durable choices here so future sessions do not repeat settled discussions
 - Status: Accepted for local build
 - The privacy audit supersedes prior Pixel and GTM requirements. Remove both loaders and Meta Lead including no-script tracking. GTM-based GA4 pauses too. Revisit after account restrictions, consent and tag behavior are verified.
 
+### DEC-122 - Center Dr. Singh in the hero photograph
+
+- Status: **Accepted**
+- Decision: use a separate 1341 x 1173 crop of gallery photo 10 for the hero. The available 680 x 370 source requires enlargement. Retain the original gallery framing.
+
 ### DEC-121 - Use the compact doctor profile
 
 - Status: **Accepted**

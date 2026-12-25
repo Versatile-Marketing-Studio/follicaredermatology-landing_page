@@ -222,7 +222,7 @@ try {
     source: document.querySelector(".hero-photo").getAttribute("src"),
   }));
   assert.equal(heroLayers.photo, "hero-photo-settle", "hero photograph should settle into place");
-  assert.equal(heroLayers.source, "/images/gallery/follicare-10.webp", "hero should use the available reception photograph");
+  assert.equal(heroLayers.source, "/images/dr-sushil-singh-hero.webp", "hero should use the available reception photograph");
   await motionPage.$eval(".hero-photo", (photo) => Promise.all(photo.getAnimations().map((animation) => animation.finished)));
   for (const [width, height] of [[1440, 900], [1440, 700], [1280, 800], [390, 844]]) {
     await motionPage.setViewport({ width, height });
@@ -231,7 +231,7 @@ try {
       return [box.x, box.y, box.width, box.height].map((value) => Math.round(value));
     }));
     assert.deepEqual(rects[1], rects[0], `hero photograph should fill the frame at ${width}x${height}`);
-    assert.ok(Math.abs(rects[0][2] / rects[0][3] - 1575 / 856) < 0.01, `hero frame should keep the photograph ratio at ${width}x${height}`);
+    assert.ok(Math.abs(rects[0][2] / rects[0][3] - 1341 / 1173) < 0.01, `hero frame should keep the photograph ratio at ${width}x${height}`);
   }
   await motionPage.setViewport({ width: 1440, height: 900 });
   const heroPeopleStart = await motionPage.$eval(".hero-photo", (photo) => {

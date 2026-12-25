@@ -1648,3 +1648,15 @@ This is the chronological handoff and work log. Append new entries at the top of
 ### 2026-12-25 10:57 IST — COMPLETED — Codex — Compact doctor profile
 
 - Applied DEC-121 in LandingPage.tsx and globals.css, capped tablet portrait width and corrected preview punctuation. Updated plan, decisions and Trail preference. Build passed, lint had eight existing Wrangler warnings. Verified 320–1440px layouts and refreshed Trail. Next confirm credentials and verify deployment.
+
+### 2026-12-25 11:07 IST — STARTED — Codex — Center the hero portrait
+
+- Crop a separate hero asset to 1341 × 1173 and update the layout and QA checks. Preserve the gallery photo.
+
+### 2026-12-25 11:08 IST — COMPLETED — Codex — Centered hero crop
+
+- DEC-122: added public/images/dr-sushil-singh-hero.webp and updated LandingPage.tsx, globals.css, scripts/qa.mjs, plan and decisions. Build passed, Trail refreshed, browser verified 1341 × 1173 at six widths from 320 to 1440. Next review locally before publishing. Higher-resolution source would improve sharpness.
+
+### 2026-12-25 11:09 IST — STARTED — Codex — Publish hero crop
+
+- Push DEC-122 to main and check production.
